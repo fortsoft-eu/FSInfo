@@ -1,0 +1,1635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Languages" xml:space="preserve">
+    <value>cs-CZ;en-US;en-GB;en-AU;de-DE;fr-FR;es-ES;it-IT;pt-PT;pl-PL;sk-SK;da-DK;fi-FI;is-IS;nb-NO;sv-SE;tr-TR;et-EE;ga-IE;lt-LT;lv-LV;hu-HU;mt-MT;nl-NL;ro-RO;el-GR;bs-Latn-BA;hr-HR;sl-SI;sr-Latn-ME;be-BY;bg-BG;mk-MK;sr-Cyrl-RS;uk-UA;ru-RU</value>
+  </data>
+  <data name="cs-CZ.LanguageName" xml:space="preserve">
+    <value>Čeština</value>
+  </data>
+  <data name="cs-CZ.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopírovat</value>
+  </data>
+  <data name="cs-CZ.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="cs-CZ.ButtonCancel.Text" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="cs-CZ.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Přerušit</value>
+  </data>
+  <data name="cs-CZ.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Opakovat</value>
+  </data>
+  <data name="cs-CZ.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorovat</value>
+  </data>
+  <data name="cs-CZ.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Ano</value>
+  </data>
+  <data name="cs-CZ.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ne</value>
+  </data>
+  <data name="cs-CZ.ButtonYesAll.Text" xml:space="preserve">
+    <value>Ano &amp;všem</value>
+  </data>
+  <data name="cs-CZ.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Odstranit</value>
+  </data>
+  <data name="cs-CZ.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Vše</value>
+  </data>
+  <data name="cs-CZ.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Přeskočit</value>
+  </data>
+  <data name="cs-CZ.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ne vš&amp;em</value>
+  </data>
+  <data name="en-US.LanguageName" xml:space="preserve">
+    <value>English (US)</value>
+  </data>
+  <data name="en-US.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-US.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="en-US.ButtonCancel.Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="en-US.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Abort</value>
+  </data>
+  <data name="en-US.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Retry</value>
+  </data>
+  <data name="en-US.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignore</value>
+  </data>
+  <data name="en-US.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Yes</value>
+  </data>
+  <data name="en-US.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;No</value>
+  </data>
+  <data name="en-US.ButtonYesAll.Text" xml:space="preserve">
+    <value>Yes to &amp;all</value>
+  </data>
+  <data name="en-US.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Delete</value>
+  </data>
+  <data name="en-US.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;All</value>
+  </data>
+  <data name="en-US.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Skip</value>
+  </data>
+  <data name="en-US.ButtonNoAll.Text" xml:space="preserve">
+    <value>No to a&amp;ll</value>
+  </data>
+  <data name="en-GB.LanguageName" xml:space="preserve">
+    <value>English (UK)</value>
+  </data>
+  <data name="en-GB.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-GB.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="en-GB.ButtonCancel.Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="en-GB.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Abort</value>
+  </data>
+  <data name="en-GB.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Retry</value>
+  </data>
+  <data name="en-GB.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignore</value>
+  </data>
+  <data name="en-GB.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Yes</value>
+  </data>
+  <data name="en-GB.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;No</value>
+  </data>
+  <data name="en-GB.ButtonYesAll.Text" xml:space="preserve">
+    <value>Yes to &amp;all</value>
+  </data>
+  <data name="en-GB.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Delete</value>
+  </data>
+  <data name="en-GB.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;All</value>
+  </data>
+  <data name="en-GB.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Skip</value>
+  </data>
+  <data name="en-GB.ButtonNoAll.Text" xml:space="preserve">
+    <value>No to a&amp;ll</value>
+  </data>
+  <data name="en-AU.LanguageName" xml:space="preserve">
+    <value>English (Australia)</value>
+  </data>
+  <data name="en-AU.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-AU.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="en-AU.ButtonCancel.Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="en-AU.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Abort</value>
+  </data>
+  <data name="en-AU.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Retry</value>
+  </data>
+  <data name="en-AU.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignore</value>
+  </data>
+  <data name="en-AU.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Yes</value>
+  </data>
+  <data name="en-AU.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;No</value>
+  </data>
+  <data name="en-AU.ButtonYesAll.Text" xml:space="preserve">
+    <value>Yes to &amp;all</value>
+  </data>
+  <data name="en-AU.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Delete</value>
+  </data>
+  <data name="en-AU.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;All</value>
+  </data>
+  <data name="en-AU.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Skip</value>
+  </data>
+  <data name="en-AU.ButtonNoAll.Text" xml:space="preserve">
+    <value>No to a&amp;ll</value>
+  </data>
+  <data name="de-DE.LanguageName" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="de-DE.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopieren</value>
+  </data>
+  <data name="de-DE.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="de-DE.ButtonCancel.Text" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="de-DE.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Abbrechen</value>
+  </data>
+  <data name="de-DE.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Wiederholen</value>
+  </data>
+  <data name="de-DE.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorieren</value>
+  </data>
+  <data name="de-DE.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Ja</value>
+  </data>
+  <data name="de-DE.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nein</value>
+  </data>
+  <data name="de-DE.ButtonYesAll.Text" xml:space="preserve">
+    <value>Ja für &amp;alle</value>
+  </data>
+  <data name="de-DE.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Löschen</value>
+  </data>
+  <data name="de-DE.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Alle</value>
+  </data>
+  <data name="de-DE.ButtonSkip.Text" xml:space="preserve">
+    <value>Ü&amp;berspringen</value>
+  </data>
+  <data name="de-DE.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nein für all&amp;e</value>
+  </data>
+  <data name="fr-FR.LanguageName" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="fr-FR.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copier</value>
+  </data>
+  <data name="fr-FR.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="fr-FR.ButtonCancel.Text" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="fr-FR.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Abandonner</value>
+  </data>
+  <data name="fr-FR.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Réessayer</value>
+  </data>
+  <data name="fr-FR.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorer</value>
+  </data>
+  <data name="fr-FR.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Oui</value>
+  </data>
+  <data name="fr-FR.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Non</value>
+  </data>
+  <data name="fr-FR.ButtonYesAll.Text" xml:space="preserve">
+    <value>Oui pour &amp;tous</value>
+  </data>
+  <data name="fr-FR.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Supprimer</value>
+  </data>
+  <data name="fr-FR.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Tout</value>
+  </data>
+  <data name="fr-FR.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Passer</value>
+  </data>
+  <data name="fr-FR.ButtonNoAll.Text" xml:space="preserve">
+    <value>Non pour to&amp;us</value>
+  </data>
+  <data name="es-ES.LanguageName" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="es-ES.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copiar</value>
+  </data>
+  <data name="es-ES.ButtonOK.Text" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="es-ES.ButtonCancel.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="es-ES.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Anular</value>
+  </data>
+  <data name="es-ES.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Reintentar</value>
+  </data>
+  <data name="es-ES.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Omitir</value>
+  </data>
+  <data name="es-ES.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Sí</value>
+  </data>
+  <data name="es-ES.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;No</value>
+  </data>
+  <data name="es-ES.ButtonYesAll.Text" xml:space="preserve">
+    <value>Sí a &amp;todo</value>
+  </data>
+  <data name="es-ES.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Eliminar</value>
+  </data>
+  <data name="es-ES.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Todo</value>
+  </data>
+  <data name="es-ES.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Saltar</value>
+  </data>
+  <data name="es-ES.ButtonNoAll.Text" xml:space="preserve">
+    <value>No a t&amp;odo</value>
+  </data>
+  <data name="it-IT.LanguageName" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="it-IT.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copia</value>
+  </data>
+  <data name="it-IT.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="it-IT.ButtonCancel.Text" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="it-IT.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Interrompi</value>
+  </data>
+  <data name="it-IT.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Riprova</value>
+  </data>
+  <data name="it-IT.ButtonIgnore.Text" xml:space="preserve">
+    <value>I&amp;gnora</value>
+  </data>
+  <data name="it-IT.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Sì</value>
+  </data>
+  <data name="it-IT.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;No</value>
+  </data>
+  <data name="it-IT.ButtonYesAll.Text" xml:space="preserve">
+    <value>Sì a &amp;tutti</value>
+  </data>
+  <data name="it-IT.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Elimina</value>
+  </data>
+  <data name="it-IT.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Tutti</value>
+  </data>
+  <data name="it-IT.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Salta</value>
+  </data>
+  <data name="it-IT.ButtonNoAll.Text" xml:space="preserve">
+    <value>No a t&amp;utti</value>
+  </data>
+  <data name="pt-PT.LanguageName" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="pt-PT.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copiar</value>
+  </data>
+  <data name="pt-PT.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="pt-PT.ButtonCancel.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="pt-PT.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Abortar</value>
+  </data>
+  <data name="pt-PT.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Repetir</value>
+  </data>
+  <data name="pt-PT.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorar</value>
+  </data>
+  <data name="pt-PT.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Sim</value>
+  </data>
+  <data name="pt-PT.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Não</value>
+  </data>
+  <data name="pt-PT.ButtonYesAll.Text" xml:space="preserve">
+    <value>Sim a &amp;todos</value>
+  </data>
+  <data name="pt-PT.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Eliminar</value>
+  </data>
+  <data name="pt-PT.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Todos</value>
+  </data>
+  <data name="pt-PT.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Saltar</value>
+  </data>
+  <data name="pt-PT.ButtonNoAll.Text" xml:space="preserve">
+    <value>Não a t&amp;odos</value>
+  </data>
+  <data name="pl-PL.LanguageName" xml:space="preserve">
+    <value>Polski</value>
+  </data>
+  <data name="pl-PL.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopiuj</value>
+  </data>
+  <data name="pl-PL.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="pl-PL.ButtonCancel.Text" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="pl-PL.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Przerwij</value>
+  </data>
+  <data name="pl-PL.ButtonRetry.Text" xml:space="preserve">
+    <value>P&amp;onów</value>
+  </data>
+  <data name="pl-PL.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignoruj</value>
+  </data>
+  <data name="pl-PL.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Tak</value>
+  </data>
+  <data name="pl-PL.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nie</value>
+  </data>
+  <data name="pl-PL.ButtonYesAll.Text" xml:space="preserve">
+    <value>Tak na &amp;wszystkie</value>
+  </data>
+  <data name="pl-PL.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Usuń</value>
+  </data>
+  <data name="pl-PL.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Wszystko</value>
+  </data>
+  <data name="pl-PL.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Pomiń</value>
+  </data>
+  <data name="pl-PL.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nie na wsz&amp;ystkie</value>
+  </data>
+  <data name="sk-SK.LanguageName" xml:space="preserve">
+    <value>Slovenčina</value>
+  </data>
+  <data name="sk-SK.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopírovať</value>
+  </data>
+  <data name="sk-SK.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="sk-SK.ButtonCancel.Text" xml:space="preserve">
+    <value>Zrušiť</value>
+  </data>
+  <data name="sk-SK.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Prerušiť</value>
+  </data>
+  <data name="sk-SK.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Opakovať</value>
+  </data>
+  <data name="sk-SK.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorovať</value>
+  </data>
+  <data name="sk-SK.ButtonYes.Text" xml:space="preserve">
+    <value>Á&amp;no</value>
+  </data>
+  <data name="sk-SK.ButtonNo.Text" xml:space="preserve">
+    <value>N&amp;ie</value>
+  </data>
+  <data name="sk-SK.ButtonYesAll.Text" xml:space="preserve">
+    <value>Áno &amp;všetkým</value>
+  </data>
+  <data name="sk-SK.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Odstrániť</value>
+  </data>
+  <data name="sk-SK.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Všetko</value>
+  </data>
+  <data name="sk-SK.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Preskočiť</value>
+  </data>
+  <data name="sk-SK.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nie vš&amp;etkým</value>
+  </data>
+  <data name="da-DK.LanguageName" xml:space="preserve">
+    <value>Dansk</value>
+  </data>
+  <data name="da-DK.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopiér</value>
+  </data>
+  <data name="da-DK.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="da-DK.ButtonCancel.Text" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="da-DK.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Afbryd</value>
+  </data>
+  <data name="da-DK.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Prøv igen</value>
+  </data>
+  <data name="da-DK.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorer</value>
+  </data>
+  <data name="da-DK.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Ja</value>
+  </data>
+  <data name="da-DK.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nej</value>
+  </data>
+  <data name="da-DK.ButtonYesAll.Text" xml:space="preserve">
+    <value>Ja til &amp;alle</value>
+  </data>
+  <data name="da-DK.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Slet</value>
+  </data>
+  <data name="da-DK.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Alle</value>
+  </data>
+  <data name="da-DK.ButtonSkip.Text" xml:space="preserve">
+    <value>S&amp;pring over</value>
+  </data>
+  <data name="da-DK.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nej til a&amp;lle</value>
+  </data>
+  <data name="fi-FI.LanguageName" xml:space="preserve">
+    <value>Suomi</value>
+  </data>
+  <data name="fi-FI.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopioi</value>
+  </data>
+  <data name="fi-FI.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="fi-FI.ButtonCancel.Text" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="fi-FI.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Keskeytä</value>
+  </data>
+  <data name="fi-FI.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Yritä uudelleen</value>
+  </data>
+  <data name="fi-FI.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ohita</value>
+  </data>
+  <data name="fi-FI.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Kyllä</value>
+  </data>
+  <data name="fi-FI.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ei</value>
+  </data>
+  <data name="fi-FI.ButtonYesAll.Text" xml:space="preserve">
+    <value>Kyllä k&amp;aikkiin</value>
+  </data>
+  <data name="fi-FI.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Poista</value>
+  </data>
+  <data name="fi-FI.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Kaikki</value>
+  </data>
+  <data name="fi-FI.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Ohita</value>
+  </data>
+  <data name="fi-FI.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ei ka&amp;ikkiin</value>
+  </data>
+  <data name="is-IS.LanguageName" xml:space="preserve">
+    <value>Íslenska</value>
+  </data>
+  <data name="is-IS.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Afrita</value>
+  </data>
+  <data name="is-IS.ButtonOK.Text" xml:space="preserve">
+    <value>Í lagi</value>
+  </data>
+  <data name="is-IS.ButtonCancel.Text" xml:space="preserve">
+    <value>Hætta við</value>
+  </data>
+  <data name="is-IS.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Hætta</value>
+  </data>
+  <data name="is-IS.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Reyna aftur</value>
+  </data>
+  <data name="is-IS.ButtonIgnore.Text" xml:space="preserve">
+    <value>H&amp;unsa</value>
+  </data>
+  <data name="is-IS.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Já</value>
+  </data>
+  <data name="is-IS.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nei</value>
+  </data>
+  <data name="is-IS.ButtonYesAll.Text" xml:space="preserve">
+    <value>Já við ö&amp;llu</value>
+  </data>
+  <data name="is-IS.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Eyða</value>
+  </data>
+  <data name="is-IS.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Allt</value>
+  </data>
+  <data name="is-IS.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Sleppa</value>
+  </data>
+  <data name="is-IS.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nei við öll&amp;u</value>
+  </data>
+  <data name="nb-NO.LanguageName" xml:space="preserve">
+    <value>Norsk (bokmål)</value>
+  </data>
+  <data name="nb-NO.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopier</value>
+  </data>
+  <data name="nb-NO.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="nb-NO.ButtonCancel.Text" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="nb-NO.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Avbryt</value>
+  </data>
+  <data name="nb-NO.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Prøv igjen</value>
+  </data>
+  <data name="nb-NO.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorer</value>
+  </data>
+  <data name="nb-NO.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Ja</value>
+  </data>
+  <data name="nb-NO.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nei</value>
+  </data>
+  <data name="nb-NO.ButtonYesAll.Text" xml:space="preserve">
+    <value>Ja til &amp;alle</value>
+  </data>
+  <data name="nb-NO.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Slett</value>
+  </data>
+  <data name="nb-NO.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Alle</value>
+  </data>
+  <data name="nb-NO.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Hopp over</value>
+  </data>
+  <data name="nb-NO.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nei til a&amp;lle</value>
+  </data>
+  <data name="sv-SE.LanguageName" xml:space="preserve">
+    <value>Svenska</value>
+  </data>
+  <data name="sv-SE.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopiera</value>
+  </data>
+  <data name="sv-SE.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="sv-SE.ButtonCancel.Text" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="sv-SE.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Avbryt</value>
+  </data>
+  <data name="sv-SE.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Försök igen</value>
+  </data>
+  <data name="sv-SE.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorera</value>
+  </data>
+  <data name="sv-SE.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Ja</value>
+  </data>
+  <data name="sv-SE.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nej</value>
+  </data>
+  <data name="sv-SE.ButtonYesAll.Text" xml:space="preserve">
+    <value>Ja till &amp;alla</value>
+  </data>
+  <data name="sv-SE.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Ta bort</value>
+  </data>
+  <data name="sv-SE.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Alla</value>
+  </data>
+  <data name="sv-SE.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Hoppa över</value>
+  </data>
+  <data name="sv-SE.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nej till a&amp;lla</value>
+  </data>
+  <data name="tr-TR.LanguageName" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="tr-TR.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopyala</value>
+  </data>
+  <data name="tr-TR.ButtonOK.Text" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="tr-TR.ButtonCancel.Text" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="tr-TR.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Durdur</value>
+  </data>
+  <data name="tr-TR.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Yeniden dene</value>
+  </data>
+  <data name="tr-TR.ButtonIgnore.Text" xml:space="preserve">
+    <value>Y&amp;oksay</value>
+  </data>
+  <data name="tr-TR.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Evet</value>
+  </data>
+  <data name="tr-TR.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Hayır</value>
+  </data>
+  <data name="tr-TR.ButtonYesAll.Text" xml:space="preserve">
+    <value>&amp;Tümüne evet</value>
+  </data>
+  <data name="tr-TR.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Sil</value>
+  </data>
+  <data name="tr-TR.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Tümü</value>
+  </data>
+  <data name="tr-TR.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Atla</value>
+  </data>
+  <data name="tr-TR.ButtonNoAll.Text" xml:space="preserve">
+    <value>Tümü&amp;ne hayır</value>
+  </data>
+  <data name="et-EE.LanguageName" xml:space="preserve">
+    <value>Eesti</value>
+  </data>
+  <data name="et-EE.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopeeri</value>
+  </data>
+  <data name="et-EE.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="et-EE.ButtonCancel.Text" xml:space="preserve">
+    <value>Loobu</value>
+  </data>
+  <data name="et-EE.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Katkesta</value>
+  </data>
+  <data name="et-EE.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Proovi uuesti</value>
+  </data>
+  <data name="et-EE.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Eira</value>
+  </data>
+  <data name="et-EE.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Jah</value>
+  </data>
+  <data name="et-EE.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ei</value>
+  </data>
+  <data name="et-EE.ButtonYesAll.Text" xml:space="preserve">
+    <value>Jah &amp;kõigile</value>
+  </data>
+  <data name="et-EE.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Kustuta</value>
+  </data>
+  <data name="et-EE.ButtonAll.Text" xml:space="preserve">
+    <value>Kõ&amp;ik</value>
+  </data>
+  <data name="et-EE.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Jäta vahele</value>
+  </data>
+  <data name="et-EE.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ei kõi&amp;gile</value>
+  </data>
+  <data name="ga-IE.LanguageName" xml:space="preserve">
+    <value>Gaeilge</value>
+  </data>
+  <data name="ga-IE.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Cóipeáil</value>
+  </data>
+  <data name="ga-IE.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ga-IE.ButtonCancel.Text" xml:space="preserve">
+    <value>Cealaigh</value>
+  </data>
+  <data name="ga-IE.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Tobscoir</value>
+  </data>
+  <data name="ga-IE.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Atriail</value>
+  </data>
+  <data name="ga-IE.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Déan neamhaird</value>
+  </data>
+  <data name="ga-IE.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Tá</value>
+  </data>
+  <data name="ga-IE.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Níl</value>
+  </data>
+  <data name="ga-IE.ButtonYesAll.Text" xml:space="preserve">
+    <value>Tá do &amp;chách</value>
+  </data>
+  <data name="ga-IE.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Scrios</value>
+  </data>
+  <data name="ga-IE.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Uile</value>
+  </data>
+  <data name="ga-IE.ButtonSkip.Text" xml:space="preserve">
+    <value>S&amp;cipeáil</value>
+  </data>
+  <data name="ga-IE.ButtonNoAll.Text" xml:space="preserve">
+    <value>Níl do chác&amp;h</value>
+  </data>
+  <data name="lt-LT.LanguageName" xml:space="preserve">
+    <value>Lietuvių</value>
+  </data>
+  <data name="lt-LT.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopijuoti</value>
+  </data>
+  <data name="lt-LT.ButtonOK.Text" xml:space="preserve">
+    <value>Gerai</value>
+  </data>
+  <data name="lt-LT.ButtonCancel.Text" xml:space="preserve">
+    <value>Atšaukti</value>
+  </data>
+  <data name="lt-LT.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Nutraukti</value>
+  </data>
+  <data name="lt-LT.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Bandyti dar kartą</value>
+  </data>
+  <data name="lt-LT.ButtonIgnore.Text" xml:space="preserve">
+    <value>N&amp;epaisyti</value>
+  </data>
+  <data name="lt-LT.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Taip</value>
+  </data>
+  <data name="lt-LT.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ne</value>
+  </data>
+  <data name="lt-LT.ButtonYesAll.Text" xml:space="preserve">
+    <value>Taip &amp;visiems</value>
+  </data>
+  <data name="lt-LT.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Naikinti</value>
+  </data>
+  <data name="lt-LT.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Visi</value>
+  </data>
+  <data name="lt-LT.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Praleisti</value>
+  </data>
+  <data name="lt-LT.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ne v&amp;isiems</value>
+  </data>
+  <data name="lv-LV.LanguageName" xml:space="preserve">
+    <value>Latviešu</value>
+  </data>
+  <data name="lv-LV.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopēt</value>
+  </data>
+  <data name="lv-LV.ButtonOK.Text" xml:space="preserve">
+    <value>Labi</value>
+  </data>
+  <data name="lv-LV.ButtonCancel.Text" xml:space="preserve">
+    <value>Atcelt</value>
+  </data>
+  <data name="lv-LV.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Pārtraukt</value>
+  </data>
+  <data name="lv-LV.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Mēģināt vēlreiz</value>
+  </data>
+  <data name="lv-LV.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorēt</value>
+  </data>
+  <data name="lv-LV.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Jā</value>
+  </data>
+  <data name="lv-LV.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nē</value>
+  </data>
+  <data name="lv-LV.ButtonYesAll.Text" xml:space="preserve">
+    <value>Jā &amp;visiem</value>
+  </data>
+  <data name="lv-LV.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Dzēst</value>
+  </data>
+  <data name="lv-LV.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Visi</value>
+  </data>
+  <data name="lv-LV.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Izlaist</value>
+  </data>
+  <data name="lv-LV.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nē v&amp;isiem</value>
+  </data>
+  <data name="hu-HU.LanguageName" xml:space="preserve">
+    <value>Magyar</value>
+  </data>
+  <data name="hu-HU.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Másolás</value>
+  </data>
+  <data name="hu-HU.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="hu-HU.ButtonCancel.Text" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="hu-HU.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Megszakítás</value>
+  </data>
+  <data name="hu-HU.ButtonRetry.Text" xml:space="preserve">
+    <value>Ú&amp;jra</value>
+  </data>
+  <data name="hu-HU.ButtonIgnore.Text" xml:space="preserve">
+    <value>M&amp;ellőzés</value>
+  </data>
+  <data name="hu-HU.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Igen</value>
+  </data>
+  <data name="hu-HU.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nem</value>
+  </data>
+  <data name="hu-HU.ButtonYesAll.Text" xml:space="preserve">
+    <value>Igen, &amp;mindet</value>
+  </data>
+  <data name="hu-HU.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Törlés</value>
+  </data>
+  <data name="hu-HU.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Mind</value>
+  </data>
+  <data name="hu-HU.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Kihagyás</value>
+  </data>
+  <data name="hu-HU.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nem, &amp;egyiket sem</value>
+  </data>
+  <data name="mt-MT.LanguageName" xml:space="preserve">
+    <value>Malti</value>
+  </data>
+  <data name="mt-MT.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Ikkopja</value>
+  </data>
+  <data name="mt-MT.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="mt-MT.ButtonCancel.Text" xml:space="preserve">
+    <value>Ikkanċella</value>
+  </data>
+  <data name="mt-MT.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Waqqaf</value>
+  </data>
+  <data name="mt-MT.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Erġa’ pprova</value>
+  </data>
+  <data name="mt-MT.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Injora</value>
+  </data>
+  <data name="mt-MT.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Iva</value>
+  </data>
+  <data name="mt-MT.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Le</value>
+  </data>
+  <data name="mt-MT.ButtonYesAll.Text" xml:space="preserve">
+    <value>Iva għal &amp;kollox</value>
+  </data>
+  <data name="mt-MT.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Ħassar</value>
+  </data>
+  <data name="mt-MT.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Kollox</value>
+  </data>
+  <data name="mt-MT.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Aqbeż</value>
+  </data>
+  <data name="mt-MT.ButtonNoAll.Text" xml:space="preserve">
+    <value>Le għal k&amp;ollox</value>
+  </data>
+  <data name="nl-NL.LanguageName" xml:space="preserve">
+    <value>Nederlands</value>
+  </data>
+  <data name="nl-NL.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopiëren</value>
+  </data>
+  <data name="nl-NL.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="nl-NL.ButtonCancel.Text" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="nl-NL.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Afbreken</value>
+  </data>
+  <data name="nl-NL.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Opnieuw</value>
+  </data>
+  <data name="nl-NL.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Negeren</value>
+  </data>
+  <data name="nl-NL.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Ja</value>
+  </data>
+  <data name="nl-NL.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nee</value>
+  </data>
+  <data name="nl-NL.ButtonYesAll.Text" xml:space="preserve">
+    <value>Ja op &amp;alles</value>
+  </data>
+  <data name="nl-NL.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Verwijderen</value>
+  </data>
+  <data name="nl-NL.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Alles</value>
+  </data>
+  <data name="nl-NL.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Overslaan</value>
+  </data>
+  <data name="nl-NL.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nee op a&amp;lles</value>
+  </data>
+  <data name="ro-RO.LanguageName" xml:space="preserve">
+    <value>Română</value>
+  </data>
+  <data name="ro-RO.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copiere</value>
+  </data>
+  <data name="ro-RO.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ro-RO.ButtonCancel.Text" xml:space="preserve">
+    <value>Anulare</value>
+  </data>
+  <data name="ro-RO.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Abandonare</value>
+  </data>
+  <data name="ro-RO.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Reîncercare</value>
+  </data>
+  <data name="ro-RO.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ignorare</value>
+  </data>
+  <data name="ro-RO.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Da</value>
+  </data>
+  <data name="ro-RO.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Nu</value>
+  </data>
+  <data name="ro-RO.ButtonYesAll.Text" xml:space="preserve">
+    <value>Da pentru &amp;toate</value>
+  </data>
+  <data name="ro-RO.ButtonDelete.Text" xml:space="preserve">
+    <value>Ș&amp;tergere</value>
+  </data>
+  <data name="ro-RO.ButtonAll.Text" xml:space="preserve">
+    <value>T&amp;oate</value>
+  </data>
+  <data name="ro-RO.ButtonSkip.Text" xml:space="preserve">
+    <value>O&amp;mitere</value>
+  </data>
+  <data name="ro-RO.ButtonNoAll.Text" xml:space="preserve">
+    <value>Nu pentru t&amp;oate</value>
+  </data>
+  <data name="el-GR.LanguageName" xml:space="preserve">
+    <value>Ελληνικά</value>
+  </data>
+  <data name="el-GR.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Αντιγραφή</value>
+  </data>
+  <data name="el-GR.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="el-GR.ButtonCancel.Text" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="el-GR.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Ματαίωση</value>
+  </data>
+  <data name="el-GR.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Επανάληψη</value>
+  </data>
+  <data name="el-GR.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Παράβλεψη</value>
+  </data>
+  <data name="el-GR.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Ναι</value>
+  </data>
+  <data name="el-GR.ButtonNo.Text" xml:space="preserve">
+    <value>Ό&amp;χι</value>
+  </data>
+  <data name="el-GR.ButtonYesAll.Text" xml:space="preserve">
+    <value>Ναι σε ό&amp;λα</value>
+  </data>
+  <data name="el-GR.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Διαγραφή</value>
+  </data>
+  <data name="el-GR.ButtonAll.Text" xml:space="preserve">
+    <value>Ό&amp;λα</value>
+  </data>
+  <data name="el-GR.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Παράλειψη</value>
+  </data>
+  <data name="el-GR.ButtonNoAll.Text" xml:space="preserve">
+    <value>Όχι σε όλ&amp;α</value>
+  </data>
+  <data name="bs-Latn-BA.LanguageName" xml:space="preserve">
+    <value>Bosanski</value>
+  </data>
+  <data name="bs-Latn-BA.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopiraj</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonOK.Text" xml:space="preserve">
+    <value>U redu</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonCancel.Text" xml:space="preserve">
+    <value>Otkaži</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Prekini</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonRetry.Text" xml:space="preserve">
+    <value>P&amp;okušaj ponovo</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Zanemari</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Da</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ne</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonYesAll.Text" xml:space="preserve">
+    <value>Da za &amp;sve</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Izbriši</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Sve</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Preskoči</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ne za s&amp;ve</value>
+  </data>
+  <data name="hr-HR.LanguageName" xml:space="preserve">
+    <value>Hrvatski</value>
+  </data>
+  <data name="hr-HR.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopiraj</value>
+  </data>
+  <data name="hr-HR.ButtonOK.Text" xml:space="preserve">
+    <value>U redu</value>
+  </data>
+  <data name="hr-HR.ButtonCancel.Text" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="hr-HR.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Prekini</value>
+  </data>
+  <data name="hr-HR.ButtonRetry.Text" xml:space="preserve">
+    <value>P&amp;okušaj ponovno</value>
+  </data>
+  <data name="hr-HR.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Zanemari</value>
+  </data>
+  <data name="hr-HR.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Da</value>
+  </data>
+  <data name="hr-HR.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ne</value>
+  </data>
+  <data name="hr-HR.ButtonYesAll.Text" xml:space="preserve">
+    <value>Da za &amp;sve</value>
+  </data>
+  <data name="hr-HR.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Izbriši</value>
+  </data>
+  <data name="hr-HR.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Sve</value>
+  </data>
+  <data name="hr-HR.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Preskoči</value>
+  </data>
+  <data name="hr-HR.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ne za s&amp;ve</value>
+  </data>
+  <data name="sl-SI.LanguageName" xml:space="preserve">
+    <value>Slovenščina</value>
+  </data>
+  <data name="sl-SI.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopiraj</value>
+  </data>
+  <data name="sl-SI.ButtonOK.Text" xml:space="preserve">
+    <value>V redu</value>
+  </data>
+  <data name="sl-SI.ButtonCancel.Text" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+  <data name="sl-SI.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Prekini</value>
+  </data>
+  <data name="sl-SI.ButtonRetry.Text" xml:space="preserve">
+    <value>P&amp;oskusi znova</value>
+  </data>
+  <data name="sl-SI.ButtonIgnore.Text" xml:space="preserve">
+    <value>P&amp;rezri</value>
+  </data>
+  <data name="sl-SI.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Da</value>
+  </data>
+  <data name="sl-SI.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ne</value>
+  </data>
+  <data name="sl-SI.ButtonYesAll.Text" xml:space="preserve">
+    <value>Da za &amp;vse</value>
+  </data>
+  <data name="sl-SI.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Izbriši</value>
+  </data>
+  <data name="sl-SI.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Vse</value>
+  </data>
+  <data name="sl-SI.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Preskoči</value>
+  </data>
+  <data name="sl-SI.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ne za v&amp;se</value>
+  </data>
+  <data name="sr-Latn-ME.LanguageName" xml:space="preserve">
+    <value>Crnogorski</value>
+  </data>
+  <data name="sr-Latn-ME.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Kopiraj</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonOK.Text" xml:space="preserve">
+    <value>U redu</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonCancel.Text" xml:space="preserve">
+    <value>Otkaži</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Prekini</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonRetry.Text" xml:space="preserve">
+    <value>P&amp;okušaj ponovo</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Zanemari</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Da</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ne</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonYesAll.Text" xml:space="preserve">
+    <value>Da za &amp;sve</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Izbriši</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Sve</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Preskoči</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ne za s&amp;ve</value>
+  </data>
+  <data name="be-BY.LanguageName" xml:space="preserve">
+    <value>Беларуская</value>
+  </data>
+  <data name="be-BY.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Капіяваць</value>
+  </data>
+  <data name="be-BY.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="be-BY.ButtonCancel.Text" xml:space="preserve">
+    <value>Скасаваць</value>
+  </data>
+  <data name="be-BY.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Перапыніць</value>
+  </data>
+  <data name="be-BY.ButtonRetry.Text" xml:space="preserve">
+    <value>П&amp;аўтарыць</value>
+  </data>
+  <data name="be-BY.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ігнараваць</value>
+  </data>
+  <data name="be-BY.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Так</value>
+  </data>
+  <data name="be-BY.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Не</value>
+  </data>
+  <data name="be-BY.ButtonYesAll.Text" xml:space="preserve">
+    <value>Так &amp;для ўсіх</value>
+  </data>
+  <data name="be-BY.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Выдаліць</value>
+  </data>
+  <data name="be-BY.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Усе</value>
+  </data>
+  <data name="be-BY.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Прапусціць</value>
+  </data>
+  <data name="be-BY.ButtonNoAll.Text" xml:space="preserve">
+    <value>Не для ў&amp;сіх</value>
+  </data>
+  <data name="bg-BG.LanguageName" xml:space="preserve">
+    <value>Български</value>
+  </data>
+  <data name="bg-BG.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Копиране</value>
+  </data>
+  <data name="bg-BG.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="bg-BG.ButtonCancel.Text" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="bg-BG.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Прекъсване</value>
+  </data>
+  <data name="bg-BG.ButtonRetry.Text" xml:space="preserve">
+    <value>П&amp;овторен опит</value>
+  </data>
+  <data name="bg-BG.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Игнориране</value>
+  </data>
+  <data name="bg-BG.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Да</value>
+  </data>
+  <data name="bg-BG.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Не</value>
+  </data>
+  <data name="bg-BG.ButtonYesAll.Text" xml:space="preserve">
+    <value>Да за &amp;всички</value>
+  </data>
+  <data name="bg-BG.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Изтриване</value>
+  </data>
+  <data name="bg-BG.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Всички</value>
+  </data>
+  <data name="bg-BG.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Пропускане</value>
+  </data>
+  <data name="bg-BG.ButtonNoAll.Text" xml:space="preserve">
+    <value>Не за в&amp;сички</value>
+  </data>
+  <data name="mk-MK.LanguageName" xml:space="preserve">
+    <value>Македонски</value>
+  </data>
+  <data name="mk-MK.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Копирај</value>
+  </data>
+  <data name="mk-MK.ButtonOK.Text" xml:space="preserve">
+    <value>Во ред</value>
+  </data>
+  <data name="mk-MK.ButtonCancel.Text" xml:space="preserve">
+    <value>Откажи</value>
+  </data>
+  <data name="mk-MK.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Прекини</value>
+  </data>
+  <data name="mk-MK.ButtonRetry.Text" xml:space="preserve">
+    <value>&amp;Обиди се повторно</value>
+  </data>
+  <data name="mk-MK.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Игнорирај</value>
+  </data>
+  <data name="mk-MK.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Да</value>
+  </data>
+  <data name="mk-MK.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Не</value>
+  </data>
+  <data name="mk-MK.ButtonYesAll.Text" xml:space="preserve">
+    <value>Да за &amp;сите</value>
+  </data>
+  <data name="mk-MK.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Избриши</value>
+  </data>
+  <data name="mk-MK.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Сите</value>
+  </data>
+  <data name="mk-MK.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Прескокни</value>
+  </data>
+  <data name="mk-MK.ButtonNoAll.Text" xml:space="preserve">
+    <value>Не за с&amp;ите</value>
+  </data>
+  <data name="sr-Cyrl-RS.LanguageName" xml:space="preserve">
+    <value>Српски</value>
+  </data>
+  <data name="sr-Cyrl-RS.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Копирај</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonOK.Text" xml:space="preserve">
+    <value>У реду</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonCancel.Text" xml:space="preserve">
+    <value>Откажи</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Прекини</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonRetry.Text" xml:space="preserve">
+    <value>П&amp;окушај поново</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Занемари</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Да</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Не</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonYesAll.Text" xml:space="preserve">
+    <value>Да за &amp;све</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Избриши</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Све</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Прескочи</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonNoAll.Text" xml:space="preserve">
+    <value>Не за с&amp;ве</value>
+  </data>
+  <data name="uk-UA.LanguageName" xml:space="preserve">
+    <value>Українська</value>
+  </data>
+  <data name="uk-UA.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Копіювати</value>
+  </data>
+  <data name="uk-UA.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="uk-UA.ButtonCancel.Text" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="uk-UA.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Перервати</value>
+  </data>
+  <data name="uk-UA.ButtonRetry.Text" xml:space="preserve">
+    <value>П&amp;овторити</value>
+  </data>
+  <data name="uk-UA.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Ігнорувати</value>
+  </data>
+  <data name="uk-UA.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Так</value>
+  </data>
+  <data name="uk-UA.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Ні</value>
+  </data>
+  <data name="uk-UA.ButtonYesAll.Text" xml:space="preserve">
+    <value>Так для &amp;всіх</value>
+  </data>
+  <data name="uk-UA.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Видалити</value>
+  </data>
+  <data name="uk-UA.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Усі</value>
+  </data>
+  <data name="uk-UA.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Пропустити</value>
+  </data>
+  <data name="uk-UA.ButtonNoAll.Text" xml:space="preserve">
+    <value>Ні для в&amp;сіх</value>
+  </data>
+  <data name="ru-RU.LanguageName" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="ru-RU.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Копировать</value>
+  </data>
+  <data name="ru-RU.ButtonOK.Text" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ru-RU.ButtonCancel.Text" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="ru-RU.ButtonAbort.Text" xml:space="preserve">
+    <value>&amp;Прервать</value>
+  </data>
+  <data name="ru-RU.ButtonRetry.Text" xml:space="preserve">
+    <value>П&amp;овторить</value>
+  </data>
+  <data name="ru-RU.ButtonIgnore.Text" xml:space="preserve">
+    <value>&amp;Игнорировать</value>
+  </data>
+  <data name="ru-RU.ButtonYes.Text" xml:space="preserve">
+    <value>&amp;Да</value>
+  </data>
+  <data name="ru-RU.ButtonNo.Text" xml:space="preserve">
+    <value>&amp;Нет</value>
+  </data>
+  <data name="ru-RU.ButtonYesAll.Text" xml:space="preserve">
+    <value>Да для &amp;всех</value>
+  </data>
+  <data name="ru-RU.ButtonDelete.Text" xml:space="preserve">
+    <value>&amp;Удалить</value>
+  </data>
+  <data name="ru-RU.ButtonAll.Text" xml:space="preserve">
+    <value>&amp;Все</value>
+  </data>
+  <data name="ru-RU.ButtonSkip.Text" xml:space="preserve">
+    <value>&amp;Пропустить</value>
+  </data>
+  <data name="ru-RU.ButtonNoAll.Text" xml:space="preserve">
+    <value>Нет для в&amp;сех</value>
+  </data>
+</root>

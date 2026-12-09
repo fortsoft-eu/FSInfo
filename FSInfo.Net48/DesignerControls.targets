@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Expose the original controls through the project's references while the designer loads. -->
+  <PropertyGroup>
+    <_DesignerControlsName>$(MSBuildProjectName).DesignerControls</_DesignerControlsName>
+    <_DesignerControlsAssembly>$(IntermediateOutputPath)$(_DesignerControlsName).dll</_DesignerControlsAssembly>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(BuildingInsideVisualStudio)' == 'true' Or '$(DesignTimeBuild)' == 'true'">
+    <_DesignerControl Include="$(SharedSourceDirectory)ComboBox.cs" />
+    <_DesignerControl Include="$(SharedSourceDirectory)LinkLabel.cs" />
+    <_DesignerControl Include="$(SharedSourceDirectory)RichTextBox.cs" />
+    <_DesignerControl Include="$(SharedSourceDirectory)TextBox.cs" />
+    <Reference Include="$(_DesignerControlsName)">
+      <HintPath>$(_DesignerControlsAssembly)</HintPath>
+      <Aliases>FSInfoDesigner</Aliases>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="PrepareDesignerControls" BeforeTargets="ResolveAssemblyReferences"
+      DependsOnTargets="GetReferenceAssemblyPaths"
+      Condition="'$(BuildingProject)' != 'true' And '@(_DesignerControl)' != ''"
+      Inputs="@(_DesignerControl);$(MSBuildAllProjects)" Outputs="$(_DesignerControlsAssembly)">
+    <ItemGroup>
+      <_DesignerFrameworkReference Include="mscorlib;System;System.Drawing;System.Windows.Forms" />
+    </ItemGroup>
+    <ResolveAssemblyReference Assemblies="@(_DesignerFrameworkReference)"
+        TargetFrameworkDirectories="$(TargetFrameworkDirectory)"
+        SearchPaths="{TargetFrameworkDirectory}" FindDependencies="false">
+      <Output TaskParameter="ResolvedFiles" ItemName="_ResolvedDesignerFrameworkReference" />
+    </ResolveAssemblyReference>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Csc Sources="@(_DesignerControl)" References="@(_ResolvedDesignerFrameworkReference)"
+        OutputAssembly="$(_DesignerControlsAssembly)" TargetType="library"
+        ToolExe="$(CscToolExe)" ToolPath="$(CscToolPath)"
+        LangVersion="$(LangVersion)" DefineConstants="$(DefineConstants)"
+        NoConfig="true" NoStandardLib="true" />
+    <ItemGroup>
+      <FileWrites Include="$(_DesignerControlsAssembly)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="ExcludeDesignerControlsFromBuild" BeforeTargets="ResolveAssemblyReferences"
+      Condition="'$(BuildingProject)' == 'true'">
+    <ItemGroup>
+      <Reference Remove="$(_DesignerControlsName)" />
+    </ItemGroup>
+  </Target>
+</Project>

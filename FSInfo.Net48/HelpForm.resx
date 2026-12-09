@@ -1,0 +1,1203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Languages" xml:space="preserve">
+    <value>cs-CZ;en-US;en-GB;en-AU;de-DE;fr-FR;es-ES;it-IT;pt-PT;pl-PL;sk-SK;da-DK;fi-FI;is-IS;nb-NO;sv-SE;tr-TR;et-EE;ga-IE;lt-LT;lv-LV;hu-HU;mt-MT;nl-NL;ro-RO;el-GR;bs-Latn-BA;hr-HR;sl-SI;sr-Latn-ME;be-BY;bg-BG;mk-MK;sr-Cyrl-RS;uk-UA;ru-RU</value>
+  </data>
+  <data name="cs-CZ.LanguageName" xml:space="preserve">
+    <value>Čeština</value>
+  </data>
+  <data name="cs-CZ.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopírovat</value>
+  </data>
+  <data name="cs-CZ.SelectAll.Text" xml:space="preserve">
+    <value>Vybrat &amp;vše</value>
+  </data>
+  <data name="cs-CZ.button.Text" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="cs-CZ.Find.Text" xml:space="preserve">
+    <value>&amp;Najít...</value>
+  </data>
+  <data name="cs-CZ.FindNext.Text" xml:space="preserve">
+    <value>Najít &amp;další</value>
+  </data>
+  <data name="cs-CZ.FindPrevious.Text" xml:space="preserve">
+    <value>Najít &amp;předchozí</value>
+  </data>
+  <data name="en-US.LanguageName" xml:space="preserve">
+    <value>English (US)</value>
+  </data>
+  <data name="en-US.Copy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-US.SelectAll.Text" xml:space="preserve">
+    <value>Select &amp;all</value>
+  </data>
+  <data name="en-US.button.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-US.Find.Text" xml:space="preserve">
+    <value>&amp;Find...</value>
+  </data>
+  <data name="en-US.FindNext.Text" xml:space="preserve">
+    <value>Find &amp;next</value>
+  </data>
+  <data name="en-US.FindPrevious.Text" xml:space="preserve">
+    <value>Find pre&amp;vious</value>
+  </data>
+  <data name="en-GB.LanguageName" xml:space="preserve">
+    <value>English (UK)</value>
+  </data>
+  <data name="en-GB.Copy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-GB.SelectAll.Text" xml:space="preserve">
+    <value>Select &amp;all</value>
+  </data>
+  <data name="en-GB.button.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-GB.Find.Text" xml:space="preserve">
+    <value>&amp;Find...</value>
+  </data>
+  <data name="en-GB.FindNext.Text" xml:space="preserve">
+    <value>Find &amp;next</value>
+  </data>
+  <data name="en-GB.FindPrevious.Text" xml:space="preserve">
+    <value>Find pre&amp;vious</value>
+  </data>
+  <data name="en-AU.LanguageName" xml:space="preserve">
+    <value>English (Australia)</value>
+  </data>
+  <data name="en-AU.Copy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-AU.SelectAll.Text" xml:space="preserve">
+    <value>Select &amp;all</value>
+  </data>
+  <data name="en-AU.button.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-AU.Find.Text" xml:space="preserve">
+    <value>&amp;Find...</value>
+  </data>
+  <data name="en-AU.FindNext.Text" xml:space="preserve">
+    <value>Find &amp;next</value>
+  </data>
+  <data name="en-AU.FindPrevious.Text" xml:space="preserve">
+    <value>Find pre&amp;vious</value>
+  </data>
+  <data name="de-DE.LanguageName" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="de-DE.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopieren</value>
+  </data>
+  <data name="de-DE.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Alles auswählen</value>
+  </data>
+  <data name="de-DE.button.Text" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="de-DE.Find.Text" xml:space="preserve">
+    <value>&amp;Suchen...</value>
+  </data>
+  <data name="de-DE.FindNext.Text" xml:space="preserve">
+    <value>&amp;Weitersuchen</value>
+  </data>
+  <data name="de-DE.FindPrevious.Text" xml:space="preserve">
+    <value>&amp;Vorheriges suchen</value>
+  </data>
+  <data name="fr-FR.LanguageName" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="fr-FR.Copy.Text" xml:space="preserve">
+    <value>&amp;Copier</value>
+  </data>
+  <data name="fr-FR.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Tout sélectionner</value>
+  </data>
+  <data name="fr-FR.button.Text" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="fr-FR.Find.Text" xml:space="preserve">
+    <value>&amp;Rechercher...</value>
+  </data>
+  <data name="fr-FR.FindNext.Text" xml:space="preserve">
+    <value>&amp;Suivant</value>
+  </data>
+  <data name="fr-FR.FindPrevious.Text" xml:space="preserve">
+    <value>Rechercher &amp;le précédent</value>
+  </data>
+  <data name="es-ES.LanguageName" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="es-ES.Copy.Text" xml:space="preserve">
+    <value>&amp;Copiar</value>
+  </data>
+  <data name="es-ES.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Seleccionar todo</value>
+  </data>
+  <data name="es-ES.button.Text" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="es-ES.Find.Text" xml:space="preserve">
+    <value>&amp;Buscar...</value>
+  </data>
+  <data name="es-ES.FindNext.Text" xml:space="preserve">
+    <value>B&amp;uscar siguiente</value>
+  </data>
+  <data name="es-ES.FindPrevious.Text" xml:space="preserve">
+    <value>Buscar &amp;anterior</value>
+  </data>
+  <data name="it-IT.LanguageName" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="it-IT.Copy.Text" xml:space="preserve">
+    <value>&amp;Copia</value>
+  </data>
+  <data name="it-IT.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Seleziona tutto</value>
+  </data>
+  <data name="it-IT.button.Text" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="it-IT.Find.Text" xml:space="preserve">
+    <value>&amp;Trova...</value>
+  </data>
+  <data name="it-IT.FindNext.Text" xml:space="preserve">
+    <value>T&amp;rova successivo</value>
+  </data>
+  <data name="it-IT.FindPrevious.Text" xml:space="preserve">
+    <value>Trova &amp;precedente</value>
+  </data>
+  <data name="pt-PT.LanguageName" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="pt-PT.Copy.Text" xml:space="preserve">
+    <value>&amp;Copiar</value>
+  </data>
+  <data name="pt-PT.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Selecionar tudo</value>
+  </data>
+  <data name="pt-PT.button.Text" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="pt-PT.Find.Text" xml:space="preserve">
+    <value>&amp;Localizar...</value>
+  </data>
+  <data name="pt-PT.FindNext.Text" xml:space="preserve">
+    <value>L&amp;ocalizar seguinte</value>
+  </data>
+  <data name="pt-PT.FindPrevious.Text" xml:space="preserve">
+    <value>Localizar &amp;anterior</value>
+  </data>
+  <data name="pl-PL.LanguageName" xml:space="preserve">
+    <value>Polski</value>
+  </data>
+  <data name="pl-PL.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopiuj</value>
+  </data>
+  <data name="pl-PL.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Zaznacz wszystko</value>
+  </data>
+  <data name="pl-PL.button.Text" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="pl-PL.Find.Text" xml:space="preserve">
+    <value>Z&amp;najdź...</value>
+  </data>
+  <data name="pl-PL.FindNext.Text" xml:space="preserve">
+    <value>Zn&amp;ajdź następny</value>
+  </data>
+  <data name="pl-PL.FindPrevious.Text" xml:space="preserve">
+    <value>Zna&amp;jdź poprzedni</value>
+  </data>
+  <data name="sk-SK.LanguageName" xml:space="preserve">
+    <value>Slovenčina</value>
+  </data>
+  <data name="sk-SK.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopírovať</value>
+  </data>
+  <data name="sk-SK.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Vybrať všetko</value>
+  </data>
+  <data name="sk-SK.button.Text" xml:space="preserve">
+    <value>Zavrieť</value>
+  </data>
+  <data name="sk-SK.Find.Text" xml:space="preserve">
+    <value>&amp;Hľadať...</value>
+  </data>
+  <data name="sk-SK.FindNext.Text" xml:space="preserve">
+    <value>Hľadať ď&amp;alej</value>
+  </data>
+  <data name="sk-SK.FindPrevious.Text" xml:space="preserve">
+    <value>&amp;Nájsť predchádzajúci</value>
+  </data>
+  <data name="da-DK.LanguageName" xml:space="preserve">
+    <value>Dansk</value>
+  </data>
+  <data name="da-DK.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopiér</value>
+  </data>
+  <data name="da-DK.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Vælg alle</value>
+  </data>
+  <data name="da-DK.button.Text" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="da-DK.Find.Text" xml:space="preserve">
+    <value>&amp;Find...</value>
+  </data>
+  <data name="da-DK.FindNext.Text" xml:space="preserve">
+    <value>Find &amp;næste</value>
+  </data>
+  <data name="da-DK.FindPrevious.Text" xml:space="preserve">
+    <value>Fin&amp;d forrige</value>
+  </data>
+  <data name="fi-FI.LanguageName" xml:space="preserve">
+    <value>Suomi</value>
+  </data>
+  <data name="fi-FI.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopioi</value>
+  </data>
+  <data name="fi-FI.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Valitse kaikki</value>
+  </data>
+  <data name="fi-FI.button.Text" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="fi-FI.Find.Text" xml:space="preserve">
+    <value>&amp;Etsi...</value>
+  </data>
+  <data name="fi-FI.FindNext.Text" xml:space="preserve">
+    <value>Etsi &amp;seuraava</value>
+  </data>
+  <data name="fi-FI.FindPrevious.Text" xml:space="preserve">
+    <value>Ets&amp;i edellinen</value>
+  </data>
+  <data name="is-IS.LanguageName" xml:space="preserve">
+    <value>Íslenska</value>
+  </data>
+  <data name="is-IS.Copy.Text" xml:space="preserve">
+    <value>&amp;Afrita</value>
+  </data>
+  <data name="is-IS.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Velja allt</value>
+  </data>
+  <data name="is-IS.button.Text" xml:space="preserve">
+    <value>Loka</value>
+  </data>
+  <data name="is-IS.Find.Text" xml:space="preserve">
+    <value>&amp;Finna...</value>
+  </data>
+  <data name="is-IS.FindNext.Text" xml:space="preserve">
+    <value>Finna &amp;næsta</value>
+  </data>
+  <data name="is-IS.FindPrevious.Text" xml:space="preserve">
+    <value>F&amp;inna fyrra</value>
+  </data>
+  <data name="nb-NO.LanguageName" xml:space="preserve">
+    <value>Norsk (bokmål)</value>
+  </data>
+  <data name="nb-NO.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopier</value>
+  </data>
+  <data name="nb-NO.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Velg alle</value>
+  </data>
+  <data name="nb-NO.button.Text" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="nb-NO.Find.Text" xml:space="preserve">
+    <value>&amp;Finn...</value>
+  </data>
+  <data name="nb-NO.FindNext.Text" xml:space="preserve">
+    <value>Finn &amp;neste</value>
+  </data>
+  <data name="nb-NO.FindPrevious.Text" xml:space="preserve">
+    <value>F&amp;inn forrige</value>
+  </data>
+  <data name="sv-SE.LanguageName" xml:space="preserve">
+    <value>Svenska</value>
+  </data>
+  <data name="sv-SE.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopiera</value>
+  </data>
+  <data name="sv-SE.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Markera alla</value>
+  </data>
+  <data name="sv-SE.button.Text" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="sv-SE.Find.Text" xml:space="preserve">
+    <value>&amp;Sök...</value>
+  </data>
+  <data name="sv-SE.FindNext.Text" xml:space="preserve">
+    <value>Sök &amp;nästa</value>
+  </data>
+  <data name="sv-SE.FindPrevious.Text" xml:space="preserve">
+    <value>S&amp;ök föregående</value>
+  </data>
+  <data name="tr-TR.LanguageName" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="tr-TR.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopyala</value>
+  </data>
+  <data name="tr-TR.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Tümünü seç</value>
+  </data>
+  <data name="tr-TR.button.Text" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="tr-TR.Find.Text" xml:space="preserve">
+    <value>&amp;Bul...</value>
+  </data>
+  <data name="tr-TR.FindNext.Text" xml:space="preserve">
+    <value>&amp;Sonrakini bul</value>
+  </data>
+  <data name="tr-TR.FindPrevious.Text" xml:space="preserve">
+    <value>Ö&amp;ncekini bul</value>
+  </data>
+  <data name="et-EE.LanguageName" xml:space="preserve">
+    <value>Eesti</value>
+  </data>
+  <data name="et-EE.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopeeri</value>
+  </data>
+  <data name="et-EE.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Vali kõik</value>
+  </data>
+  <data name="et-EE.button.Text" xml:space="preserve">
+    <value>Sule</value>
+  </data>
+  <data name="et-EE.Find.Text" xml:space="preserve">
+    <value>&amp;Otsi...</value>
+  </data>
+  <data name="et-EE.FindNext.Text" xml:space="preserve">
+    <value>Otsi &amp;järgmine</value>
+  </data>
+  <data name="et-EE.FindPrevious.Text" xml:space="preserve">
+    <value>O&amp;tsi eelmine</value>
+  </data>
+  <data name="ga-IE.LanguageName" xml:space="preserve">
+    <value>Gaeilge</value>
+  </data>
+  <data name="ga-IE.Copy.Text" xml:space="preserve">
+    <value>&amp;Cóipeáil</value>
+  </data>
+  <data name="ga-IE.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Roghnaigh uile</value>
+  </data>
+  <data name="ga-IE.button.Text" xml:space="preserve">
+    <value>Dún</value>
+  </data>
+  <data name="ga-IE.Find.Text" xml:space="preserve">
+    <value>&amp;Aimsigh...</value>
+  </data>
+  <data name="ga-IE.FindNext.Text" xml:space="preserve">
+    <value>An chéad cheann &amp;eile</value>
+  </data>
+  <data name="ga-IE.FindPrevious.Text" xml:space="preserve">
+    <value>A&amp;imsigh an ceann roimhe</value>
+  </data>
+  <data name="lt-LT.LanguageName" xml:space="preserve">
+    <value>Lietuvių</value>
+  </data>
+  <data name="lt-LT.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopijuoti</value>
+  </data>
+  <data name="lt-LT.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Pažymėti viską</value>
+  </data>
+  <data name="lt-LT.button.Text" xml:space="preserve">
+    <value>Uždaryti</value>
+  </data>
+  <data name="lt-LT.Find.Text" xml:space="preserve">
+    <value>&amp;Rasti...</value>
+  </data>
+  <data name="lt-LT.FindNext.Text" xml:space="preserve">
+    <value>R&amp;asti kitą</value>
+  </data>
+  <data name="lt-LT.FindPrevious.Text" xml:space="preserve">
+    <value>Ras&amp;ti ankstesnį</value>
+  </data>
+  <data name="lv-LV.LanguageName" xml:space="preserve">
+    <value>Latviešu</value>
+  </data>
+  <data name="lv-LV.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopēt</value>
+  </data>
+  <data name="lv-LV.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Atlasīt visu</value>
+  </data>
+  <data name="lv-LV.button.Text" xml:space="preserve">
+    <value>Aizvērt</value>
+  </data>
+  <data name="lv-LV.Find.Text" xml:space="preserve">
+    <value>A&amp;trast...</value>
+  </data>
+  <data name="lv-LV.FindNext.Text" xml:space="preserve">
+    <value>Atrast &amp;nākamo</value>
+  </data>
+  <data name="lv-LV.FindPrevious.Text" xml:space="preserve">
+    <value>Atrast &amp;iepriekšējo</value>
+  </data>
+  <data name="hu-HU.LanguageName" xml:space="preserve">
+    <value>Magyar</value>
+  </data>
+  <data name="hu-HU.Copy.Text" xml:space="preserve">
+    <value>&amp;Másolás</value>
+  </data>
+  <data name="hu-HU.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Összes kijelölése</value>
+  </data>
+  <data name="hu-HU.button.Text" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="hu-HU.Find.Text" xml:space="preserve">
+    <value>&amp;Keresés...</value>
+  </data>
+  <data name="hu-HU.FindNext.Text" xml:space="preserve">
+    <value>Kö&amp;vetkező</value>
+  </data>
+  <data name="hu-HU.FindPrevious.Text" xml:space="preserve">
+    <value>&amp;Előző keresése</value>
+  </data>
+  <data name="mt-MT.LanguageName" xml:space="preserve">
+    <value>Malti</value>
+  </data>
+  <data name="mt-MT.Copy.Text" xml:space="preserve">
+    <value>&amp;Ikkopja</value>
+  </data>
+  <data name="mt-MT.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Agħżel kollox</value>
+  </data>
+  <data name="mt-MT.button.Text" xml:space="preserve">
+    <value>Agħlaq</value>
+  </data>
+  <data name="mt-MT.Find.Text" xml:space="preserve">
+    <value>&amp;Sib...</value>
+  </data>
+  <data name="mt-MT.FindNext.Text" xml:space="preserve">
+    <value>Sib li &amp;jmiss</value>
+  </data>
+  <data name="mt-MT.FindPrevious.Text" xml:space="preserve">
+    <value>Sib ta’ &amp;qabel</value>
+  </data>
+  <data name="nl-NL.LanguageName" xml:space="preserve">
+    <value>Nederlands</value>
+  </data>
+  <data name="nl-NL.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopiëren</value>
+  </data>
+  <data name="nl-NL.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Alles selecteren</value>
+  </data>
+  <data name="nl-NL.button.Text" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="nl-NL.Find.Text" xml:space="preserve">
+    <value>&amp;Zoeken...</value>
+  </data>
+  <data name="nl-NL.FindNext.Text" xml:space="preserve">
+    <value>&amp;Volgende zoeken</value>
+  </data>
+  <data name="nl-NL.FindPrevious.Text" xml:space="preserve">
+    <value>V&amp;orige zoeken</value>
+  </data>
+  <data name="ro-RO.LanguageName" xml:space="preserve">
+    <value>Română</value>
+  </data>
+  <data name="ro-RO.Copy.Text" xml:space="preserve">
+    <value>&amp;Copiere</value>
+  </data>
+  <data name="ro-RO.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Selectare totală</value>
+  </data>
+  <data name="ro-RO.button.Text" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="ro-RO.Find.Text" xml:space="preserve">
+    <value>C&amp;aută...</value>
+  </data>
+  <data name="ro-RO.FindNext.Text" xml:space="preserve">
+    <value>Găsește &amp;următorul</value>
+  </data>
+  <data name="ro-RO.FindPrevious.Text" xml:space="preserve">
+    <value>Cau&amp;tă anteriorul</value>
+  </data>
+  <data name="el-GR.LanguageName" xml:space="preserve">
+    <value>Ελληνικά</value>
+  </data>
+  <data name="el-GR.Copy.Text" xml:space="preserve">
+    <value>&amp;Αντιγραφή</value>
+  </data>
+  <data name="el-GR.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Επιλογή όλων</value>
+  </data>
+  <data name="el-GR.button.Text" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="el-GR.Find.Text" xml:space="preserve">
+    <value>Ε&amp;ύρεση...</value>
+  </data>
+  <data name="el-GR.FindNext.Text" xml:space="preserve">
+    <value>Εύρεση επό&amp;μενου</value>
+  </data>
+  <data name="el-GR.FindPrevious.Text" xml:space="preserve">
+    <value>Εύ&amp;ρεση προηγούμενου</value>
+  </data>
+  <data name="bs-Latn-BA.LanguageName" xml:space="preserve">
+    <value>Bosanski</value>
+  </data>
+  <data name="bs-Latn-BA.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopiraj</value>
+  </data>
+  <data name="bs-Latn-BA.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Odaberi sve</value>
+  </data>
+  <data name="bs-Latn-BA.button.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="bs-Latn-BA.Find.Text" xml:space="preserve">
+    <value>&amp;Pronađi...</value>
+  </data>
+  <data name="bs-Latn-BA.FindNext.Text" xml:space="preserve">
+    <value>Pronađi &amp;sljedeće</value>
+  </data>
+  <data name="bs-Latn-BA.FindPrevious.Text" xml:space="preserve">
+    <value>Pro&amp;nađi prethodno</value>
+  </data>
+  <data name="hr-HR.LanguageName" xml:space="preserve">
+    <value>Hrvatski</value>
+  </data>
+  <data name="hr-HR.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopiraj</value>
+  </data>
+  <data name="hr-HR.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Odaberi sve</value>
+  </data>
+  <data name="hr-HR.button.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="hr-HR.Find.Text" xml:space="preserve">
+    <value>&amp;Pronađi...</value>
+  </data>
+  <data name="hr-HR.FindNext.Text" xml:space="preserve">
+    <value>Pronađi &amp;sljedeće</value>
+  </data>
+  <data name="hr-HR.FindPrevious.Text" xml:space="preserve">
+    <value>Pro&amp;nađi prethodno</value>
+  </data>
+  <data name="sl-SI.LanguageName" xml:space="preserve">
+    <value>Slovenščina</value>
+  </data>
+  <data name="sl-SI.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopiraj</value>
+  </data>
+  <data name="sl-SI.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Izberi vse</value>
+  </data>
+  <data name="sl-SI.button.Text" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+  <data name="sl-SI.Find.Text" xml:space="preserve">
+    <value>&amp;Najdi...</value>
+  </data>
+  <data name="sl-SI.FindNext.Text" xml:space="preserve">
+    <value>Najdi nas&amp;lednje</value>
+  </data>
+  <data name="sl-SI.FindPrevious.Text" xml:space="preserve">
+    <value>P&amp;oišči prejšnje</value>
+  </data>
+  <data name="sr-Latn-ME.LanguageName" xml:space="preserve">
+    <value>Crnogorski</value>
+  </data>
+  <data name="sr-Latn-ME.Copy.Text" xml:space="preserve">
+    <value>&amp;Kopiraj</value>
+  </data>
+  <data name="sr-Latn-ME.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Izaberi sve</value>
+  </data>
+  <data name="sr-Latn-ME.button.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="sr-Latn-ME.Find.Text" xml:space="preserve">
+    <value>&amp;Pronađi...</value>
+  </data>
+  <data name="sr-Latn-ME.FindNext.Text" xml:space="preserve">
+    <value>Pronađi &amp;sljedeće</value>
+  </data>
+  <data name="sr-Latn-ME.FindPrevious.Text" xml:space="preserve">
+    <value>Pr&amp;onađi prethodno</value>
+  </data>
+  <data name="be-BY.LanguageName" xml:space="preserve">
+    <value>Беларуская</value>
+  </data>
+  <data name="be-BY.Copy.Text" xml:space="preserve">
+    <value>&amp;Капіяваць</value>
+  </data>
+  <data name="be-BY.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Выбраць усё</value>
+  </data>
+  <data name="be-BY.button.Text" xml:space="preserve">
+    <value>Закрыць</value>
+  </data>
+  <data name="be-BY.Find.Text" xml:space="preserve">
+    <value>&amp;Знайсці...</value>
+  </data>
+  <data name="be-BY.FindNext.Text" xml:space="preserve">
+    <value>Знайсці &amp;далей</value>
+  </data>
+  <data name="be-BY.FindPrevious.Text" xml:space="preserve">
+    <value>З&amp;найсці папярэдняе</value>
+  </data>
+  <data name="bg-BG.LanguageName" xml:space="preserve">
+    <value>Български</value>
+  </data>
+  <data name="bg-BG.Copy.Text" xml:space="preserve">
+    <value>&amp;Копиране</value>
+  </data>
+  <data name="bg-BG.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Избиране на всичко</value>
+  </data>
+  <data name="bg-BG.button.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="bg-BG.Find.Text" xml:space="preserve">
+    <value>&amp;Търсене...</value>
+  </data>
+  <data name="bg-BG.FindNext.Text" xml:space="preserve">
+    <value>Намери &amp;следващ</value>
+  </data>
+  <data name="bg-BG.FindPrevious.Text" xml:space="preserve">
+    <value>&amp;Намери предишното</value>
+  </data>
+  <data name="mk-MK.LanguageName" xml:space="preserve">
+    <value>Македонски</value>
+  </data>
+  <data name="mk-MK.Copy.Text" xml:space="preserve">
+    <value>&amp;Копирај</value>
+  </data>
+  <data name="mk-MK.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Избери сè</value>
+  </data>
+  <data name="mk-MK.button.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="mk-MK.Find.Text" xml:space="preserve">
+    <value>&amp;Најди...</value>
+  </data>
+  <data name="mk-MK.FindNext.Text" xml:space="preserve">
+    <value>Најди &amp;следно</value>
+  </data>
+  <data name="mk-MK.FindPrevious.Text" xml:space="preserve">
+    <value>Н&amp;ајди претходно</value>
+  </data>
+  <data name="sr-Cyrl-RS.LanguageName" xml:space="preserve">
+    <value>Српски</value>
+  </data>
+  <data name="sr-Cyrl-RS.Copy.Text" xml:space="preserve">
+    <value>&amp;Копирај</value>
+  </data>
+  <data name="sr-Cyrl-RS.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Изабери све</value>
+  </data>
+  <data name="sr-Cyrl-RS.button.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="sr-Cyrl-RS.Find.Text" xml:space="preserve">
+    <value>&amp;Пронађи...</value>
+  </data>
+  <data name="sr-Cyrl-RS.FindNext.Text" xml:space="preserve">
+    <value>Пронађи &amp;следеће</value>
+  </data>
+  <data name="sr-Cyrl-RS.FindPrevious.Text" xml:space="preserve">
+    <value>Пр&amp;онађи претходно</value>
+  </data>
+  <data name="uk-UA.LanguageName" xml:space="preserve">
+    <value>Українська</value>
+  </data>
+  <data name="uk-UA.Copy.Text" xml:space="preserve">
+    <value>&amp;Копіювати</value>
+  </data>
+  <data name="uk-UA.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Вибрати все</value>
+  </data>
+  <data name="uk-UA.button.Text" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="uk-UA.Find.Text" xml:space="preserve">
+    <value>&amp;Знайти...</value>
+  </data>
+  <data name="uk-UA.FindNext.Text" xml:space="preserve">
+    <value>Знайти &amp;далі</value>
+  </data>
+  <data name="uk-UA.FindPrevious.Text" xml:space="preserve">
+    <value>З&amp;найти попереднє</value>
+  </data>
+  <data name="ru-RU.LanguageName" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="ru-RU.Copy.Text" xml:space="preserve">
+    <value>&amp;Копировать</value>
+  </data>
+  <data name="ru-RU.SelectAll.Text" xml:space="preserve">
+    <value>&amp;Выбрать всё</value>
+  </data>
+  <data name="ru-RU.button.Text" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="ru-RU.Find.Text" xml:space="preserve">
+    <value>&amp;Найти...</value>
+  </data>
+  <data name="ru-RU.FindNext.Text" xml:space="preserve">
+    <value>Найти &amp;далее</value>
+  </data>
+  <data name="ru-RU.FindPrevious.Text" xml:space="preserve">
+    <value>Н&amp;айти предыдущее</value>
+  </data>
+  <data name="cs-CZ.Print.Text" xml:space="preserve">
+    <value>&amp;Tisk...</value>
+  </data>
+  <data name="cs-CZ.PrintPreview.Text" xml:space="preserve">
+    <value>Ná&amp;hled tisku</value>
+  </data>
+  <data name="en-US.Print.Text" xml:space="preserve">
+    <value>&amp;Print...</value>
+  </data>
+  <data name="en-US.PrintPreview.Text" xml:space="preserve">
+    <value>Print p&amp;review</value>
+  </data>
+  <data name="en-GB.Print.Text" xml:space="preserve">
+    <value>&amp;Print...</value>
+  </data>
+  <data name="en-GB.PrintPreview.Text" xml:space="preserve">
+    <value>Print p&amp;review</value>
+  </data>
+  <data name="en-AU.Print.Text" xml:space="preserve">
+    <value>&amp;Print...</value>
+  </data>
+  <data name="en-AU.PrintPreview.Text" xml:space="preserve">
+    <value>Print p&amp;review</value>
+  </data>
+  <data name="de-DE.Print.Text" xml:space="preserve">
+    <value>&amp;Drucken...</value>
+  </data>
+  <data name="de-DE.PrintPreview.Text" xml:space="preserve">
+    <value>D&amp;ruckvorschau</value>
+  </data>
+  <data name="fr-FR.Print.Text" xml:space="preserve">
+    <value>&amp;Imprimer...</value>
+  </data>
+  <data name="fr-FR.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Aperçu avant impression</value>
+  </data>
+  <data name="es-ES.Print.Text" xml:space="preserve">
+    <value>&amp;Imprimir...</value>
+  </data>
+  <data name="es-ES.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Vista previa de impresión</value>
+  </data>
+  <data name="it-IT.Print.Text" xml:space="preserve">
+    <value>St&amp;ampa...</value>
+  </data>
+  <data name="it-IT.PrintPreview.Text" xml:space="preserve">
+    <value>Anteprima &amp;di stampa</value>
+  </data>
+  <data name="pt-PT.Print.Text" xml:space="preserve">
+    <value>&amp;Imprimir...</value>
+  </data>
+  <data name="pt-PT.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Pré-visualização de impressão</value>
+  </data>
+  <data name="pl-PL.Print.Text" xml:space="preserve">
+    <value>&amp;Drukuj...</value>
+  </data>
+  <data name="pl-PL.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Podgląd wydruku</value>
+  </data>
+  <data name="sk-SK.Print.Text" xml:space="preserve">
+    <value>&amp;Tlačiť...</value>
+  </data>
+  <data name="sk-SK.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Ukážka pred tlačou</value>
+  </data>
+  <data name="da-DK.Print.Text" xml:space="preserve">
+    <value>&amp;Udskriv...</value>
+  </data>
+  <data name="da-DK.PrintPreview.Text" xml:space="preserve">
+    <value>V&amp;is udskrift</value>
+  </data>
+  <data name="fi-FI.Print.Text" xml:space="preserve">
+    <value>&amp;Tulosta...</value>
+  </data>
+  <data name="fi-FI.PrintPreview.Text" xml:space="preserve">
+    <value>T&amp;ulostuksen esikatselu</value>
+  </data>
+  <data name="is-IS.Print.Text" xml:space="preserve">
+    <value>&amp;Prenta...</value>
+  </data>
+  <data name="is-IS.PrintPreview.Text" xml:space="preserve">
+    <value>F&amp;orskoðun prentunar</value>
+  </data>
+  <data name="nb-NO.Print.Text" xml:space="preserve">
+    <value>&amp;Skriv ut...</value>
+  </data>
+  <data name="nb-NO.PrintPreview.Text" xml:space="preserve">
+    <value>Forhåndsvisning &amp;av utskrift</value>
+  </data>
+  <data name="sv-SE.Print.Text" xml:space="preserve">
+    <value>Skriv &amp;ut...</value>
+  </data>
+  <data name="sv-SE.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Förhandsgranska utskrift</value>
+  </data>
+  <data name="tr-TR.Print.Text" xml:space="preserve">
+    <value>&amp;Yazdır...</value>
+  </data>
+  <data name="tr-TR.PrintPreview.Text" xml:space="preserve">
+    <value>Baskı &amp;önizleme</value>
+  </data>
+  <data name="et-EE.Print.Text" xml:space="preserve">
+    <value>&amp;Prindi...</value>
+  </data>
+  <data name="et-EE.PrintPreview.Text" xml:space="preserve">
+    <value>Prindi &amp;eelvaade</value>
+  </data>
+  <data name="ga-IE.Print.Text" xml:space="preserve">
+    <value>&amp;Priontáil...</value>
+  </data>
+  <data name="ga-IE.PrintPreview.Text" xml:space="preserve">
+    <value>R&amp;éamhamharc priontála</value>
+  </data>
+  <data name="lt-LT.Print.Text" xml:space="preserve">
+    <value>&amp;Spausdinti...</value>
+  </data>
+  <data name="lt-LT.PrintPreview.Text" xml:space="preserve">
+    <value>Spa&amp;udinio peržiūra</value>
+  </data>
+  <data name="lv-LV.Print.Text" xml:space="preserve">
+    <value>&amp;Drukāt...</value>
+  </data>
+  <data name="lv-LV.PrintPreview.Text" xml:space="preserve">
+    <value>Drukas &amp;priekšskatījums</value>
+  </data>
+  <data name="hu-HU.Print.Text" xml:space="preserve">
+    <value>&amp;Nyomtatás...</value>
+  </data>
+  <data name="hu-HU.PrintPreview.Text" xml:space="preserve">
+    <value>N&amp;yomtatási kép</value>
+  </data>
+  <data name="mt-MT.Print.Text" xml:space="preserve">
+    <value>S&amp;tampa...</value>
+  </data>
+  <data name="mt-MT.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Previżjoni tal-istampar</value>
+  </data>
+  <data name="nl-NL.Print.Text" xml:space="preserve">
+    <value>A&amp;fdrukken...</value>
+  </data>
+  <data name="nl-NL.PrintPreview.Text" xml:space="preserve">
+    <value>Af&amp;drukvoorbeeld</value>
+  </data>
+  <data name="ro-RO.Print.Text" xml:space="preserve">
+    <value>&amp;Imprimare...</value>
+  </data>
+  <data name="ro-RO.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Previzualizare imprimare</value>
+  </data>
+  <data name="el-GR.Print.Text" xml:space="preserve">
+    <value>Ε&amp;κτύπωση...</value>
+  </data>
+  <data name="el-GR.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Προεπισκόπηση εκτύπωσης</value>
+  </data>
+  <data name="bs-Latn-BA.Print.Text" xml:space="preserve">
+    <value>&amp;Štampaj...</value>
+  </data>
+  <data name="bs-Latn-BA.PrintPreview.Text" xml:space="preserve">
+    <value>P&amp;regled štampanja</value>
+  </data>
+  <data name="hr-HR.Print.Text" xml:space="preserve">
+    <value>&amp;Ispiši...</value>
+  </data>
+  <data name="hr-HR.PrintPreview.Text" xml:space="preserve">
+    <value>P&amp;retpregled ispisa</value>
+  </data>
+  <data name="sl-SI.Print.Text" xml:space="preserve">
+    <value>N&amp;atisni...</value>
+  </data>
+  <data name="sl-SI.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Predogled tiskanja</value>
+  </data>
+  <data name="sr-Latn-ME.Print.Text" xml:space="preserve">
+    <value>&amp;Štampaj...</value>
+  </data>
+  <data name="sr-Latn-ME.PrintPreview.Text" xml:space="preserve">
+    <value>P&amp;regled štampanja</value>
+  </data>
+  <data name="be-BY.Print.Text" xml:space="preserve">
+    <value>Д&amp;рукаваць...</value>
+  </data>
+  <data name="be-BY.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Папярэдні прагляд друку</value>
+  </data>
+  <data name="bg-BG.Print.Text" xml:space="preserve">
+    <value>&amp;Печат...</value>
+  </data>
+  <data name="bg-BG.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Визуализация на печата</value>
+  </data>
+  <data name="mk-MK.Print.Text" xml:space="preserve">
+    <value>&amp;Печати...</value>
+  </data>
+  <data name="mk-MK.PrintPreview.Text" xml:space="preserve">
+    <value>П&amp;реглед на печатењето</value>
+  </data>
+  <data name="sr-Cyrl-RS.Print.Text" xml:space="preserve">
+    <value>&amp;Штампај...</value>
+  </data>
+  <data name="sr-Cyrl-RS.PrintPreview.Text" xml:space="preserve">
+    <value>П&amp;реглед штампања</value>
+  </data>
+  <data name="uk-UA.Print.Text" xml:space="preserve">
+    <value>Д&amp;рукувати...</value>
+  </data>
+  <data name="uk-UA.PrintPreview.Text" xml:space="preserve">
+    <value>&amp;Попередній перегляд друку</value>
+  </data>
+  <data name="ru-RU.Print.Text" xml:space="preserve">
+    <value>&amp;Печать...</value>
+  </data>
+  <data name="ru-RU.PrintPreview.Text" xml:space="preserve">
+    <value>П&amp;редварительный просмотр печати</value>
+  </data>
+  <data name="cs-CZ.Caption.Text" xml:space="preserve">
+    <value>Nápověda</value>
+  </data>
+  <data name="en-US.Caption.Text" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="en-GB.Caption.Text" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="en-AU.Caption.Text" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="de-DE.Caption.Text" xml:space="preserve">
+    <value>Hilfe</value>
+  </data>
+  <data name="fr-FR.Caption.Text" xml:space="preserve">
+    <value>Aide</value>
+  </data>
+  <data name="es-ES.Caption.Text" xml:space="preserve">
+    <value>Ayuda</value>
+  </data>
+  <data name="it-IT.Caption.Text" xml:space="preserve">
+    <value>Guida</value>
+  </data>
+  <data name="pt-PT.Caption.Text" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="pl-PL.Caption.Text" xml:space="preserve">
+    <value>Pomoc</value>
+  </data>
+  <data name="sk-SK.Caption.Text" xml:space="preserve">
+    <value>Pomoc</value>
+  </data>
+  <data name="da-DK.Caption.Text" xml:space="preserve">
+    <value>Hjælp</value>
+  </data>
+  <data name="fi-FI.Caption.Text" xml:space="preserve">
+    <value>Ohje</value>
+  </data>
+  <data name="is-IS.Caption.Text" xml:space="preserve">
+    <value>Hjálp</value>
+  </data>
+  <data name="nb-NO.Caption.Text" xml:space="preserve">
+    <value>Hjelp</value>
+  </data>
+  <data name="sv-SE.Caption.Text" xml:space="preserve">
+    <value>Hjälp</value>
+  </data>
+  <data name="tr-TR.Caption.Text" xml:space="preserve">
+    <value>Yardım</value>
+  </data>
+  <data name="et-EE.Caption.Text" xml:space="preserve">
+    <value>Spikker</value>
+  </data>
+  <data name="ga-IE.Caption.Text" xml:space="preserve">
+    <value>Cabhair</value>
+  </data>
+  <data name="lt-LT.Caption.Text" xml:space="preserve">
+    <value>Žinynas</value>
+  </data>
+  <data name="lv-LV.Caption.Text" xml:space="preserve">
+    <value>Palīdzība</value>
+  </data>
+  <data name="hu-HU.Caption.Text" xml:space="preserve">
+    <value>Súgó</value>
+  </data>
+  <data name="mt-MT.Caption.Text" xml:space="preserve">
+    <value>Għajnuna</value>
+  </data>
+  <data name="nl-NL.Caption.Text" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="ro-RO.Caption.Text" xml:space="preserve">
+    <value>Ajutor</value>
+  </data>
+  <data name="el-GR.Caption.Text" xml:space="preserve">
+    <value>Βοήθεια</value>
+  </data>
+  <data name="bs-Latn-BA.Caption.Text" xml:space="preserve">
+    <value>Pomoć</value>
+  </data>
+  <data name="hr-HR.Caption.Text" xml:space="preserve">
+    <value>Pomoć</value>
+  </data>
+  <data name="sl-SI.Caption.Text" xml:space="preserve">
+    <value>Pomoč</value>
+  </data>
+  <data name="sr-Latn-ME.Caption.Text" xml:space="preserve">
+    <value>Pomoć</value>
+  </data>
+  <data name="be-BY.Caption.Text" xml:space="preserve">
+    <value>Даведка</value>
+  </data>
+  <data name="bg-BG.Caption.Text" xml:space="preserve">
+    <value>Помощ</value>
+  </data>
+  <data name="mk-MK.Caption.Text" xml:space="preserve">
+    <value>Помош</value>
+  </data>
+  <data name="sr-Cyrl-RS.Caption.Text" xml:space="preserve">
+    <value>Помоћ</value>
+  </data>
+  <data name="uk-UA.Caption.Text" xml:space="preserve">
+    <value>Довідка</value>
+  </data>
+  <data name="ru-RU.Caption.Text" xml:space="preserve">
+    <value>Справка</value>
+  </data>
+</root>

@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="14.0" DefaultTargets="Build">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{BE456264-A3CD-4539-A05C-86197FAC34EA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>FSInfo</RootNamespace>
+    <AssemblyName>FSInfo</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>6</LangVersion>
+    <StartupObject>FSInfo.Program</StartupObject>
+    <SharedSourceDirectory>$(MSBuildThisFileDirectory)..\FSInfo.Net48\</SharedSourceDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>obj\$(Configuration)\Application.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\FSInfo.Net48\MessageForm.cs">
+      <Link>MessageForm.cs</Link>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\MessageForm.Designer.cs">
+      <Link>MessageForm.Designer.cs</Link>
+      <DependentUpon>MessageForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="..\FSInfo.Net48\MessageForm.resx">
+      <Link>MessageForm.resx</Link>
+      <DependentUpon>MessageForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="..\FSInfo.Net48\UpdateCheckForm.cs">
+      <Link>UpdateCheckForm.cs</Link>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\UpdateCheckForm.Designer.cs">
+      <Link>UpdateCheckForm.Designer.cs</Link>
+      <DependentUpon>UpdateCheckForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="..\FSInfo.Net48\UpdateCheckForm.resx">
+      <Link>UpdateCheckForm.resx</Link>
+      <DependentUpon>UpdateCheckForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <Reference Include="System" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\FSInfo.Net48\PersistWindowState.cs">
+      <Link>PersistWindowState.cs</Link>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\MainForm.cs">
+      <SubType>Form</SubType>
+      <Link>MainForm.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <Link>MainForm.Designer.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\AboutForm.cs">
+      <SubType>Form</SubType>
+      <Link>AboutForm.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\AboutForm.Designer.cs">
+      <DependentUpon>AboutForm.cs</DependentUpon>
+      <Link>AboutForm.Designer.cs</Link>
+    </Compile>
+    <EmbeddedResource Include="..\FSInfo.Net48\AboutForm.resx">
+      <DependentUpon>AboutForm.cs</DependentUpon>
+      <Link>AboutForm.resx</Link>
+    </EmbeddedResource>
+    <Compile Include="..\FSInfo.Net48\HelpForm.cs">
+      <SubType>Form</SubType>
+      <Link>HelpForm.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\HelpForm.Designer.cs">
+      <DependentUpon>HelpForm.cs</DependentUpon>
+      <Link>HelpForm.Designer.cs</Link>
+    </Compile>
+    <EmbeddedResource Include="..\FSInfo.Net48\HelpForm.resx">
+      <DependentUpon>HelpForm.cs</DependentUpon>
+      <Link>HelpForm.resx</Link>
+    </EmbeddedResource>
+    <Compile Include="..\FSInfo.Net48\FindForm.cs">
+      <SubType>Form</SubType>
+      <Link>FindForm.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\FindForm.Designer.cs">
+      <DependentUpon>FindForm.cs</DependentUpon>
+      <Link>FindForm.Designer.cs</Link>
+    </Compile>
+    <EmbeddedResource Include="..\FSInfo.Net48\FindForm.resx">
+      <DependentUpon>FindForm.cs</DependentUpon>
+      <Link>FindForm.resx</Link>
+    </EmbeddedResource>
+    <Compile Include="..\FSInfo.Net48\Program.cs">
+      <Link>Program.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\RichTextBox.cs">
+      <SubType>Component</SubType>
+      <Link>RichTextBox.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\SingleInstance.cs">
+      <Link>SingleInstance.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\TextSearch.cs">
+      <Link>TextSearch.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\TextBox.cs">
+      <SubType>Component</SubType>
+      <Link>TextBox.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\ComboBox.cs">
+      <SubType>Component</SubType>
+      <Link>ComboBox.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\LinkLabel.cs">
+      <SubType>Component</SubType>
+      <Link>LinkLabel.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\Print.cs">
+      <Link>Print.cs</Link>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\Properties\AssemblyInfo.cs">
+      <Link>Properties\AssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\FSInfo.Net48\Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <Link>Properties\Resources.Designer.cs</Link>
+    </Compile>
+    <EmbeddedResource Include="..\FSInfo.Net48\Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+      <Link>Properties\Resources.resx</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\license.txt">
+      <LogicalName>FSInfo.License.txt</LogicalName>
+      <Link>Resources\license.txt</Link>
+    </EmbeddedResource>
+    <Compile Include="..\FSInfo.Net48\IconLibrary.cs">
+      <Link>IconLibrary.cs</Link>
+    </Compile>
+    <None Include="..\FSInfo.Net48\prepare.ps1">
+      <Link>prepare.ps1</Link>
+    </None>
+    <Content Include="..\FSInfo.Net48\Resources\Resources.dll">
+      <Link>Resources\Resources.dll</Link>
+      <TargetPath>Resources.dll</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SharedSourceDirectory)DesignerControls.targets" />
+  <Target Name="PrepareLocalResourceInputs" BeforeTargets="CoreResGen" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <LocalResourceDirectory>$(LocalAppData)\FortSoft\Build\FSInfo\$(MSBuildProjectName)\$(Configuration)\</LocalResourceDirectory>
+      <_ResourceStateFile>$(IntermediateOutputPath)$(MSBuildProjectFile).GenerateResource.Cache</_ResourceStateFile>
+      <_ResourceStateToolsetFile>$(_ResourceStateFile).toolset</_ResourceStateToolsetFile>
+      <_ResourceStateToolset>$(MSBuildToolsVersion)|$(MSBuildVersion)|$(MSBuildRuntimeType)</_ResourceStateToolset>
+    </PropertyGroup>
+    <ReadLinesFromFile File="$(_ResourceStateToolsetFile)" Condition="Exists('$(_ResourceStateToolsetFile)')">
+      <Output TaskParameter="Lines" ItemName="_PreviousResourceStateToolset" />
+    </ReadLinesFromFile>
+    <Delete Files="$(_ResourceStateFile)"
+        Condition="'@(_PreviousResourceStateToolset)' != '$(_ResourceStateToolset)' And Exists('$(_ResourceStateFile)')" />
+    <WriteLinesToFile File="$(_ResourceStateToolsetFile)" Lines="$(_ResourceStateToolset)" Overwrite="true"
+        Condition="'@(_PreviousResourceStateToolset)' != '$(_ResourceStateToolset)'" />
+    <ItemGroup>
+      <FileWrites Include="$(_ResourceStateToolsetFile)" />
+    </ItemGroup>
+    <ItemGroup>
+      <_LocalResourceInput Include="@(EmbeddedResource)" Condition="'%(EmbeddedResource.Type)' == 'Resx'">
+        <LocalFile>$(LocalResourceDirectory)%(Filename)%(Extension)</LocalFile>
+      </_LocalResourceInput>
+    </ItemGroup>
+    <Copy SourceFiles="@(_LocalResourceInput)" DestinationFiles="@(_LocalResourceInput->'%(LocalFile)')" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <EmbeddedResource Remove="@(_LocalResourceInput)" />
+      <EmbeddedResource Include="@(_LocalResourceInput->'%(LocalFile)')" />
+    </ItemGroup>
+  </Target>
+  <Target Name="PrepareApplicationIcon" BeforeTargets="CoreCompile" Condition="'$(DesignTimeBuild)' != 'true'" Inputs="$(SharedSourceDirectory)Resources\Resources.dll;$(SharedSourceDirectory)IconLibrary.cs;$(SharedSourceDirectory)prepare.ps1" Outputs="$(ProjectDir)$(ApplicationIcon)">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(SharedSourceDirectory)prepare.ps1&quot; -OutputPath &quot;$(ProjectDir)$(ApplicationIcon)&quot;" />
+    <ItemGroup>
+      <FileWrites Include="$(ProjectDir)$(ApplicationIcon)" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,2286 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <metadata name="toolTip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="Languages" xml:space="preserve">
+    <value>cs-CZ;en-US;en-GB;en-AU;de-DE;fr-FR;es-ES;it-IT;pt-PT;pl-PL;sk-SK;da-DK;fi-FI;is-IS;nb-NO;sv-SE;tr-TR;et-EE;ga-IE;lt-LT;lv-LV;hu-HU;mt-MT;nl-NL;ro-RO;el-GR;bs-Latn-BA;hr-HR;sl-SI;sr-Latn-ME;be-BY;bg-BG;mk-MK;sr-Cyrl-RS;uk-UA;ru-RU</value>
+  </data>
+  <data name="cs-CZ.LanguageName" xml:space="preserve">
+    <value>Čeština</value>
+  </data>
+  <data name="cs-CZ.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Kontrola aktualizací</value>
+  </data>
+  <data name="cs-CZ.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Aktuální verze:</value>
+  </data>
+  <data name="cs-CZ.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Dostupná verze:</value>
+  </data>
+  <data name="cs-CZ.LabelWebsite.Text" xml:space="preserve">
+    <value>Web:</value>
+  </data>
+  <data name="cs-CZ.ButtonClose.Text" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="cs-CZ.ToolTipVisit.Text" xml:space="preserve">
+    <value>Navštívit web</value>
+  </data>
+  <data name="cs-CZ.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Neplatná odpověď serveru</value>
+  </data>
+  <data name="cs-CZ.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Chyba při kontrole aktualizací. Zkuste to později.</value>
+  </data>
+  <data name="cs-CZ.MessageConnecting.Text" xml:space="preserve">
+    <value>Připojování...</value>
+  </data>
+  <data name="cs-CZ.MessageUpToDate.Text" xml:space="preserve">
+    <value>Aplikace je aktuální.</value>
+  </data>
+  <data name="cs-CZ.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Je k dispozici aktualizace.</value>
+  </data>
+  <data name="cs-CZ.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopírovat verzi</value>
+  </data>
+  <data name="cs-CZ.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopírovat</value>
+  </data>
+  <data name="cs-CZ.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Otevřít ve výchozím prohlížeči</value>
+  </data>
+  <data name="cs-CZ.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopírovat &amp;adresu</value>
+  </data>
+  <data name="cs-CZ.label1.Text" xml:space="preserve">
+    <value>Aktuální verze:</value>
+  </data>
+  <data name="cs-CZ.label3.Text" xml:space="preserve">
+    <value>Dostupná verze:</value>
+  </data>
+  <data name="cs-CZ.label6.Text" xml:space="preserve">
+    <value>Web:</value>
+  </data>
+  <data name="cs-CZ.button.Text" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="en-US.LanguageName" xml:space="preserve">
+    <value>English (US)</value>
+  </data>
+  <data name="en-US.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Update Check</value>
+  </data>
+  <data name="en-US.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Current version:</value>
+  </data>
+  <data name="en-US.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Available version:</value>
+  </data>
+  <data name="en-US.LabelWebsite.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="en-US.ButtonClose.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-US.ToolTipVisit.Text" xml:space="preserve">
+    <value>Visit website</value>
+  </data>
+  <data name="en-US.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Invalid server response</value>
+  </data>
+  <data name="en-US.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Error checking for updates. Please try again later.</value>
+  </data>
+  <data name="en-US.MessageConnecting.Text" xml:space="preserve">
+    <value>Connecting...</value>
+  </data>
+  <data name="en-US.MessageUpToDate.Text" xml:space="preserve">
+    <value>The application is up to date.</value>
+  </data>
+  <data name="en-US.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>An update is available.</value>
+  </data>
+  <data name="en-US.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>&amp;Copy Version</value>
+  </data>
+  <data name="en-US.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-US.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Open in default browser</value>
+  </data>
+  <data name="en-US.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Copy &amp;URL</value>
+  </data>
+  <data name="en-US.label1.Text" xml:space="preserve">
+    <value>Current version:</value>
+  </data>
+  <data name="en-US.label3.Text" xml:space="preserve">
+    <value>Available version:</value>
+  </data>
+  <data name="en-US.label6.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="en-US.button.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-GB.LanguageName" xml:space="preserve">
+    <value>English (UK)</value>
+  </data>
+  <data name="en-GB.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Update Check</value>
+  </data>
+  <data name="en-GB.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Current version:</value>
+  </data>
+  <data name="en-GB.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Available version:</value>
+  </data>
+  <data name="en-GB.LabelWebsite.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="en-GB.ButtonClose.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-GB.ToolTipVisit.Text" xml:space="preserve">
+    <value>Visit website</value>
+  </data>
+  <data name="en-GB.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Invalid server response</value>
+  </data>
+  <data name="en-GB.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Error checking for updates. Please try again later.</value>
+  </data>
+  <data name="en-GB.MessageConnecting.Text" xml:space="preserve">
+    <value>Connecting...</value>
+  </data>
+  <data name="en-GB.MessageUpToDate.Text" xml:space="preserve">
+    <value>The application is up to date.</value>
+  </data>
+  <data name="en-GB.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>An update is available.</value>
+  </data>
+  <data name="en-GB.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>&amp;Copy Version</value>
+  </data>
+  <data name="en-GB.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-GB.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Open in default browser</value>
+  </data>
+  <data name="en-GB.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Copy &amp;URL</value>
+  </data>
+  <data name="en-GB.label1.Text" xml:space="preserve">
+    <value>Current version:</value>
+  </data>
+  <data name="en-GB.label3.Text" xml:space="preserve">
+    <value>Available version:</value>
+  </data>
+  <data name="en-GB.label6.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="en-GB.button.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-AU.LanguageName" xml:space="preserve">
+    <value>English (Australia)</value>
+  </data>
+  <data name="en-AU.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Update Check</value>
+  </data>
+  <data name="en-AU.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Current version:</value>
+  </data>
+  <data name="en-AU.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Available version:</value>
+  </data>
+  <data name="en-AU.LabelWebsite.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="en-AU.ButtonClose.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-AU.ToolTipVisit.Text" xml:space="preserve">
+    <value>Visit website</value>
+  </data>
+  <data name="en-AU.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Invalid server response</value>
+  </data>
+  <data name="en-AU.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Error checking for updates. Please try again later.</value>
+  </data>
+  <data name="en-AU.MessageConnecting.Text" xml:space="preserve">
+    <value>Connecting...</value>
+  </data>
+  <data name="en-AU.MessageUpToDate.Text" xml:space="preserve">
+    <value>The application is up to date.</value>
+  </data>
+  <data name="en-AU.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>An update is available.</value>
+  </data>
+  <data name="en-AU.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>&amp;Copy Version</value>
+  </data>
+  <data name="en-AU.MenuItemCopy.Text" xml:space="preserve">
+    <value>&amp;Copy</value>
+  </data>
+  <data name="en-AU.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Open in default browser</value>
+  </data>
+  <data name="en-AU.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Copy &amp;URL</value>
+  </data>
+  <data name="en-AU.label1.Text" xml:space="preserve">
+    <value>Current version:</value>
+  </data>
+  <data name="en-AU.label3.Text" xml:space="preserve">
+    <value>Available version:</value>
+  </data>
+  <data name="en-AU.label6.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="en-AU.button.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="de-DE.LanguageName" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="de-DE.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="de-DE.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Aktuelle Version:</value>
+  </data>
+  <data name="de-DE.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Verfügbare Version:</value>
+  </data>
+  <data name="de-DE.LabelWebsite.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="de-DE.ButtonClose.Text" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="de-DE.ToolTipVisit.Text" xml:space="preserve">
+    <value>Website besuchen</value>
+  </data>
+  <data name="de-DE.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Ungültige Serverantwort</value>
+  </data>
+  <data name="de-DE.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Fehler bei der Updatesuche. Versuchen Sie es später erneut.</value>
+  </data>
+  <data name="de-DE.MessageConnecting.Text" xml:space="preserve">
+    <value>Verbindung wird hergestellt...</value>
+  </data>
+  <data name="de-DE.MessageUpToDate.Text" xml:space="preserve">
+    <value>Die Anwendung ist aktuell.</value>
+  </data>
+  <data name="de-DE.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Ein Update ist verfügbar.</value>
+  </data>
+  <data name="de-DE.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Version kopieren</value>
+  </data>
+  <data name="de-DE.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="de-DE.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>Im Standardbrowser &amp;öffnen</value>
+  </data>
+  <data name="de-DE.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>&amp;URL kopieren</value>
+  </data>
+  <data name="de-DE.label1.Text" xml:space="preserve">
+    <value>Aktuelle Version:</value>
+  </data>
+  <data name="de-DE.label3.Text" xml:space="preserve">
+    <value>Verfügbare Version:</value>
+  </data>
+  <data name="de-DE.label6.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="de-DE.button.Text" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="fr-FR.LanguageName" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="fr-FR.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Recherche de mises à jour</value>
+  </data>
+  <data name="fr-FR.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Version actuelle :</value>
+  </data>
+  <data name="fr-FR.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Version disponible :</value>
+  </data>
+  <data name="fr-FR.LabelWebsite.Text" xml:space="preserve">
+    <value>Site web :</value>
+  </data>
+  <data name="fr-FR.ButtonClose.Text" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="fr-FR.ToolTipVisit.Text" xml:space="preserve">
+    <value>Consulter le site web</value>
+  </data>
+  <data name="fr-FR.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Réponse du serveur non valide</value>
+  </data>
+  <data name="fr-FR.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Erreur lors de la recherche de mises à jour. Réessayez plus tard.</value>
+  </data>
+  <data name="fr-FR.MessageConnecting.Text" xml:space="preserve">
+    <value>Connexion...</value>
+  </data>
+  <data name="fr-FR.MessageUpToDate.Text" xml:space="preserve">
+    <value>L’application est à jour.</value>
+  </data>
+  <data name="fr-FR.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Une mise à jour est disponible.</value>
+  </data>
+  <data name="fr-FR.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Copier la version</value>
+  </data>
+  <data name="fr-FR.MenuItemCopy.Text" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="fr-FR.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Ouvrir dans le navigateur par défaut</value>
+  </data>
+  <data name="fr-FR.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Copier l’&amp;URL</value>
+  </data>
+  <data name="fr-FR.label1.Text" xml:space="preserve">
+    <value>Version actuelle :</value>
+  </data>
+  <data name="fr-FR.label3.Text" xml:space="preserve">
+    <value>Version disponible :</value>
+  </data>
+  <data name="fr-FR.label6.Text" xml:space="preserve">
+    <value>Site web :</value>
+  </data>
+  <data name="fr-FR.button.Text" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="es-ES.LanguageName" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="es-ES.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="es-ES.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Versión actual:</value>
+  </data>
+  <data name="es-ES.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Versión disponible:</value>
+  </data>
+  <data name="es-ES.LabelWebsite.Text" xml:space="preserve">
+    <value>Sitio web:</value>
+  </data>
+  <data name="es-ES.ButtonClose.Text" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="es-ES.ToolTipVisit.Text" xml:space="preserve">
+    <value>Visitar el sitio web</value>
+  </data>
+  <data name="es-ES.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Respuesta del servidor no válida</value>
+  </data>
+  <data name="es-ES.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Error al buscar actualizaciones. Inténtelo más tarde.</value>
+  </data>
+  <data name="es-ES.MessageConnecting.Text" xml:space="preserve">
+    <value>Conectando...</value>
+  </data>
+  <data name="es-ES.MessageUpToDate.Text" xml:space="preserve">
+    <value>La aplicación está actualizada.</value>
+  </data>
+  <data name="es-ES.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Hay una actualización disponible.</value>
+  </data>
+  <data name="es-ES.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Copiar versión</value>
+  </data>
+  <data name="es-ES.MenuItemCopy.Text" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="es-ES.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Abrir en el navegador predeterminado</value>
+  </data>
+  <data name="es-ES.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Copiar &amp;URL</value>
+  </data>
+  <data name="es-ES.label1.Text" xml:space="preserve">
+    <value>Versión actual:</value>
+  </data>
+  <data name="es-ES.label3.Text" xml:space="preserve">
+    <value>Versión disponible:</value>
+  </data>
+  <data name="es-ES.label6.Text" xml:space="preserve">
+    <value>Sitio web:</value>
+  </data>
+  <data name="es-ES.button.Text" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="it-IT.LanguageName" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="it-IT.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Controllo aggiornamenti</value>
+  </data>
+  <data name="it-IT.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Versione corrente:</value>
+  </data>
+  <data name="it-IT.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Versione disponibile:</value>
+  </data>
+  <data name="it-IT.LabelWebsite.Text" xml:space="preserve">
+    <value>Sito web:</value>
+  </data>
+  <data name="it-IT.ButtonClose.Text" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="it-IT.ToolTipVisit.Text" xml:space="preserve">
+    <value>Visita il sito web</value>
+  </data>
+  <data name="it-IT.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Risposta del server non valida</value>
+  </data>
+  <data name="it-IT.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Errore durante il controllo degli aggiornamenti. Riprova più tardi.</value>
+  </data>
+  <data name="it-IT.MessageConnecting.Text" xml:space="preserve">
+    <value>Connessione...</value>
+  </data>
+  <data name="it-IT.MessageUpToDate.Text" xml:space="preserve">
+    <value>L’applicazione è aggiornata.</value>
+  </data>
+  <data name="it-IT.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>È disponibile un aggiornamento.</value>
+  </data>
+  <data name="it-IT.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Copia versione</value>
+  </data>
+  <data name="it-IT.MenuItemCopy.Text" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="it-IT.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Apri nel browser predefinito</value>
+  </data>
+  <data name="it-IT.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Copia &amp;URL</value>
+  </data>
+  <data name="it-IT.label1.Text" xml:space="preserve">
+    <value>Versione corrente:</value>
+  </data>
+  <data name="it-IT.label3.Text" xml:space="preserve">
+    <value>Versione disponibile:</value>
+  </data>
+  <data name="it-IT.label6.Text" xml:space="preserve">
+    <value>Sito web:</value>
+  </data>
+  <data name="it-IT.button.Text" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="pt-PT.LanguageName" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="pt-PT.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Procurar atualizações</value>
+  </data>
+  <data name="pt-PT.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Versão atual:</value>
+  </data>
+  <data name="pt-PT.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Versão disponível:</value>
+  </data>
+  <data name="pt-PT.LabelWebsite.Text" xml:space="preserve">
+    <value>Site:</value>
+  </data>
+  <data name="pt-PT.ButtonClose.Text" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="pt-PT.ToolTipVisit.Text" xml:space="preserve">
+    <value>Visitar o site</value>
+  </data>
+  <data name="pt-PT.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Resposta inválida do servidor</value>
+  </data>
+  <data name="pt-PT.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Erro ao procurar atualizações. Tente novamente mais tarde.</value>
+  </data>
+  <data name="pt-PT.MessageConnecting.Text" xml:space="preserve">
+    <value>A ligar...</value>
+  </data>
+  <data name="pt-PT.MessageUpToDate.Text" xml:space="preserve">
+    <value>A aplicação está atualizada.</value>
+  </data>
+  <data name="pt-PT.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Está disponível uma atualização.</value>
+  </data>
+  <data name="pt-PT.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Copiar versão</value>
+  </data>
+  <data name="pt-PT.MenuItemCopy.Text" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="pt-PT.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Abrir no navegador predefinido</value>
+  </data>
+  <data name="pt-PT.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Copiar &amp;URL</value>
+  </data>
+  <data name="pt-PT.label1.Text" xml:space="preserve">
+    <value>Versão atual:</value>
+  </data>
+  <data name="pt-PT.label3.Text" xml:space="preserve">
+    <value>Versão disponível:</value>
+  </data>
+  <data name="pt-PT.label6.Text" xml:space="preserve">
+    <value>Site:</value>
+  </data>
+  <data name="pt-PT.button.Text" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="pl-PL.LanguageName" xml:space="preserve">
+    <value>Polski</value>
+  </data>
+  <data name="pl-PL.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Sprawdzanie aktualizacji</value>
+  </data>
+  <data name="pl-PL.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Bieżąca wersja:</value>
+  </data>
+  <data name="pl-PL.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Dostępna wersja:</value>
+  </data>
+  <data name="pl-PL.LabelWebsite.Text" xml:space="preserve">
+    <value>Witryna:</value>
+  </data>
+  <data name="pl-PL.ButtonClose.Text" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="pl-PL.ToolTipVisit.Text" xml:space="preserve">
+    <value>Odwiedź witrynę</value>
+  </data>
+  <data name="pl-PL.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Nieprawidłowa odpowiedź serwera</value>
+  </data>
+  <data name="pl-PL.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Błąd sprawdzania aktualizacji. Spróbuj ponownie później.</value>
+  </data>
+  <data name="pl-PL.MessageConnecting.Text" xml:space="preserve">
+    <value>Łączenie...</value>
+  </data>
+  <data name="pl-PL.MessageUpToDate.Text" xml:space="preserve">
+    <value>Aplikacja jest aktualna.</value>
+  </data>
+  <data name="pl-PL.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Dostępna jest aktualizacja.</value>
+  </data>
+  <data name="pl-PL.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopiuj wersję</value>
+  </data>
+  <data name="pl-PL.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopiuj</value>
+  </data>
+  <data name="pl-PL.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Otwórz w domyślnej przeglądarce</value>
+  </data>
+  <data name="pl-PL.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopiuj &amp;adres URL</value>
+  </data>
+  <data name="pl-PL.label1.Text" xml:space="preserve">
+    <value>Bieżąca wersja:</value>
+  </data>
+  <data name="pl-PL.label3.Text" xml:space="preserve">
+    <value>Dostępna wersja:</value>
+  </data>
+  <data name="pl-PL.label6.Text" xml:space="preserve">
+    <value>Witryna:</value>
+  </data>
+  <data name="pl-PL.button.Text" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="sk-SK.LanguageName" xml:space="preserve">
+    <value>Slovenčina</value>
+  </data>
+  <data name="sk-SK.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Kontrola aktualizácií</value>
+  </data>
+  <data name="sk-SK.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Aktuálna verzia:</value>
+  </data>
+  <data name="sk-SK.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Dostupná verzia:</value>
+  </data>
+  <data name="sk-SK.LabelWebsite.Text" xml:space="preserve">
+    <value>Web:</value>
+  </data>
+  <data name="sk-SK.ButtonClose.Text" xml:space="preserve">
+    <value>Zavrieť</value>
+  </data>
+  <data name="sk-SK.ToolTipVisit.Text" xml:space="preserve">
+    <value>Navštíviť web</value>
+  </data>
+  <data name="sk-SK.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Neplatná odpoveď servera</value>
+  </data>
+  <data name="sk-SK.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Chyba pri kontrole aktualizácií. Skúste to neskôr.</value>
+  </data>
+  <data name="sk-SK.MessageConnecting.Text" xml:space="preserve">
+    <value>Pripájanie...</value>
+  </data>
+  <data name="sk-SK.MessageUpToDate.Text" xml:space="preserve">
+    <value>Aplikácia je aktuálna.</value>
+  </data>
+  <data name="sk-SK.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Je dostupná aktualizácia.</value>
+  </data>
+  <data name="sk-SK.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopírovať verziu</value>
+  </data>
+  <data name="sk-SK.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopírovať</value>
+  </data>
+  <data name="sk-SK.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Otvoriť v predvolenom prehliadači</value>
+  </data>
+  <data name="sk-SK.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopírovať &amp;adresu</value>
+  </data>
+  <data name="sk-SK.label1.Text" xml:space="preserve">
+    <value>Aktuálna verzia:</value>
+  </data>
+  <data name="sk-SK.label3.Text" xml:space="preserve">
+    <value>Dostupná verzia:</value>
+  </data>
+  <data name="sk-SK.label6.Text" xml:space="preserve">
+    <value>Web:</value>
+  </data>
+  <data name="sk-SK.button.Text" xml:space="preserve">
+    <value>Zavrieť</value>
+  </data>
+  <data name="da-DK.LanguageName" xml:space="preserve">
+    <value>Dansk</value>
+  </data>
+  <data name="da-DK.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Søg efter opdateringer</value>
+  </data>
+  <data name="da-DK.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Aktuel version:</value>
+  </data>
+  <data name="da-DK.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Tilgængelig version:</value>
+  </data>
+  <data name="da-DK.LabelWebsite.Text" xml:space="preserve">
+    <value>Websted:</value>
+  </data>
+  <data name="da-DK.ButtonClose.Text" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="da-DK.ToolTipVisit.Text" xml:space="preserve">
+    <value>Besøg webstedet</value>
+  </data>
+  <data name="da-DK.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Ugyldigt serversvar</value>
+  </data>
+  <data name="da-DK.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Fejl ved søgning efter opdateringer. Prøv igen senere.</value>
+  </data>
+  <data name="da-DK.MessageConnecting.Text" xml:space="preserve">
+    <value>Opretter forbindelse...</value>
+  </data>
+  <data name="da-DK.MessageUpToDate.Text" xml:space="preserve">
+    <value>Programmet er opdateret.</value>
+  </data>
+  <data name="da-DK.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>En opdatering er tilgængelig.</value>
+  </data>
+  <data name="da-DK.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopiér version</value>
+  </data>
+  <data name="da-DK.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="da-DK.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Åbn i standardbrowseren</value>
+  </data>
+  <data name="da-DK.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopiér &amp;URL</value>
+  </data>
+  <data name="da-DK.label1.Text" xml:space="preserve">
+    <value>Aktuel version:</value>
+  </data>
+  <data name="da-DK.label3.Text" xml:space="preserve">
+    <value>Tilgængelig version:</value>
+  </data>
+  <data name="da-DK.label6.Text" xml:space="preserve">
+    <value>Websted:</value>
+  </data>
+  <data name="da-DK.button.Text" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="fi-FI.LanguageName" xml:space="preserve">
+    <value>Suomi</value>
+  </data>
+  <data name="fi-FI.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Tarkista päivitykset</value>
+  </data>
+  <data name="fi-FI.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Nykyinen versio:</value>
+  </data>
+  <data name="fi-FI.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Saatavilla oleva versio:</value>
+  </data>
+  <data name="fi-FI.LabelWebsite.Text" xml:space="preserve">
+    <value>Verkkosivusto:</value>
+  </data>
+  <data name="fi-FI.ButtonClose.Text" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="fi-FI.ToolTipVisit.Text" xml:space="preserve">
+    <value>Avaa verkkosivusto</value>
+  </data>
+  <data name="fi-FI.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Virheellinen palvelimen vastaus</value>
+  </data>
+  <data name="fi-FI.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Päivitysten tarkistus epäonnistui. Yritä myöhemmin uudelleen.</value>
+  </data>
+  <data name="fi-FI.MessageConnecting.Text" xml:space="preserve">
+    <value>Yhdistetään...</value>
+  </data>
+  <data name="fi-FI.MessageUpToDate.Text" xml:space="preserve">
+    <value>Sovellus on ajan tasalla.</value>
+  </data>
+  <data name="fi-FI.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Päivitys on saatavilla.</value>
+  </data>
+  <data name="fi-FI.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopioi versio</value>
+  </data>
+  <data name="fi-FI.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopioi</value>
+  </data>
+  <data name="fi-FI.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Avaa oletusselaimessa</value>
+  </data>
+  <data name="fi-FI.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopioi &amp;URL</value>
+  </data>
+  <data name="fi-FI.label1.Text" xml:space="preserve">
+    <value>Nykyinen versio:</value>
+  </data>
+  <data name="fi-FI.label3.Text" xml:space="preserve">
+    <value>Saatavilla oleva versio:</value>
+  </data>
+  <data name="fi-FI.label6.Text" xml:space="preserve">
+    <value>Verkkosivusto:</value>
+  </data>
+  <data name="fi-FI.button.Text" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="is-IS.LanguageName" xml:space="preserve">
+    <value>Íslenska</value>
+  </data>
+  <data name="is-IS.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Leita að uppfærslum</value>
+  </data>
+  <data name="is-IS.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Núverandi útgáfa:</value>
+  </data>
+  <data name="is-IS.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Tiltæk útgáfa:</value>
+  </data>
+  <data name="is-IS.LabelWebsite.Text" xml:space="preserve">
+    <value>Vefsvæði:</value>
+  </data>
+  <data name="is-IS.ButtonClose.Text" xml:space="preserve">
+    <value>Loka</value>
+  </data>
+  <data name="is-IS.ToolTipVisit.Text" xml:space="preserve">
+    <value>Opna vefsvæði</value>
+  </data>
+  <data name="is-IS.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Ógilt svar frá þjóni</value>
+  </data>
+  <data name="is-IS.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Villa við leit að uppfærslum. Reyndu aftur síðar.</value>
+  </data>
+  <data name="is-IS.MessageConnecting.Text" xml:space="preserve">
+    <value>Tengist...</value>
+  </data>
+  <data name="is-IS.MessageUpToDate.Text" xml:space="preserve">
+    <value>Forritið er uppfært.</value>
+  </data>
+  <data name="is-IS.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Uppfærsla er tiltæk.</value>
+  </data>
+  <data name="is-IS.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Afrita útgáfu</value>
+  </data>
+  <data name="is-IS.MenuItemCopy.Text" xml:space="preserve">
+    <value>Afrita</value>
+  </data>
+  <data name="is-IS.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Opna í sjálfgefnum vafra</value>
+  </data>
+  <data name="is-IS.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Afrita &amp;vefslóð</value>
+  </data>
+  <data name="is-IS.label1.Text" xml:space="preserve">
+    <value>Núverandi útgáfa:</value>
+  </data>
+  <data name="is-IS.label3.Text" xml:space="preserve">
+    <value>Tiltæk útgáfa:</value>
+  </data>
+  <data name="is-IS.label6.Text" xml:space="preserve">
+    <value>Vefsvæði:</value>
+  </data>
+  <data name="is-IS.button.Text" xml:space="preserve">
+    <value>Loka</value>
+  </data>
+  <data name="nb-NO.LanguageName" xml:space="preserve">
+    <value>Norsk (bokmål)</value>
+  </data>
+  <data name="nb-NO.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Se etter oppdateringer</value>
+  </data>
+  <data name="nb-NO.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Gjeldende versjon:</value>
+  </data>
+  <data name="nb-NO.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Tilgjengelig versjon:</value>
+  </data>
+  <data name="nb-NO.LabelWebsite.Text" xml:space="preserve">
+    <value>Nettsted:</value>
+  </data>
+  <data name="nb-NO.ButtonClose.Text" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="nb-NO.ToolTipVisit.Text" xml:space="preserve">
+    <value>Besøk nettstedet</value>
+  </data>
+  <data name="nb-NO.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Ugyldig svar fra serveren</value>
+  </data>
+  <data name="nb-NO.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Feil ved søk etter oppdateringer. Prøv igjen senere.</value>
+  </data>
+  <data name="nb-NO.MessageConnecting.Text" xml:space="preserve">
+    <value>Kobler til...</value>
+  </data>
+  <data name="nb-NO.MessageUpToDate.Text" xml:space="preserve">
+    <value>Programmet er oppdatert.</value>
+  </data>
+  <data name="nb-NO.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>En oppdatering er tilgjengelig.</value>
+  </data>
+  <data name="nb-NO.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopier versjon</value>
+  </data>
+  <data name="nb-NO.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopier</value>
+  </data>
+  <data name="nb-NO.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Åpne i standardnettleseren</value>
+  </data>
+  <data name="nb-NO.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopier &amp;URL</value>
+  </data>
+  <data name="nb-NO.label1.Text" xml:space="preserve">
+    <value>Gjeldende versjon:</value>
+  </data>
+  <data name="nb-NO.label3.Text" xml:space="preserve">
+    <value>Tilgjengelig versjon:</value>
+  </data>
+  <data name="nb-NO.label6.Text" xml:space="preserve">
+    <value>Nettsted:</value>
+  </data>
+  <data name="nb-NO.button.Text" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="sv-SE.LanguageName" xml:space="preserve">
+    <value>Svenska</value>
+  </data>
+  <data name="sv-SE.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Sök efter uppdateringar</value>
+  </data>
+  <data name="sv-SE.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Aktuell version:</value>
+  </data>
+  <data name="sv-SE.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Tillgänglig version:</value>
+  </data>
+  <data name="sv-SE.LabelWebsite.Text" xml:space="preserve">
+    <value>Webbplats:</value>
+  </data>
+  <data name="sv-SE.ButtonClose.Text" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="sv-SE.ToolTipVisit.Text" xml:space="preserve">
+    <value>Besök webbplatsen</value>
+  </data>
+  <data name="sv-SE.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Ogiltigt serversvar</value>
+  </data>
+  <data name="sv-SE.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Det gick inte att söka efter uppdateringar. Försök igen senare.</value>
+  </data>
+  <data name="sv-SE.MessageConnecting.Text" xml:space="preserve">
+    <value>Ansluter...</value>
+  </data>
+  <data name="sv-SE.MessageUpToDate.Text" xml:space="preserve">
+    <value>Programmet är uppdaterat.</value>
+  </data>
+  <data name="sv-SE.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>En uppdatering är tillgänglig.</value>
+  </data>
+  <data name="sv-SE.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopiera version</value>
+  </data>
+  <data name="sv-SE.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
+  <data name="sv-SE.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Öppna i standardwebbläsaren</value>
+  </data>
+  <data name="sv-SE.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopiera &amp;URL</value>
+  </data>
+  <data name="sv-SE.label1.Text" xml:space="preserve">
+    <value>Aktuell version:</value>
+  </data>
+  <data name="sv-SE.label3.Text" xml:space="preserve">
+    <value>Tillgänglig version:</value>
+  </data>
+  <data name="sv-SE.label6.Text" xml:space="preserve">
+    <value>Webbplats:</value>
+  </data>
+  <data name="sv-SE.button.Text" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="tr-TR.LanguageName" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="tr-TR.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Güncellemeleri denetle</value>
+  </data>
+  <data name="tr-TR.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Geçerli sürüm:</value>
+  </data>
+  <data name="tr-TR.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Kullanılabilir sürüm:</value>
+  </data>
+  <data name="tr-TR.LabelWebsite.Text" xml:space="preserve">
+    <value>Web sitesi:</value>
+  </data>
+  <data name="tr-TR.ButtonClose.Text" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="tr-TR.ToolTipVisit.Text" xml:space="preserve">
+    <value>Web sitesini ziyaret et</value>
+  </data>
+  <data name="tr-TR.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Geçersiz sunucu yanıtı</value>
+  </data>
+  <data name="tr-TR.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Güncellemeler denetlenirken hata oluştu. Daha sonra yeniden deneyin.</value>
+  </data>
+  <data name="tr-TR.MessageConnecting.Text" xml:space="preserve">
+    <value>Bağlanıyor...</value>
+  </data>
+  <data name="tr-TR.MessageUpToDate.Text" xml:space="preserve">
+    <value>Uygulama güncel.</value>
+  </data>
+  <data name="tr-TR.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Bir güncelleme var.</value>
+  </data>
+  <data name="tr-TR.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Sürümü kopyala</value>
+  </data>
+  <data name="tr-TR.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="tr-TR.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>Varsayılan tarayıcıda &amp;aç</value>
+  </data>
+  <data name="tr-TR.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>&amp;URL'yi kopyala</value>
+  </data>
+  <data name="tr-TR.label1.Text" xml:space="preserve">
+    <value>Geçerli sürüm:</value>
+  </data>
+  <data name="tr-TR.label3.Text" xml:space="preserve">
+    <value>Kullanılabilir sürüm:</value>
+  </data>
+  <data name="tr-TR.label6.Text" xml:space="preserve">
+    <value>Web sitesi:</value>
+  </data>
+  <data name="tr-TR.button.Text" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="et-EE.LanguageName" xml:space="preserve">
+    <value>Eesti</value>
+  </data>
+  <data name="et-EE.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Uuenduste kontroll</value>
+  </data>
+  <data name="et-EE.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Praegune versioon:</value>
+  </data>
+  <data name="et-EE.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Saadaolev versioon:</value>
+  </data>
+  <data name="et-EE.LabelWebsite.Text" xml:space="preserve">
+    <value>Veebisait:</value>
+  </data>
+  <data name="et-EE.ButtonClose.Text" xml:space="preserve">
+    <value>Sule</value>
+  </data>
+  <data name="et-EE.ToolTipVisit.Text" xml:space="preserve">
+    <value>Ava veebisait</value>
+  </data>
+  <data name="et-EE.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Vigane serveri vastus</value>
+  </data>
+  <data name="et-EE.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Uuenduste kontroll ebaõnnestus. Proovi hiljem uuesti.</value>
+  </data>
+  <data name="et-EE.MessageConnecting.Text" xml:space="preserve">
+    <value>Ühendamine...</value>
+  </data>
+  <data name="et-EE.MessageUpToDate.Text" xml:space="preserve">
+    <value>Rakendus on ajakohane.</value>
+  </data>
+  <data name="et-EE.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Uuendus on saadaval.</value>
+  </data>
+  <data name="et-EE.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopeeri versioon</value>
+  </data>
+  <data name="et-EE.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopeeri</value>
+  </data>
+  <data name="et-EE.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Ava vaikebrauseris</value>
+  </data>
+  <data name="et-EE.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopeeri &amp;aadress</value>
+  </data>
+  <data name="et-EE.label1.Text" xml:space="preserve">
+    <value>Praegune versioon:</value>
+  </data>
+  <data name="et-EE.label3.Text" xml:space="preserve">
+    <value>Saadaolev versioon:</value>
+  </data>
+  <data name="et-EE.label6.Text" xml:space="preserve">
+    <value>Veebisait:</value>
+  </data>
+  <data name="et-EE.button.Text" xml:space="preserve">
+    <value>Sule</value>
+  </data>
+  <data name="ga-IE.LanguageName" xml:space="preserve">
+    <value>Gaeilge</value>
+  </data>
+  <data name="ga-IE.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Seiceáil nuashonruithe</value>
+  </data>
+  <data name="ga-IE.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Leagan reatha:</value>
+  </data>
+  <data name="ga-IE.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Leagan ar fáil:</value>
+  </data>
+  <data name="ga-IE.LabelWebsite.Text" xml:space="preserve">
+    <value>Suíomh gréasáin:</value>
+  </data>
+  <data name="ga-IE.ButtonClose.Text" xml:space="preserve">
+    <value>Dún</value>
+  </data>
+  <data name="ga-IE.ToolTipVisit.Text" xml:space="preserve">
+    <value>Tabhair cuairt ar an suíomh gréasáin</value>
+  </data>
+  <data name="ga-IE.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Freagra neamhbhailí ón bhfreastalaí</value>
+  </data>
+  <data name="ga-IE.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Earráid agus nuashonruithe á seiceáil. Bain triail eile as ar ball.</value>
+  </data>
+  <data name="ga-IE.MessageConnecting.Text" xml:space="preserve">
+    <value>Ag nascadh...</value>
+  </data>
+  <data name="ga-IE.MessageUpToDate.Text" xml:space="preserve">
+    <value>Tá an feidhmchlár cothrom le dáta.</value>
+  </data>
+  <data name="ga-IE.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Tá nuashonrú ar fáil.</value>
+  </data>
+  <data name="ga-IE.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Cóipeáil an leagan</value>
+  </data>
+  <data name="ga-IE.MenuItemCopy.Text" xml:space="preserve">
+    <value>Cóipeáil</value>
+  </data>
+  <data name="ga-IE.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Oscail sa bhrabhsálaí réamhshocraithe</value>
+  </data>
+  <data name="ga-IE.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Cóipeáil an &amp;seoladh</value>
+  </data>
+  <data name="ga-IE.label1.Text" xml:space="preserve">
+    <value>Leagan reatha:</value>
+  </data>
+  <data name="ga-IE.label3.Text" xml:space="preserve">
+    <value>Leagan ar fáil:</value>
+  </data>
+  <data name="ga-IE.label6.Text" xml:space="preserve">
+    <value>Suíomh gréasáin:</value>
+  </data>
+  <data name="ga-IE.button.Text" xml:space="preserve">
+    <value>Dún</value>
+  </data>
+  <data name="lt-LT.LanguageName" xml:space="preserve">
+    <value>Lietuvių</value>
+  </data>
+  <data name="lt-LT.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Ieškoti naujinimų</value>
+  </data>
+  <data name="lt-LT.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Dabartinė versija:</value>
+  </data>
+  <data name="lt-LT.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Pasiekiama versija:</value>
+  </data>
+  <data name="lt-LT.LabelWebsite.Text" xml:space="preserve">
+    <value>Svetainė:</value>
+  </data>
+  <data name="lt-LT.ButtonClose.Text" xml:space="preserve">
+    <value>Uždaryti</value>
+  </data>
+  <data name="lt-LT.ToolTipVisit.Text" xml:space="preserve">
+    <value>Apsilankyti svetainėje</value>
+  </data>
+  <data name="lt-LT.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Netinkamas serverio atsakymas</value>
+  </data>
+  <data name="lt-LT.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Klaida ieškant naujinimų. Bandykite dar kartą vėliau.</value>
+  </data>
+  <data name="lt-LT.MessageConnecting.Text" xml:space="preserve">
+    <value>Jungiamasi...</value>
+  </data>
+  <data name="lt-LT.MessageUpToDate.Text" xml:space="preserve">
+    <value>Programa atnaujinta.</value>
+  </data>
+  <data name="lt-LT.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Yra naujinimas.</value>
+  </data>
+  <data name="lt-LT.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopijuoti versiją</value>
+  </data>
+  <data name="lt-LT.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopijuoti</value>
+  </data>
+  <data name="lt-LT.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Atidaryti numatytojoje naršyklėje</value>
+  </data>
+  <data name="lt-LT.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopijuoti &amp;adresą</value>
+  </data>
+  <data name="lt-LT.label1.Text" xml:space="preserve">
+    <value>Dabartinė versija:</value>
+  </data>
+  <data name="lt-LT.label3.Text" xml:space="preserve">
+    <value>Pasiekiama versija:</value>
+  </data>
+  <data name="lt-LT.label6.Text" xml:space="preserve">
+    <value>Svetainė:</value>
+  </data>
+  <data name="lt-LT.button.Text" xml:space="preserve">
+    <value>Uždaryti</value>
+  </data>
+  <data name="lv-LV.LanguageName" xml:space="preserve">
+    <value>Latviešu</value>
+  </data>
+  <data name="lv-LV.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Pārbaudīt atjauninājumus</value>
+  </data>
+  <data name="lv-LV.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Pašreizējā versija:</value>
+  </data>
+  <data name="lv-LV.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Pieejamā versija:</value>
+  </data>
+  <data name="lv-LV.LabelWebsite.Text" xml:space="preserve">
+    <value>Tīmekļa vietne:</value>
+  </data>
+  <data name="lv-LV.ButtonClose.Text" xml:space="preserve">
+    <value>Aizvērt</value>
+  </data>
+  <data name="lv-LV.ToolTipVisit.Text" xml:space="preserve">
+    <value>Apmeklēt vietni</value>
+  </data>
+  <data name="lv-LV.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Nederīga servera atbilde</value>
+  </data>
+  <data name="lv-LV.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Kļūda, pārbaudot atjauninājumus. Mēģiniet vēlreiz vēlāk.</value>
+  </data>
+  <data name="lv-LV.MessageConnecting.Text" xml:space="preserve">
+    <value>Savienojas...</value>
+  </data>
+  <data name="lv-LV.MessageUpToDate.Text" xml:space="preserve">
+    <value>Lietotne ir atjaunināta.</value>
+  </data>
+  <data name="lv-LV.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Ir pieejams atjauninājums.</value>
+  </data>
+  <data name="lv-LV.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopēt versiju</value>
+  </data>
+  <data name="lv-LV.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopēt</value>
+  </data>
+  <data name="lv-LV.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Atvērt noklusējuma pārlūkprogrammā</value>
+  </data>
+  <data name="lv-LV.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopēt &amp;adresi</value>
+  </data>
+  <data name="lv-LV.label1.Text" xml:space="preserve">
+    <value>Pašreizējā versija:</value>
+  </data>
+  <data name="lv-LV.label3.Text" xml:space="preserve">
+    <value>Pieejamā versija:</value>
+  </data>
+  <data name="lv-LV.label6.Text" xml:space="preserve">
+    <value>Tīmekļa vietne:</value>
+  </data>
+  <data name="lv-LV.button.Text" xml:space="preserve">
+    <value>Aizvērt</value>
+  </data>
+  <data name="hu-HU.LanguageName" xml:space="preserve">
+    <value>Magyar</value>
+  </data>
+  <data name="hu-HU.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Frissítések keresése</value>
+  </data>
+  <data name="hu-HU.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Jelenlegi verzió:</value>
+  </data>
+  <data name="hu-HU.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Elérhető verzió:</value>
+  </data>
+  <data name="hu-HU.LabelWebsite.Text" xml:space="preserve">
+    <value>Webhely:</value>
+  </data>
+  <data name="hu-HU.ButtonClose.Text" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="hu-HU.ToolTipVisit.Text" xml:space="preserve">
+    <value>Webhely megnyitása</value>
+  </data>
+  <data name="hu-HU.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Érvénytelen kiszolgálóválasz</value>
+  </data>
+  <data name="hu-HU.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Hiba a frissítések keresésekor. Próbálja újra később.</value>
+  </data>
+  <data name="hu-HU.MessageConnecting.Text" xml:space="preserve">
+    <value>Kapcsolódás...</value>
+  </data>
+  <data name="hu-HU.MessageUpToDate.Text" xml:space="preserve">
+    <value>Az alkalmazás naprakész.</value>
+  </data>
+  <data name="hu-HU.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Frissítés érhető el.</value>
+  </data>
+  <data name="hu-HU.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Verzió másolása</value>
+  </data>
+  <data name="hu-HU.MenuItemCopy.Text" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="hu-HU.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Megnyitás az alapértelmezett böngészőben</value>
+  </data>
+  <data name="hu-HU.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>&amp;Cím másolása</value>
+  </data>
+  <data name="hu-HU.label1.Text" xml:space="preserve">
+    <value>Jelenlegi verzió:</value>
+  </data>
+  <data name="hu-HU.label3.Text" xml:space="preserve">
+    <value>Elérhető verzió:</value>
+  </data>
+  <data name="hu-HU.label6.Text" xml:space="preserve">
+    <value>Webhely:</value>
+  </data>
+  <data name="hu-HU.button.Text" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="mt-MT.LanguageName" xml:space="preserve">
+    <value>Malti</value>
+  </data>
+  <data name="mt-MT.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Iċċekkja għal aġġornamenti</value>
+  </data>
+  <data name="mt-MT.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Verżjoni attwali:</value>
+  </data>
+  <data name="mt-MT.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Verżjoni disponibbli:</value>
+  </data>
+  <data name="mt-MT.LabelWebsite.Text" xml:space="preserve">
+    <value>Sit web:</value>
+  </data>
+  <data name="mt-MT.ButtonClose.Text" xml:space="preserve">
+    <value>Agħlaq</value>
+  </data>
+  <data name="mt-MT.ToolTipVisit.Text" xml:space="preserve">
+    <value>Żur is-sit web</value>
+  </data>
+  <data name="mt-MT.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Tweġiba invalida mis-server</value>
+  </data>
+  <data name="mt-MT.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Żball waqt l-iċċekkjar tal-aġġornamenti. Erġa’ pprova aktar tard.</value>
+  </data>
+  <data name="mt-MT.MessageConnecting.Text" xml:space="preserve">
+    <value>Qed jikkonnettja...</value>
+  </data>
+  <data name="mt-MT.MessageUpToDate.Text" xml:space="preserve">
+    <value>L-applikazzjoni hija aġġornata.</value>
+  </data>
+  <data name="mt-MT.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Hemm aġġornament disponibbli.</value>
+  </data>
+  <data name="mt-MT.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Ikkopja l-verżjoni</value>
+  </data>
+  <data name="mt-MT.MenuItemCopy.Text" xml:space="preserve">
+    <value>Ikkopja</value>
+  </data>
+  <data name="mt-MT.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Iftaħ fil-brawżer default</value>
+  </data>
+  <data name="mt-MT.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Ikkopja l-&amp;indirizz</value>
+  </data>
+  <data name="mt-MT.label1.Text" xml:space="preserve">
+    <value>Verżjoni attwali:</value>
+  </data>
+  <data name="mt-MT.label3.Text" xml:space="preserve">
+    <value>Verżjoni disponibbli:</value>
+  </data>
+  <data name="mt-MT.label6.Text" xml:space="preserve">
+    <value>Sit web:</value>
+  </data>
+  <data name="mt-MT.button.Text" xml:space="preserve">
+    <value>Agħlaq</value>
+  </data>
+  <data name="nl-NL.LanguageName" xml:space="preserve">
+    <value>Nederlands</value>
+  </data>
+  <data name="nl-NL.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Controleren op updates</value>
+  </data>
+  <data name="nl-NL.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Huidige versie:</value>
+  </data>
+  <data name="nl-NL.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Beschikbare versie:</value>
+  </data>
+  <data name="nl-NL.LabelWebsite.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="nl-NL.ButtonClose.Text" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="nl-NL.ToolTipVisit.Text" xml:space="preserve">
+    <value>Website bezoeken</value>
+  </data>
+  <data name="nl-NL.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Ongeldig serverantwoord</value>
+  </data>
+  <data name="nl-NL.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Fout bij het controleren op updates. Probeer het later opnieuw.</value>
+  </data>
+  <data name="nl-NL.MessageConnecting.Text" xml:space="preserve">
+    <value>Verbinding maken...</value>
+  </data>
+  <data name="nl-NL.MessageUpToDate.Text" xml:space="preserve">
+    <value>De toepassing is bijgewerkt.</value>
+  </data>
+  <data name="nl-NL.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Er is een update beschikbaar.</value>
+  </data>
+  <data name="nl-NL.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Versie kopiëren</value>
+  </data>
+  <data name="nl-NL.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="nl-NL.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Openen in standaardbrowser</value>
+  </data>
+  <data name="nl-NL.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>&amp;Adres kopiëren</value>
+  </data>
+  <data name="nl-NL.label1.Text" xml:space="preserve">
+    <value>Huidige versie:</value>
+  </data>
+  <data name="nl-NL.label3.Text" xml:space="preserve">
+    <value>Beschikbare versie:</value>
+  </data>
+  <data name="nl-NL.label6.Text" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="nl-NL.button.Text" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="ro-RO.LanguageName" xml:space="preserve">
+    <value>Română</value>
+  </data>
+  <data name="ro-RO.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Verificare actualizări</value>
+  </data>
+  <data name="ro-RO.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Versiunea curentă:</value>
+  </data>
+  <data name="ro-RO.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Versiunea disponibilă:</value>
+  </data>
+  <data name="ro-RO.LabelWebsite.Text" xml:space="preserve">
+    <value>Site web:</value>
+  </data>
+  <data name="ro-RO.ButtonClose.Text" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="ro-RO.ToolTipVisit.Text" xml:space="preserve">
+    <value>Vizitați site-ul web</value>
+  </data>
+  <data name="ro-RO.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Răspuns nevalid de la server</value>
+  </data>
+  <data name="ro-RO.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Eroare la verificarea actualizărilor. Încercați din nou mai târziu.</value>
+  </data>
+  <data name="ro-RO.MessageConnecting.Text" xml:space="preserve">
+    <value>Se conectează...</value>
+  </data>
+  <data name="ro-RO.MessageUpToDate.Text" xml:space="preserve">
+    <value>Aplicația este la zi.</value>
+  </data>
+  <data name="ro-RO.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Este disponibilă o actualizare.</value>
+  </data>
+  <data name="ro-RO.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Copiază versiunea</value>
+  </data>
+  <data name="ro-RO.MenuItemCopy.Text" xml:space="preserve">
+    <value>Copiere</value>
+  </data>
+  <data name="ro-RO.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Deschidere în browserul implicit</value>
+  </data>
+  <data name="ro-RO.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Copiere &amp;adresă</value>
+  </data>
+  <data name="ro-RO.label1.Text" xml:space="preserve">
+    <value>Versiunea curentă:</value>
+  </data>
+  <data name="ro-RO.label3.Text" xml:space="preserve">
+    <value>Versiunea disponibilă:</value>
+  </data>
+  <data name="ro-RO.label6.Text" xml:space="preserve">
+    <value>Site web:</value>
+  </data>
+  <data name="ro-RO.button.Text" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="el-GR.LanguageName" xml:space="preserve">
+    <value>Ελληνικά</value>
+  </data>
+  <data name="el-GR.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Έλεγχος ενημερώσεων</value>
+  </data>
+  <data name="el-GR.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Τρέχουσα έκδοση:</value>
+  </data>
+  <data name="el-GR.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Διαθέσιμη έκδοση:</value>
+  </data>
+  <data name="el-GR.LabelWebsite.Text" xml:space="preserve">
+    <value>Τοποθεσία web:</value>
+  </data>
+  <data name="el-GR.ButtonClose.Text" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="el-GR.ToolTipVisit.Text" xml:space="preserve">
+    <value>Επίσκεψη στον ιστότοπο</value>
+  </data>
+  <data name="el-GR.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Μη έγκυρη απόκριση διακομιστή</value>
+  </data>
+  <data name="el-GR.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Σφάλμα κατά τον έλεγχο ενημερώσεων. Δοκιμάστε ξανά αργότερα.</value>
+  </data>
+  <data name="el-GR.MessageConnecting.Text" xml:space="preserve">
+    <value>Σύνδεση...</value>
+  </data>
+  <data name="el-GR.MessageUpToDate.Text" xml:space="preserve">
+    <value>Η εφαρμογή είναι ενημερωμένη.</value>
+  </data>
+  <data name="el-GR.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Υπάρχει διαθέσιμη ενημέρωση.</value>
+  </data>
+  <data name="el-GR.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Αντιγραφή έκδοσης</value>
+  </data>
+  <data name="el-GR.MenuItemCopy.Text" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="el-GR.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Άνοιγμα στο προεπιλεγμένο πρόγραμμα περιήγησης</value>
+  </data>
+  <data name="el-GR.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Αντιγραφή &amp;διεύθυνσης</value>
+  </data>
+  <data name="el-GR.label1.Text" xml:space="preserve">
+    <value>Τρέχουσα έκδοση:</value>
+  </data>
+  <data name="el-GR.label3.Text" xml:space="preserve">
+    <value>Διαθέσιμη έκδοση:</value>
+  </data>
+  <data name="el-GR.label6.Text" xml:space="preserve">
+    <value>Τοποθεσία web:</value>
+  </data>
+  <data name="el-GR.button.Text" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="bs-Latn-BA.LanguageName" xml:space="preserve">
+    <value>Bosanski</value>
+  </data>
+  <data name="bs-Latn-BA.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Provjera ažuriranja</value>
+  </data>
+  <data name="bs-Latn-BA.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Trenutna verzija:</value>
+  </data>
+  <data name="bs-Latn-BA.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Dostupna verzija:</value>
+  </data>
+  <data name="bs-Latn-BA.LabelWebsite.Text" xml:space="preserve">
+    <value>Web-mjesto:</value>
+  </data>
+  <data name="bs-Latn-BA.ButtonClose.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="bs-Latn-BA.ToolTipVisit.Text" xml:space="preserve">
+    <value>Posjeti web-stranicu</value>
+  </data>
+  <data name="bs-Latn-BA.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Nevažeći odgovor servera</value>
+  </data>
+  <data name="bs-Latn-BA.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Greška pri provjeri ažuriranja. Pokušajte ponovo kasnije.</value>
+  </data>
+  <data name="bs-Latn-BA.MessageConnecting.Text" xml:space="preserve">
+    <value>Povezivanje...</value>
+  </data>
+  <data name="bs-Latn-BA.MessageUpToDate.Text" xml:space="preserve">
+    <value>Aplikacija je ažurirana.</value>
+  </data>
+  <data name="bs-Latn-BA.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Dostupno je ažuriranje.</value>
+  </data>
+  <data name="bs-Latn-BA.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopiraj verziju</value>
+  </data>
+  <data name="bs-Latn-BA.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="bs-Latn-BA.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Otvori u podrazumijevanom pregledniku</value>
+  </data>
+  <data name="bs-Latn-BA.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopiraj &amp;adresu</value>
+  </data>
+  <data name="bs-Latn-BA.label1.Text" xml:space="preserve">
+    <value>Trenutna verzija:</value>
+  </data>
+  <data name="bs-Latn-BA.label3.Text" xml:space="preserve">
+    <value>Dostupna verzija:</value>
+  </data>
+  <data name="bs-Latn-BA.label6.Text" xml:space="preserve">
+    <value>Web-mjesto:</value>
+  </data>
+  <data name="bs-Latn-BA.button.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="hr-HR.LanguageName" xml:space="preserve">
+    <value>Hrvatski</value>
+  </data>
+  <data name="hr-HR.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Provjera ažuriranja</value>
+  </data>
+  <data name="hr-HR.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Trenutačna verzija:</value>
+  </data>
+  <data name="hr-HR.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Dostupna verzija:</value>
+  </data>
+  <data name="hr-HR.LabelWebsite.Text" xml:space="preserve">
+    <value>Web-mjesto:</value>
+  </data>
+  <data name="hr-HR.ButtonClose.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="hr-HR.ToolTipVisit.Text" xml:space="preserve">
+    <value>Posjeti web-mjesto</value>
+  </data>
+  <data name="hr-HR.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Nevaljan odgovor poslužitelja</value>
+  </data>
+  <data name="hr-HR.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Pogreška pri provjeri ažuriranja. Pokušajte ponovno kasnije.</value>
+  </data>
+  <data name="hr-HR.MessageConnecting.Text" xml:space="preserve">
+    <value>Povezivanje...</value>
+  </data>
+  <data name="hr-HR.MessageUpToDate.Text" xml:space="preserve">
+    <value>Aplikacija je ažurirana.</value>
+  </data>
+  <data name="hr-HR.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Dostupno je ažuriranje.</value>
+  </data>
+  <data name="hr-HR.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopiraj verziju</value>
+  </data>
+  <data name="hr-HR.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="hr-HR.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Otvori u zadanom pregledniku</value>
+  </data>
+  <data name="hr-HR.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopiraj &amp;adresu</value>
+  </data>
+  <data name="hr-HR.label1.Text" xml:space="preserve">
+    <value>Trenutačna verzija:</value>
+  </data>
+  <data name="hr-HR.label3.Text" xml:space="preserve">
+    <value>Dostupna verzija:</value>
+  </data>
+  <data name="hr-HR.label6.Text" xml:space="preserve">
+    <value>Web-mjesto:</value>
+  </data>
+  <data name="hr-HR.button.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="sl-SI.LanguageName" xml:space="preserve">
+    <value>Slovenščina</value>
+  </data>
+  <data name="sl-SI.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Preverjanje posodobitev</value>
+  </data>
+  <data name="sl-SI.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Trenutna različica:</value>
+  </data>
+  <data name="sl-SI.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Razpoložljiva različica:</value>
+  </data>
+  <data name="sl-SI.LabelWebsite.Text" xml:space="preserve">
+    <value>Spletno mesto:</value>
+  </data>
+  <data name="sl-SI.ButtonClose.Text" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+  <data name="sl-SI.ToolTipVisit.Text" xml:space="preserve">
+    <value>Obišči spletno mesto</value>
+  </data>
+  <data name="sl-SI.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Neveljaven odgovor strežnika</value>
+  </data>
+  <data name="sl-SI.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Napaka pri preverjanju posodobitev. Poskusite znova pozneje.</value>
+  </data>
+  <data name="sl-SI.MessageConnecting.Text" xml:space="preserve">
+    <value>Povezovanje...</value>
+  </data>
+  <data name="sl-SI.MessageUpToDate.Text" xml:space="preserve">
+    <value>Aplikacija je posodobljena.</value>
+  </data>
+  <data name="sl-SI.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Na voljo je posodobitev.</value>
+  </data>
+  <data name="sl-SI.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopiraj različico</value>
+  </data>
+  <data name="sl-SI.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="sl-SI.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Odpri v privzetem brskalniku</value>
+  </data>
+  <data name="sl-SI.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopiraj &amp;naslov</value>
+  </data>
+  <data name="sl-SI.label1.Text" xml:space="preserve">
+    <value>Trenutna različica:</value>
+  </data>
+  <data name="sl-SI.label3.Text" xml:space="preserve">
+    <value>Razpoložljiva različica:</value>
+  </data>
+  <data name="sl-SI.label6.Text" xml:space="preserve">
+    <value>Spletno mesto:</value>
+  </data>
+  <data name="sl-SI.button.Text" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+  <data name="sr-Latn-ME.LanguageName" xml:space="preserve">
+    <value>Crnogorski</value>
+  </data>
+  <data name="sr-Latn-ME.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Provjera ažuriranja</value>
+  </data>
+  <data name="sr-Latn-ME.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Trenutna verzija:</value>
+  </data>
+  <data name="sr-Latn-ME.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Dostupna verzija:</value>
+  </data>
+  <data name="sr-Latn-ME.LabelWebsite.Text" xml:space="preserve">
+    <value>Veb-sajt:</value>
+  </data>
+  <data name="sr-Latn-ME.ButtonClose.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="sr-Latn-ME.ToolTipVisit.Text" xml:space="preserve">
+    <value>Posjeti veb-stranicu</value>
+  </data>
+  <data name="sr-Latn-ME.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Nevažeći odgovor servera</value>
+  </data>
+  <data name="sr-Latn-ME.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Greška pri provjeri ažuriranja. Pokušajte ponovo kasnije.</value>
+  </data>
+  <data name="sr-Latn-ME.MessageConnecting.Text" xml:space="preserve">
+    <value>Povezivanje...</value>
+  </data>
+  <data name="sr-Latn-ME.MessageUpToDate.Text" xml:space="preserve">
+    <value>Aplikacija je ažurirana.</value>
+  </data>
+  <data name="sr-Latn-ME.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Dostupno je ažuriranje.</value>
+  </data>
+  <data name="sr-Latn-ME.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Kopiraj verziju</value>
+  </data>
+  <data name="sr-Latn-ME.MenuItemCopy.Text" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="sr-Latn-ME.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Otvori u podrazumijevanom pregledaču</value>
+  </data>
+  <data name="sr-Latn-ME.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Kopiraj &amp;adresu</value>
+  </data>
+  <data name="sr-Latn-ME.label1.Text" xml:space="preserve">
+    <value>Trenutna verzija:</value>
+  </data>
+  <data name="sr-Latn-ME.label3.Text" xml:space="preserve">
+    <value>Dostupna verzija:</value>
+  </data>
+  <data name="sr-Latn-ME.label6.Text" xml:space="preserve">
+    <value>Veb-sajt:</value>
+  </data>
+  <data name="sr-Latn-ME.button.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="be-BY.LanguageName" xml:space="preserve">
+    <value>Беларуская</value>
+  </data>
+  <data name="be-BY.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Праверка абнаўленняў</value>
+  </data>
+  <data name="be-BY.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Бягучая версія:</value>
+  </data>
+  <data name="be-BY.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Даступная версія:</value>
+  </data>
+  <data name="be-BY.LabelWebsite.Text" xml:space="preserve">
+    <value>Вэб-сайт:</value>
+  </data>
+  <data name="be-BY.ButtonClose.Text" xml:space="preserve">
+    <value>Закрыць</value>
+  </data>
+  <data name="be-BY.ToolTipVisit.Text" xml:space="preserve">
+    <value>Наведаць вэб-сайт</value>
+  </data>
+  <data name="be-BY.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Няправільны адказ сервера</value>
+  </data>
+  <data name="be-BY.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Памылка праверкі абнаўленняў. Паўтарыце спробу пазней.</value>
+  </data>
+  <data name="be-BY.MessageConnecting.Text" xml:space="preserve">
+    <value>Злучэнне...</value>
+  </data>
+  <data name="be-BY.MessageUpToDate.Text" xml:space="preserve">
+    <value>Праграма абноўлена.</value>
+  </data>
+  <data name="be-BY.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Даступна абнаўленне.</value>
+  </data>
+  <data name="be-BY.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Капіяваць версію</value>
+  </data>
+  <data name="be-BY.MenuItemCopy.Text" xml:space="preserve">
+    <value>Капіяваць</value>
+  </data>
+  <data name="be-BY.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Адкрыць у прадвызначаным браўзеры</value>
+  </data>
+  <data name="be-BY.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Капіяваць &amp;адрас</value>
+  </data>
+  <data name="be-BY.label1.Text" xml:space="preserve">
+    <value>Бягучая версія:</value>
+  </data>
+  <data name="be-BY.label3.Text" xml:space="preserve">
+    <value>Даступная версія:</value>
+  </data>
+  <data name="be-BY.label6.Text" xml:space="preserve">
+    <value>Вэб-сайт:</value>
+  </data>
+  <data name="be-BY.button.Text" xml:space="preserve">
+    <value>Закрыць</value>
+  </data>
+  <data name="bg-BG.LanguageName" xml:space="preserve">
+    <value>Български</value>
+  </data>
+  <data name="bg-BG.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Проверка за актуализации</value>
+  </data>
+  <data name="bg-BG.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Текуща версия:</value>
+  </data>
+  <data name="bg-BG.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Налична версия:</value>
+  </data>
+  <data name="bg-BG.LabelWebsite.Text" xml:space="preserve">
+    <value>Уебсайт:</value>
+  </data>
+  <data name="bg-BG.ButtonClose.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="bg-BG.ToolTipVisit.Text" xml:space="preserve">
+    <value>Посетете уебсайта</value>
+  </data>
+  <data name="bg-BG.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Невалиден отговор от сървъра</value>
+  </data>
+  <data name="bg-BG.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Грешка при проверката за актуализации. Опитайте отново по-късно.</value>
+  </data>
+  <data name="bg-BG.MessageConnecting.Text" xml:space="preserve">
+    <value>Свързване...</value>
+  </data>
+  <data name="bg-BG.MessageUpToDate.Text" xml:space="preserve">
+    <value>Приложението е актуално.</value>
+  </data>
+  <data name="bg-BG.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Налична е актуализация.</value>
+  </data>
+  <data name="bg-BG.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Копиране на версията</value>
+  </data>
+  <data name="bg-BG.MenuItemCopy.Text" xml:space="preserve">
+    <value>Копиране</value>
+  </data>
+  <data name="bg-BG.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Отвори в браузъра по подразбиране</value>
+  </data>
+  <data name="bg-BG.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Копирай &amp;адреса</value>
+  </data>
+  <data name="bg-BG.label1.Text" xml:space="preserve">
+    <value>Текуща версия:</value>
+  </data>
+  <data name="bg-BG.label3.Text" xml:space="preserve">
+    <value>Налична версия:</value>
+  </data>
+  <data name="bg-BG.label6.Text" xml:space="preserve">
+    <value>Уебсайт:</value>
+  </data>
+  <data name="bg-BG.button.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="mk-MK.LanguageName" xml:space="preserve">
+    <value>Македонски</value>
+  </data>
+  <data name="mk-MK.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Проверка за ажурирања</value>
+  </data>
+  <data name="mk-MK.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Тековна верзија:</value>
+  </data>
+  <data name="mk-MK.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Достапна верзија:</value>
+  </data>
+  <data name="mk-MK.LabelWebsite.Text" xml:space="preserve">
+    <value>Веб-страница:</value>
+  </data>
+  <data name="mk-MK.ButtonClose.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="mk-MK.ToolTipVisit.Text" xml:space="preserve">
+    <value>Посети ја веб-страницата</value>
+  </data>
+  <data name="mk-MK.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Неважечки одговор од серверот</value>
+  </data>
+  <data name="mk-MK.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Грешка при проверката за ажурирања. Обидете се повторно подоцна.</value>
+  </data>
+  <data name="mk-MK.MessageConnecting.Text" xml:space="preserve">
+    <value>Поврзување...</value>
+  </data>
+  <data name="mk-MK.MessageUpToDate.Text" xml:space="preserve">
+    <value>Апликацијата е ажурирана.</value>
+  </data>
+  <data name="mk-MK.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Достапно е ажурирање.</value>
+  </data>
+  <data name="mk-MK.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Копирај верзија</value>
+  </data>
+  <data name="mk-MK.MenuItemCopy.Text" xml:space="preserve">
+    <value>Копирај</value>
+  </data>
+  <data name="mk-MK.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Отвори во стандардниот прелистувач</value>
+  </data>
+  <data name="mk-MK.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Копирај ја &amp;адресата</value>
+  </data>
+  <data name="mk-MK.label1.Text" xml:space="preserve">
+    <value>Тековна верзија:</value>
+  </data>
+  <data name="mk-MK.label3.Text" xml:space="preserve">
+    <value>Достапна верзија:</value>
+  </data>
+  <data name="mk-MK.label6.Text" xml:space="preserve">
+    <value>Веб-страница:</value>
+  </data>
+  <data name="mk-MK.button.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="sr-Cyrl-RS.LanguageName" xml:space="preserve">
+    <value>Српски</value>
+  </data>
+  <data name="sr-Cyrl-RS.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Провера ажурирања</value>
+  </data>
+  <data name="sr-Cyrl-RS.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Тренутна верзија:</value>
+  </data>
+  <data name="sr-Cyrl-RS.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Доступна верзија:</value>
+  </data>
+  <data name="sr-Cyrl-RS.LabelWebsite.Text" xml:space="preserve">
+    <value>Веб-сајт:</value>
+  </data>
+  <data name="sr-Cyrl-RS.ButtonClose.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="sr-Cyrl-RS.ToolTipVisit.Text" xml:space="preserve">
+    <value>Посети веб-страницу</value>
+  </data>
+  <data name="sr-Cyrl-RS.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Неважећи одговор сервера</value>
+  </data>
+  <data name="sr-Cyrl-RS.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Грешка при провери ажурирања. Покушајте поново касније.</value>
+  </data>
+  <data name="sr-Cyrl-RS.MessageConnecting.Text" xml:space="preserve">
+    <value>Повезивање...</value>
+  </data>
+  <data name="sr-Cyrl-RS.MessageUpToDate.Text" xml:space="preserve">
+    <value>Апликација је ажурирана.</value>
+  </data>
+  <data name="sr-Cyrl-RS.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Доступно је ажурирање.</value>
+  </data>
+  <data name="sr-Cyrl-RS.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Копирај верзију</value>
+  </data>
+  <data name="sr-Cyrl-RS.MenuItemCopy.Text" xml:space="preserve">
+    <value>Копирај</value>
+  </data>
+  <data name="sr-Cyrl-RS.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Отвори у подразумеваном прегледачу</value>
+  </data>
+  <data name="sr-Cyrl-RS.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Копирај &amp;адресу</value>
+  </data>
+  <data name="sr-Cyrl-RS.label1.Text" xml:space="preserve">
+    <value>Тренутна верзија:</value>
+  </data>
+  <data name="sr-Cyrl-RS.label3.Text" xml:space="preserve">
+    <value>Доступна верзија:</value>
+  </data>
+  <data name="sr-Cyrl-RS.label6.Text" xml:space="preserve">
+    <value>Веб-сајт:</value>
+  </data>
+  <data name="sr-Cyrl-RS.button.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="uk-UA.LanguageName" xml:space="preserve">
+    <value>Українська</value>
+  </data>
+  <data name="uk-UA.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Перевірка оновлень</value>
+  </data>
+  <data name="uk-UA.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Поточна версія:</value>
+  </data>
+  <data name="uk-UA.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Доступна версія:</value>
+  </data>
+  <data name="uk-UA.LabelWebsite.Text" xml:space="preserve">
+    <value>Вебсайт:</value>
+  </data>
+  <data name="uk-UA.ButtonClose.Text" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="uk-UA.ToolTipVisit.Text" xml:space="preserve">
+    <value>Відвідати вебсайт</value>
+  </data>
+  <data name="uk-UA.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Неприпустима відповідь сервера</value>
+  </data>
+  <data name="uk-UA.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Помилка перевірки оновлень. Спробуйте пізніше.</value>
+  </data>
+  <data name="uk-UA.MessageConnecting.Text" xml:space="preserve">
+    <value>З’єднання...</value>
+  </data>
+  <data name="uk-UA.MessageUpToDate.Text" xml:space="preserve">
+    <value>Програма оновлена.</value>
+  </data>
+  <data name="uk-UA.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Доступне оновлення.</value>
+  </data>
+  <data name="uk-UA.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Копіювати версію</value>
+  </data>
+  <data name="uk-UA.MenuItemCopy.Text" xml:space="preserve">
+    <value>Копіювати</value>
+  </data>
+  <data name="uk-UA.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Відкрити в типовому браузері</value>
+  </data>
+  <data name="uk-UA.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Копіювати &amp;адресу</value>
+  </data>
+  <data name="uk-UA.label1.Text" xml:space="preserve">
+    <value>Поточна версія:</value>
+  </data>
+  <data name="uk-UA.label3.Text" xml:space="preserve">
+    <value>Доступна версія:</value>
+  </data>
+  <data name="uk-UA.label6.Text" xml:space="preserve">
+    <value>Вебсайт:</value>
+  </data>
+  <data name="uk-UA.button.Text" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="ru-RU.LanguageName" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="ru-RU.CaptionUpdateCheck.Text" xml:space="preserve">
+    <value>Проверка обновлений</value>
+  </data>
+  <data name="ru-RU.LabelCurrentVersion.Text" xml:space="preserve">
+    <value>Текущая версия:</value>
+  </data>
+  <data name="ru-RU.LabelAvailableVersion.Text" xml:space="preserve">
+    <value>Доступная версия:</value>
+  </data>
+  <data name="ru-RU.LabelWebsite.Text" xml:space="preserve">
+    <value>Веб-сайт:</value>
+  </data>
+  <data name="ru-RU.ButtonClose.Text" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="ru-RU.ToolTipVisit.Text" xml:space="preserve">
+    <value>Открыть веб-сайт</value>
+  </data>
+  <data name="ru-RU.MessageInvalidResponse.Text" xml:space="preserve">
+    <value>Недопустимый ответ сервера</value>
+  </data>
+  <data name="ru-RU.MessageUpdateCheckError.Text" xml:space="preserve">
+    <value>Ошибка проверки обновлений. Повторите попытку позже.</value>
+  </data>
+  <data name="ru-RU.MessageConnecting.Text" xml:space="preserve">
+    <value>Подключение...</value>
+  </data>
+  <data name="ru-RU.MessageUpToDate.Text" xml:space="preserve">
+    <value>Приложение обновлено.</value>
+  </data>
+  <data name="ru-RU.MessageUpdateAvailable.Text" xml:space="preserve">
+    <value>Доступно обновление.</value>
+  </data>
+  <data name="ru-RU.MenuItemCopyVersion.Text" xml:space="preserve">
+    <value>Копировать версию</value>
+  </data>
+  <data name="ru-RU.MenuItemCopy.Text" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="ru-RU.MenuItemOpenInDefaultBrowser.Text" xml:space="preserve">
+    <value>&amp;Открыть в браузере по умолчанию</value>
+  </data>
+  <data name="ru-RU.MenuItemCopyUrl.Text" xml:space="preserve">
+    <value>Копировать &amp;адрес</value>
+  </data>
+  <data name="ru-RU.label1.Text" xml:space="preserve">
+    <value>Текущая версия:</value>
+  </data>
+  <data name="ru-RU.label3.Text" xml:space="preserve">
+    <value>Доступная версия:</value>
+  </data>
+  <data name="ru-RU.label6.Text" xml:space="preserve">
+    <value>Веб-сайт:</value>
+  </data>
+  <data name="ru-RU.button.Text" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+</root>

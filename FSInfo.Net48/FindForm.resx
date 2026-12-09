@@ -1,0 +1,1527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Languages" xml:space="preserve">
+    <value>cs-CZ;en-US;en-GB;en-AU;de-DE;fr-FR;es-ES;it-IT;pt-PT;pl-PL;sk-SK;da-DK;fi-FI;is-IS;nb-NO;sv-SE;tr-TR;et-EE;ga-IE;lt-LT;lv-LV;hu-HU;mt-MT;nl-NL;ro-RO;el-GR;bs-Latn-BA;hr-HR;sl-SI;sr-Latn-ME;be-BY;bg-BG;mk-MK;sr-Cyrl-RS;uk-UA;ru-RU</value>
+  </data>
+  <data name="cs-CZ.LanguageName" xml:space="preserve">
+    <value>Čeština</value>
+  </data>
+  <data name="cs-CZ.labelFind.Text" xml:space="preserve">
+    <value>&amp;Najít:</value>
+  </data>
+  <data name="cs-CZ.buttonFind.Text" xml:space="preserve">
+    <value>Najít &amp;další</value>
+  </data>
+  <data name="cs-CZ.buttonClose.Text" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="cs-CZ.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Rozlišovat &amp;velikost písmen</value>
+  </data>
+  <data name="cs-CZ.checkBoxBackward.Text" xml:space="preserve">
+    <value>Hledat &amp;pozpátku</value>
+  </data>
+  <data name="cs-CZ.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Pouze &amp;celá slova</value>
+  </data>
+  <data name="cs-CZ.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Začáte&amp;k řádku</value>
+  </data>
+  <data name="cs-CZ.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>K&amp;onec řádku</value>
+  </data>
+  <data name="cs-CZ.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regulární výraz</value>
+  </data>
+  <data name="cs-CZ.MessageNotFound.Text" xml:space="preserve">
+    <value>Nebyla nalezena žádná shoda.</value>
+  </data>
+  <data name="en-US.LanguageName" xml:space="preserve">
+    <value>English (US)</value>
+  </data>
+  <data name="en-US.labelFind.Text" xml:space="preserve">
+    <value>&amp;Find what:</value>
+  </data>
+  <data name="en-US.buttonFind.Text" xml:space="preserve">
+    <value>Fi&amp;nd next</value>
+  </data>
+  <data name="en-US.buttonClose.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-US.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Match c&amp;ase</value>
+  </data>
+  <data name="en-US.checkBoxBackward.Text" xml:space="preserve">
+    <value>Search &amp;backward</value>
+  </data>
+  <data name="en-US.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Match &amp;whole word only</value>
+  </data>
+  <data name="en-US.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Start of &amp;line</value>
+  </data>
+  <data name="en-US.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>End of l&amp;ine</value>
+  </data>
+  <data name="en-US.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Regular e&amp;xpression</value>
+  </data>
+  <data name="en-US.MessageNotFound.Text" xml:space="preserve">
+    <value>No match was found.</value>
+  </data>
+  <data name="en-GB.LanguageName" xml:space="preserve">
+    <value>English (UK)</value>
+  </data>
+  <data name="en-GB.labelFind.Text" xml:space="preserve">
+    <value>&amp;Find what:</value>
+  </data>
+  <data name="en-GB.buttonFind.Text" xml:space="preserve">
+    <value>Fi&amp;nd next</value>
+  </data>
+  <data name="en-GB.buttonClose.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-GB.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Match c&amp;ase</value>
+  </data>
+  <data name="en-GB.checkBoxBackward.Text" xml:space="preserve">
+    <value>Search &amp;backward</value>
+  </data>
+  <data name="en-GB.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Match &amp;whole word only</value>
+  </data>
+  <data name="en-GB.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Start of &amp;line</value>
+  </data>
+  <data name="en-GB.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>End of l&amp;ine</value>
+  </data>
+  <data name="en-GB.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Regular e&amp;xpression</value>
+  </data>
+  <data name="en-GB.MessageNotFound.Text" xml:space="preserve">
+    <value>No match was found.</value>
+  </data>
+  <data name="en-AU.LanguageName" xml:space="preserve">
+    <value>English (Australia)</value>
+  </data>
+  <data name="en-AU.labelFind.Text" xml:space="preserve">
+    <value>&amp;Find what:</value>
+  </data>
+  <data name="en-AU.buttonFind.Text" xml:space="preserve">
+    <value>Fi&amp;nd next</value>
+  </data>
+  <data name="en-AU.buttonClose.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="en-AU.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Match c&amp;ase</value>
+  </data>
+  <data name="en-AU.checkBoxBackward.Text" xml:space="preserve">
+    <value>Search &amp;backward</value>
+  </data>
+  <data name="en-AU.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Match &amp;whole word only</value>
+  </data>
+  <data name="en-AU.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Start of &amp;line</value>
+  </data>
+  <data name="en-AU.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>End of l&amp;ine</value>
+  </data>
+  <data name="en-AU.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Regular e&amp;xpression</value>
+  </data>
+  <data name="en-AU.MessageNotFound.Text" xml:space="preserve">
+    <value>No match was found.</value>
+  </data>
+  <data name="de-DE.LanguageName" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="de-DE.labelFind.Text" xml:space="preserve">
+    <value>&amp;Suchen nach:</value>
+  </data>
+  <data name="de-DE.buttonFind.Text" xml:space="preserve">
+    <value>&amp;Weitersuchen</value>
+  </data>
+  <data name="de-DE.buttonClose.Text" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="de-DE.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Groß-/Kleinschreibung &amp;beachten</value>
+  </data>
+  <data name="de-DE.checkBoxBackward.Text" xml:space="preserve">
+    <value>Rückwärts s&amp;uchen</value>
+  </data>
+  <data name="de-DE.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>&amp;Nur ganze Wörter</value>
+  </data>
+  <data name="de-DE.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Zeilen&amp;anfang</value>
+  </data>
+  <data name="de-DE.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Zeilen&amp;ende</value>
+  </data>
+  <data name="de-DE.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regulärer Ausdruck</value>
+  </data>
+  <data name="de-DE.MessageNotFound.Text" xml:space="preserve">
+    <value>Keine Übereinstimmung gefunden.</value>
+  </data>
+  <data name="fr-FR.LanguageName" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="fr-FR.labelFind.Text" xml:space="preserve">
+    <value>&amp;Rechercher :</value>
+  </data>
+  <data name="fr-FR.buttonFind.Text" xml:space="preserve">
+    <value>&amp;Suivant</value>
+  </data>
+  <data name="fr-FR.buttonClose.Text" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="fr-FR.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Respecter la &amp;casse</value>
+  </data>
+  <data name="fr-FR.checkBoxBackward.Text" xml:space="preserve">
+    <value>Rechercher en &amp;arrière</value>
+  </data>
+  <data name="fr-FR.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Mots &amp;entiers uniquement</value>
+  </data>
+  <data name="fr-FR.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Début de ligne</value>
+  </data>
+  <data name="fr-FR.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>F&amp;in de ligne</value>
+  </data>
+  <data name="fr-FR.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Expression ré&amp;gulière</value>
+  </data>
+  <data name="fr-FR.MessageNotFound.Text" xml:space="preserve">
+    <value>Aucune correspondance trouvée.</value>
+  </data>
+  <data name="es-ES.LanguageName" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="es-ES.labelFind.Text" xml:space="preserve">
+    <value>&amp;Buscar:</value>
+  </data>
+  <data name="es-ES.buttonFind.Text" xml:space="preserve">
+    <value>Buscar &amp;siguiente</value>
+  </data>
+  <data name="es-ES.buttonClose.Text" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="es-ES.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Distinguir &amp;mayúsculas</value>
+  </data>
+  <data name="es-ES.checkBoxBackward.Text" xml:space="preserve">
+    <value>Buscar hacia &amp;atrás</value>
+  </data>
+  <data name="es-ES.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>S&amp;olo palabras completas</value>
+  </data>
+  <data name="es-ES.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Inicio de línea</value>
+  </data>
+  <data name="es-ES.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Fin de línea</value>
+  </data>
+  <data name="es-ES.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Expresión &amp;regular</value>
+  </data>
+  <data name="es-ES.MessageNotFound.Text" xml:space="preserve">
+    <value>No se encontraron coincidencias.</value>
+  </data>
+  <data name="it-IT.LanguageName" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="it-IT.labelFind.Text" xml:space="preserve">
+    <value>&amp;Trova:</value>
+  </data>
+  <data name="it-IT.buttonFind.Text" xml:space="preserve">
+    <value>Trova &amp;successivo</value>
+  </data>
+  <data name="it-IT.buttonClose.Text" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="it-IT.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Maiuscole/&amp;minuscole</value>
+  </data>
+  <data name="it-IT.checkBoxBackward.Text" xml:space="preserve">
+    <value>Cerca in&amp;dietro</value>
+  </data>
+  <data name="it-IT.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Solo &amp;parole intere</value>
+  </data>
+  <data name="it-IT.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Inizio riga</value>
+  </data>
+  <data name="it-IT.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Fine riga</value>
+  </data>
+  <data name="it-IT.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Espressione &amp;regolare</value>
+  </data>
+  <data name="it-IT.MessageNotFound.Text" xml:space="preserve">
+    <value>Nessuna corrispondenza trovata.</value>
+  </data>
+  <data name="pt-PT.LanguageName" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="pt-PT.labelFind.Text" xml:space="preserve">
+    <value>&amp;Localizar:</value>
+  </data>
+  <data name="pt-PT.buttonFind.Text" xml:space="preserve">
+    <value>Localizar &amp;seguinte</value>
+  </data>
+  <data name="pt-PT.buttonClose.Text" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="pt-PT.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Distinguir &amp;maiúsculas</value>
+  </data>
+  <data name="pt-PT.checkBoxBackward.Text" xml:space="preserve">
+    <value>Procurar para &amp;trás</value>
+  </data>
+  <data name="pt-PT.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Apenas &amp;palavras inteiras</value>
+  </data>
+  <data name="pt-PT.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Início da linha</value>
+  </data>
+  <data name="pt-PT.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Fim &amp;da linha</value>
+  </data>
+  <data name="pt-PT.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Expressão &amp;regular</value>
+  </data>
+  <data name="pt-PT.MessageNotFound.Text" xml:space="preserve">
+    <value>Não foram encontradas correspondências.</value>
+  </data>
+  <data name="pl-PL.LanguageName" xml:space="preserve">
+    <value>Polski</value>
+  </data>
+  <data name="pl-PL.labelFind.Text" xml:space="preserve">
+    <value>&amp;Znajdź:</value>
+  </data>
+  <data name="pl-PL.buttonFind.Text" xml:space="preserve">
+    <value>Znajdź &amp;następny</value>
+  </data>
+  <data name="pl-PL.buttonClose.Text" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="pl-PL.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Uwzględniaj &amp;wielkość liter</value>
+  </data>
+  <data name="pl-PL.checkBoxBackward.Text" xml:space="preserve">
+    <value>Szuka&amp;j wstecz</value>
+  </data>
+  <data name="pl-PL.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Tylko &amp;całe wyrazy</value>
+  </data>
+  <data name="pl-PL.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Początek wiersza</value>
+  </data>
+  <data name="pl-PL.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Koniec wiersza</value>
+  </data>
+  <data name="pl-PL.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Wyrażenie &amp;regularne</value>
+  </data>
+  <data name="pl-PL.MessageNotFound.Text" xml:space="preserve">
+    <value>Nie znaleziono dopasowań.</value>
+  </data>
+  <data name="sk-SK.LanguageName" xml:space="preserve">
+    <value>Slovenčina</value>
+  </data>
+  <data name="sk-SK.labelFind.Text" xml:space="preserve">
+    <value>&amp;Hľadať:</value>
+  </data>
+  <data name="sk-SK.buttonFind.Text" xml:space="preserve">
+    <value>Hľadať ď&amp;alej</value>
+  </data>
+  <data name="sk-SK.buttonClose.Text" xml:space="preserve">
+    <value>Zavrieť</value>
+  </data>
+  <data name="sk-SK.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Rozlišovať &amp;veľkosť písmen</value>
+  </data>
+  <data name="sk-SK.checkBoxBackward.Text" xml:space="preserve">
+    <value>Hľadať &amp;dozadu</value>
+  </data>
+  <data name="sk-SK.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Iba &amp;celé slová</value>
+  </data>
+  <data name="sk-SK.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Začiato&amp;k riadka</value>
+  </data>
+  <data name="sk-SK.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>K&amp;oniec riadka</value>
+  </data>
+  <data name="sk-SK.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regulárny výraz</value>
+  </data>
+  <data name="sk-SK.MessageNotFound.Text" xml:space="preserve">
+    <value>Nebola nájdená žiadna zhoda.</value>
+  </data>
+  <data name="da-DK.LanguageName" xml:space="preserve">
+    <value>Dansk</value>
+  </data>
+  <data name="da-DK.labelFind.Text" xml:space="preserve">
+    <value>&amp;Find:</value>
+  </data>
+  <data name="da-DK.buttonFind.Text" xml:space="preserve">
+    <value>Find &amp;næste</value>
+  </data>
+  <data name="da-DK.buttonClose.Text" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="da-DK.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Forskel på store og små bo&amp;gstaver</value>
+  </data>
+  <data name="da-DK.checkBoxBackward.Text" xml:space="preserve">
+    <value>Søg &amp;baglæns</value>
+  </data>
+  <data name="da-DK.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Kun hele &amp;ord</value>
+  </data>
+  <data name="da-DK.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Linje&amp;start</value>
+  </data>
+  <data name="da-DK.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>L&amp;injeslutning</value>
+  </data>
+  <data name="da-DK.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regulært udtryk</value>
+  </data>
+  <data name="da-DK.MessageNotFound.Text" xml:space="preserve">
+    <value>Ingen forekomster fundet.</value>
+  </data>
+  <data name="fi-FI.LanguageName" xml:space="preserve">
+    <value>Suomi</value>
+  </data>
+  <data name="fi-FI.labelFind.Text" xml:space="preserve">
+    <value>&amp;Etsittävä:</value>
+  </data>
+  <data name="fi-FI.buttonFind.Text" xml:space="preserve">
+    <value>Etsi &amp;seuraava</value>
+  </data>
+  <data name="fi-FI.buttonClose.Text" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="fi-FI.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Sama kirjaink&amp;oko</value>
+  </data>
+  <data name="fi-FI.checkBoxBackward.Text" xml:space="preserve">
+    <value>Etsi &amp;taaksepäin</value>
+  </data>
+  <data name="fi-FI.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Vain &amp;kokonaiset sanat</value>
+  </data>
+  <data name="fi-FI.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Rivin &amp;alku</value>
+  </data>
+  <data name="fi-FI.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Rivin &amp;loppu</value>
+  </data>
+  <data name="fi-FI.checkBoxRegEx.Text" xml:space="preserve">
+    <value>S&amp;äännöllinen lauseke</value>
+  </data>
+  <data name="fi-FI.MessageNotFound.Text" xml:space="preserve">
+    <value>Osumia ei löytynyt.</value>
+  </data>
+  <data name="is-IS.LanguageName" xml:space="preserve">
+    <value>Íslenska</value>
+  </data>
+  <data name="is-IS.labelFind.Text" xml:space="preserve">
+    <value>&amp;Finna:</value>
+  </data>
+  <data name="is-IS.buttonFind.Text" xml:space="preserve">
+    <value>Finna &amp;næsta</value>
+  </data>
+  <data name="is-IS.buttonClose.Text" xml:space="preserve">
+    <value>Loka</value>
+  </data>
+  <data name="is-IS.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Greina á milli &amp;há- og lágstafa</value>
+  </data>
+  <data name="is-IS.checkBoxBackward.Text" xml:space="preserve">
+    <value>Leita &amp;afturábak</value>
+  </data>
+  <data name="is-IS.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Aðeins heil &amp;orð</value>
+  </data>
+  <data name="is-IS.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Línu&amp;byrjun</value>
+  </data>
+  <data name="is-IS.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>L&amp;ínulok</value>
+  </data>
+  <data name="is-IS.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regluleg segð</value>
+  </data>
+  <data name="is-IS.MessageNotFound.Text" xml:space="preserve">
+    <value>Engin samsvörun fannst.</value>
+  </data>
+  <data name="nb-NO.LanguageName" xml:space="preserve">
+    <value>Norsk (bokmål)</value>
+  </data>
+  <data name="nb-NO.labelFind.Text" xml:space="preserve">
+    <value>&amp;Finn:</value>
+  </data>
+  <data name="nb-NO.buttonFind.Text" xml:space="preserve">
+    <value>Finn &amp;neste</value>
+  </data>
+  <data name="nb-NO.buttonClose.Text" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="nb-NO.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Skill mellom store og små boksta&amp;ver</value>
+  </data>
+  <data name="nb-NO.checkBoxBackward.Text" xml:space="preserve">
+    <value>Søk &amp;bakover</value>
+  </data>
+  <data name="nb-NO.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Bare hele &amp;ord</value>
+  </data>
+  <data name="nb-NO.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Linje&amp;start</value>
+  </data>
+  <data name="nb-NO.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Linjesl&amp;utt</value>
+  </data>
+  <data name="nb-NO.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regulært uttrykk</value>
+  </data>
+  <data name="nb-NO.MessageNotFound.Text" xml:space="preserve">
+    <value>Ingen treff funnet.</value>
+  </data>
+  <data name="sv-SE.LanguageName" xml:space="preserve">
+    <value>Svenska</value>
+  </data>
+  <data name="sv-SE.labelFind.Text" xml:space="preserve">
+    <value>&amp;Sök efter:</value>
+  </data>
+  <data name="sv-SE.buttonFind.Text" xml:space="preserve">
+    <value>Sök &amp;nästa</value>
+  </data>
+  <data name="sv-SE.buttonClose.Text" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="sv-SE.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>&amp;Matcha gemener/VERSALER</value>
+  </data>
+  <data name="sv-SE.checkBoxBackward.Text" xml:space="preserve">
+    <value>Sök &amp;bakåt</value>
+  </data>
+  <data name="sv-SE.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Endast hela &amp;ord</value>
+  </data>
+  <data name="sv-SE.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>R&amp;adbörjan</value>
+  </data>
+  <data name="sv-SE.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Radslut</value>
+  </data>
+  <data name="sv-SE.checkBoxRegEx.Text" xml:space="preserve">
+    <value>R&amp;eguljärt uttryck</value>
+  </data>
+  <data name="sv-SE.MessageNotFound.Text" xml:space="preserve">
+    <value>Inga träffar hittades.</value>
+  </data>
+  <data name="tr-TR.LanguageName" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="tr-TR.labelFind.Text" xml:space="preserve">
+    <value>&amp;Aranan:</value>
+  </data>
+  <data name="tr-TR.buttonFind.Text" xml:space="preserve">
+    <value>&amp;Sonrakini bul</value>
+  </data>
+  <data name="tr-TR.buttonClose.Text" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="tr-TR.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Büyük/küçük &amp;harfe duyarlı</value>
+  </data>
+  <data name="tr-TR.checkBoxBackward.Text" xml:space="preserve">
+    <value>&amp;Geriye doğru ara</value>
+  </data>
+  <data name="tr-TR.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Yalnızca &amp;tam sözcükler</value>
+  </data>
+  <data name="tr-TR.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Satır &amp;başı</value>
+  </data>
+  <data name="tr-TR.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Satır so&amp;nu</value>
+  </data>
+  <data name="tr-TR.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Düzenli ifade</value>
+  </data>
+  <data name="tr-TR.MessageNotFound.Text" xml:space="preserve">
+    <value>Eşleşme bulunamadı.</value>
+  </data>
+  <data name="et-EE.LanguageName" xml:space="preserve">
+    <value>Eesti</value>
+  </data>
+  <data name="et-EE.labelFind.Text" xml:space="preserve">
+    <value>&amp;Otsi:</value>
+  </data>
+  <data name="et-EE.buttonFind.Text" xml:space="preserve">
+    <value>Otsi &amp;järgmine</value>
+  </data>
+  <data name="et-EE.buttonClose.Text" xml:space="preserve">
+    <value>Sule</value>
+  </data>
+  <data name="et-EE.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>&amp;Tõstutundlik</value>
+  </data>
+  <data name="et-EE.checkBoxBackward.Text" xml:space="preserve">
+    <value>Otsi ta&amp;gurpidi</value>
+  </data>
+  <data name="et-EE.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>&amp;Ainult terved sõnad</value>
+  </data>
+  <data name="et-EE.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Rea algus</value>
+  </data>
+  <data name="et-EE.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Rea &amp;lõpp</value>
+  </data>
+  <data name="et-EE.checkBoxRegEx.Text" xml:space="preserve">
+    <value>R&amp;egulaaravaldis</value>
+  </data>
+  <data name="et-EE.MessageNotFound.Text" xml:space="preserve">
+    <value>Vasteid ei leitud.</value>
+  </data>
+  <data name="ga-IE.LanguageName" xml:space="preserve">
+    <value>Gaeilge</value>
+  </data>
+  <data name="ga-IE.labelFind.Text" xml:space="preserve">
+    <value>&amp;Aimsigh:</value>
+  </data>
+  <data name="ga-IE.buttonFind.Text" xml:space="preserve">
+    <value>An chéad cheann &amp;eile</value>
+  </data>
+  <data name="ga-IE.buttonClose.Text" xml:space="preserve">
+    <value>Dún</value>
+  </data>
+  <data name="ga-IE.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Cás&amp;íogair</value>
+  </data>
+  <data name="ga-IE.checkBoxBackward.Text" xml:space="preserve">
+    <value>Cuardaigh &amp;siar</value>
+  </data>
+  <data name="ga-IE.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>&amp;Focail iomlána amháin</value>
+  </data>
+  <data name="ga-IE.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Tús líne</value>
+  </data>
+  <data name="ga-IE.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>De&amp;ireadh líne</value>
+  </data>
+  <data name="ga-IE.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Slonn &amp;rialta</value>
+  </data>
+  <data name="ga-IE.MessageNotFound.Text" xml:space="preserve">
+    <value>Níor aimsíodh aon mheaitseáil.</value>
+  </data>
+  <data name="lt-LT.LanguageName" xml:space="preserve">
+    <value>Lietuvių</value>
+  </data>
+  <data name="lt-LT.labelFind.Text" xml:space="preserve">
+    <value>&amp;Rasti:</value>
+  </data>
+  <data name="lt-LT.buttonFind.Text" xml:space="preserve">
+    <value>Rasti &amp;kitą</value>
+  </data>
+  <data name="lt-LT.buttonClose.Text" xml:space="preserve">
+    <value>Uždaryti</value>
+  </data>
+  <data name="lt-LT.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Skirti didžiąsias ir &amp;mažąsias raides</value>
+  </data>
+  <data name="lt-LT.checkBoxBackward.Text" xml:space="preserve">
+    <value>Ieškoti &amp;atgal</value>
+  </data>
+  <data name="lt-LT.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Tik ištisus &amp;žodžius</value>
+  </data>
+  <data name="lt-LT.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Eilutės &amp;pradžia</value>
+  </data>
+  <data name="lt-LT.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Eilutės pabai&amp;ga</value>
+  </data>
+  <data name="lt-LT.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Reguliarusis r&amp;eiškinys</value>
+  </data>
+  <data name="lt-LT.MessageNotFound.Text" xml:space="preserve">
+    <value>Atitikmenų nerasta.</value>
+  </data>
+  <data name="lv-LV.LanguageName" xml:space="preserve">
+    <value>Latviešu</value>
+  </data>
+  <data name="lv-LV.labelFind.Text" xml:space="preserve">
+    <value>&amp;Atrast:</value>
+  </data>
+  <data name="lv-LV.buttonFind.Text" xml:space="preserve">
+    <value>Atrast &amp;nākamo</value>
+  </data>
+  <data name="lv-LV.buttonClose.Text" xml:space="preserve">
+    <value>Aizvērt</value>
+  </data>
+  <data name="lv-LV.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Reģistr&amp;jutīgs</value>
+  </data>
+  <data name="lv-LV.checkBoxBackward.Text" xml:space="preserve">
+    <value>Meklēt at&amp;pakaļ</value>
+  </data>
+  <data name="lv-LV.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Tikai veselus &amp;vārdus</value>
+  </data>
+  <data name="lv-LV.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Rindas &amp;sākums</value>
+  </data>
+  <data name="lv-LV.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Rindas &amp;beigas</value>
+  </data>
+  <data name="lv-LV.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regulārā izteiksme</value>
+  </data>
+  <data name="lv-LV.MessageNotFound.Text" xml:space="preserve">
+    <value>Atbilstības nav atrastas.</value>
+  </data>
+  <data name="hu-HU.LanguageName" xml:space="preserve">
+    <value>Magyar</value>
+  </data>
+  <data name="hu-HU.labelFind.Text" xml:space="preserve">
+    <value>Keresett szöve&amp;g:</value>
+  </data>
+  <data name="hu-HU.buttonFind.Text" xml:space="preserve">
+    <value>&amp;Következő</value>
+  </data>
+  <data name="hu-HU.buttonClose.Text" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="hu-HU.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Kis- és &amp;nagybetűk megkülönböztetése</value>
+  </data>
+  <data name="hu-HU.checkBoxBackward.Text" xml:space="preserve">
+    <value>Keresés v&amp;isszafelé</value>
+  </data>
+  <data name="hu-HU.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Csak teljes &amp;szavak</value>
+  </data>
+  <data name="hu-HU.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Sor &amp;eleje</value>
+  </data>
+  <data name="hu-HU.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Sor &amp;vége</value>
+  </data>
+  <data name="hu-HU.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Reguláris kifejezés</value>
+  </data>
+  <data name="hu-HU.MessageNotFound.Text" xml:space="preserve">
+    <value>Nincs találat.</value>
+  </data>
+  <data name="mt-MT.LanguageName" xml:space="preserve">
+    <value>Malti</value>
+  </data>
+  <data name="mt-MT.labelFind.Text" xml:space="preserve">
+    <value>&amp;Sib:</value>
+  </data>
+  <data name="mt-MT.buttonFind.Text" xml:space="preserve">
+    <value>Sib li &amp;jmiss</value>
+  </data>
+  <data name="mt-MT.buttonClose.Text" xml:space="preserve">
+    <value>Agħlaq</value>
+  </data>
+  <data name="mt-MT.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Iddistingwi bejn ittri kbar u &amp;żgħar</value>
+  </data>
+  <data name="mt-MT.checkBoxBackward.Text" xml:space="preserve">
+    <value>Fittex &amp;lura</value>
+  </data>
+  <data name="mt-MT.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>&amp;Kliem sħiħ biss</value>
+  </data>
+  <data name="mt-MT.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Bidu tal-linja</value>
+  </data>
+  <data name="mt-MT.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Tmiem il-linja</value>
+  </data>
+  <data name="mt-MT.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Espressjoni &amp;regolari</value>
+  </data>
+  <data name="mt-MT.MessageNotFound.Text" xml:space="preserve">
+    <value>Ma nstab l-ebda qbil.</value>
+  </data>
+  <data name="nl-NL.LanguageName" xml:space="preserve">
+    <value>Nederlands</value>
+  </data>
+  <data name="nl-NL.labelFind.Text" xml:space="preserve">
+    <value>&amp;Zoeken naar:</value>
+  </data>
+  <data name="nl-NL.buttonFind.Text" xml:space="preserve">
+    <value>&amp;Volgende zoeken</value>
+  </data>
+  <data name="nl-NL.buttonClose.Text" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="nl-NL.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>&amp;Hoofdlettergevoelig</value>
+  </data>
+  <data name="nl-NL.checkBoxBackward.Text" xml:space="preserve">
+    <value>&amp;Achteruit zoeken</value>
+  </data>
+  <data name="nl-NL.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Alleen hele &amp;woorden</value>
+  </data>
+  <data name="nl-NL.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Regel&amp;begin</value>
+  </data>
+  <data name="nl-NL.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>Regel&amp;einde</value>
+  </data>
+  <data name="nl-NL.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Reguliere expressie</value>
+  </data>
+  <data name="nl-NL.MessageNotFound.Text" xml:space="preserve">
+    <value>Geen overeenkomsten gevonden.</value>
+  </data>
+  <data name="ro-RO.LanguageName" xml:space="preserve">
+    <value>Română</value>
+  </data>
+  <data name="ro-RO.labelFind.Text" xml:space="preserve">
+    <value>&amp;Caută:</value>
+  </data>
+  <data name="ro-RO.buttonFind.Text" xml:space="preserve">
+    <value>Găsește &amp;următorul</value>
+  </data>
+  <data name="ro-RO.buttonClose.Text" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="ro-RO.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>&amp;Majuscule/minuscule</value>
+  </data>
+  <data name="ro-RO.checkBoxBackward.Text" xml:space="preserve">
+    <value>Caută î&amp;napoi</value>
+  </data>
+  <data name="ro-RO.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Numai cuvinte în&amp;tregi</value>
+  </data>
+  <data name="ro-RO.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Început de &amp;linie</value>
+  </data>
+  <data name="ro-RO.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Sfârșit de linie</value>
+  </data>
+  <data name="ro-RO.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Expresie &amp;regulată</value>
+  </data>
+  <data name="ro-RO.MessageNotFound.Text" xml:space="preserve">
+    <value>Nu s-a găsit nicio potrivire.</value>
+  </data>
+  <data name="el-GR.LanguageName" xml:space="preserve">
+    <value>Ελληνικά</value>
+  </data>
+  <data name="el-GR.labelFind.Text" xml:space="preserve">
+    <value>&amp;Εύρεση:</value>
+  </data>
+  <data name="el-GR.buttonFind.Text" xml:space="preserve">
+    <value>Εύρεση επό&amp;μενου</value>
+  </data>
+  <data name="el-GR.buttonClose.Text" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="el-GR.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>&amp;Διάκριση πεζών/κεφαλαίων</value>
+  </data>
+  <data name="el-GR.checkBoxBackward.Text" xml:space="preserve">
+    <value>Αναζήτηση προς τα &amp;πίσω</value>
+  </data>
+  <data name="el-GR.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Μόνο ολόκληρες &amp;λέξεις</value>
+  </data>
+  <data name="el-GR.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Αρχή γραμμής</value>
+  </data>
+  <data name="el-GR.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Τέλος γραμμής</value>
+  </data>
+  <data name="el-GR.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Κανονική έκφ&amp;ραση</value>
+  </data>
+  <data name="el-GR.MessageNotFound.Text" xml:space="preserve">
+    <value>Δεν βρέθηκε αντιστοιχία.</value>
+  </data>
+  <data name="bs-Latn-BA.LanguageName" xml:space="preserve">
+    <value>Bosanski</value>
+  </data>
+  <data name="bs-Latn-BA.labelFind.Text" xml:space="preserve">
+    <value>&amp;Pronađi:</value>
+  </data>
+  <data name="bs-Latn-BA.buttonFind.Text" xml:space="preserve">
+    <value>Pronađi &amp;sljedeće</value>
+  </data>
+  <data name="bs-Latn-BA.buttonClose.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="bs-Latn-BA.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Razlikuj &amp;velika i mala slova</value>
+  </data>
+  <data name="bs-Latn-BA.checkBoxBackward.Text" xml:space="preserve">
+    <value>Traži &amp;unazad</value>
+  </data>
+  <data name="bs-Latn-BA.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Samo &amp;cijele riječi</value>
+  </data>
+  <data name="bs-Latn-BA.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Poče&amp;tak reda</value>
+  </data>
+  <data name="bs-Latn-BA.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Kraj reda</value>
+  </data>
+  <data name="bs-Latn-BA.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regularni izraz</value>
+  </data>
+  <data name="bs-Latn-BA.MessageNotFound.Text" xml:space="preserve">
+    <value>Nije pronađeno podudaranje.</value>
+  </data>
+  <data name="hr-HR.LanguageName" xml:space="preserve">
+    <value>Hrvatski</value>
+  </data>
+  <data name="hr-HR.labelFind.Text" xml:space="preserve">
+    <value>&amp;Pronađi:</value>
+  </data>
+  <data name="hr-HR.buttonFind.Text" xml:space="preserve">
+    <value>Pronađi &amp;sljedeće</value>
+  </data>
+  <data name="hr-HR.buttonClose.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="hr-HR.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Razlikuj &amp;velika i mala slova</value>
+  </data>
+  <data name="hr-HR.checkBoxBackward.Text" xml:space="preserve">
+    <value>Traži &amp;unatrag</value>
+  </data>
+  <data name="hr-HR.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Samo &amp;cijele riječi</value>
+  </data>
+  <data name="hr-HR.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Poče&amp;tak retka</value>
+  </data>
+  <data name="hr-HR.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Kraj retka</value>
+  </data>
+  <data name="hr-HR.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regularni izraz</value>
+  </data>
+  <data name="hr-HR.MessageNotFound.Text" xml:space="preserve">
+    <value>Nije pronađeno podudaranje.</value>
+  </data>
+  <data name="sl-SI.LanguageName" xml:space="preserve">
+    <value>Slovenščina</value>
+  </data>
+  <data name="sl-SI.labelFind.Text" xml:space="preserve">
+    <value>&amp;Najdi:</value>
+  </data>
+  <data name="sl-SI.buttonFind.Text" xml:space="preserve">
+    <value>Najdi nas&amp;lednje</value>
+  </data>
+  <data name="sl-SI.buttonClose.Text" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+  <data name="sl-SI.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Razlikuj velike in male &amp;črke</value>
+  </data>
+  <data name="sl-SI.checkBoxBackward.Text" xml:space="preserve">
+    <value>Išči n&amp;azaj</value>
+  </data>
+  <data name="sl-SI.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Samo cele &amp;besede</value>
+  </data>
+  <data name="sl-SI.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Zač&amp;etek vrstice</value>
+  </data>
+  <data name="sl-SI.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Konec vrstice</value>
+  </data>
+  <data name="sl-SI.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regularni izraz</value>
+  </data>
+  <data name="sl-SI.MessageNotFound.Text" xml:space="preserve">
+    <value>Ni zadetkov.</value>
+  </data>
+  <data name="sr-Latn-ME.LanguageName" xml:space="preserve">
+    <value>Crnogorski</value>
+  </data>
+  <data name="sr-Latn-ME.labelFind.Text" xml:space="preserve">
+    <value>&amp;Pronađi:</value>
+  </data>
+  <data name="sr-Latn-ME.buttonFind.Text" xml:space="preserve">
+    <value>Pronađi &amp;sljedeće</value>
+  </data>
+  <data name="sr-Latn-ME.buttonClose.Text" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="sr-Latn-ME.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Razlikuj &amp;velika i mala slova</value>
+  </data>
+  <data name="sr-Latn-ME.checkBoxBackward.Text" xml:space="preserve">
+    <value>Traži &amp;unazad</value>
+  </data>
+  <data name="sr-Latn-ME.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Samo &amp;cijele riječi</value>
+  </data>
+  <data name="sr-Latn-ME.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Poče&amp;tak reda</value>
+  </data>
+  <data name="sr-Latn-ME.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Kraj reda</value>
+  </data>
+  <data name="sr-Latn-ME.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Regularni izraz</value>
+  </data>
+  <data name="sr-Latn-ME.MessageNotFound.Text" xml:space="preserve">
+    <value>Nije pronađeno podudaranje.</value>
+  </data>
+  <data name="be-BY.LanguageName" xml:space="preserve">
+    <value>Беларуская</value>
+  </data>
+  <data name="be-BY.labelFind.Text" xml:space="preserve">
+    <value>&amp;Знайсці:</value>
+  </data>
+  <data name="be-BY.buttonFind.Text" xml:space="preserve">
+    <value>Знайсці &amp;далей</value>
+  </data>
+  <data name="be-BY.buttonClose.Text" xml:space="preserve">
+    <value>Закрыць</value>
+  </data>
+  <data name="be-BY.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Улічваць &amp;рэгістр</value>
+  </data>
+  <data name="be-BY.checkBoxBackward.Text" xml:space="preserve">
+    <value>Шукаць &amp;назад</value>
+  </data>
+  <data name="be-BY.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Толькі цэлыя &amp;словы</value>
+  </data>
+  <data name="be-BY.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Пачатак радка</value>
+  </data>
+  <data name="be-BY.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Канец радка</value>
+  </data>
+  <data name="be-BY.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Р&amp;эгулярны выраз</value>
+  </data>
+  <data name="be-BY.MessageNotFound.Text" xml:space="preserve">
+    <value>Супадзенні не знойдзены.</value>
+  </data>
+  <data name="bg-BG.LanguageName" xml:space="preserve">
+    <value>Български</value>
+  </data>
+  <data name="bg-BG.labelFind.Text" xml:space="preserve">
+    <value>&amp;Търсене:</value>
+  </data>
+  <data name="bg-BG.buttonFind.Text" xml:space="preserve">
+    <value>Намери &amp;следващ</value>
+  </data>
+  <data name="bg-BG.buttonClose.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="bg-BG.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Разлика между главни и малки &amp;букви</value>
+  </data>
+  <data name="bg-BG.checkBoxBackward.Text" xml:space="preserve">
+    <value>Търсене &amp;назад</value>
+  </data>
+  <data name="bg-BG.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Само цели &amp;думи</value>
+  </data>
+  <data name="bg-BG.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Н&amp;ачало на реда</value>
+  </data>
+  <data name="bg-BG.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Край на реда</value>
+  </data>
+  <data name="bg-BG.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Регулярен израз</value>
+  </data>
+  <data name="bg-BG.MessageNotFound.Text" xml:space="preserve">
+    <value>Няма намерени съвпадения.</value>
+  </data>
+  <data name="mk-MK.LanguageName" xml:space="preserve">
+    <value>Македонски</value>
+  </data>
+  <data name="mk-MK.labelFind.Text" xml:space="preserve">
+    <value>&amp;Најди:</value>
+  </data>
+  <data name="mk-MK.buttonFind.Text" xml:space="preserve">
+    <value>Најди &amp;следно</value>
+  </data>
+  <data name="mk-MK.buttonClose.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="mk-MK.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Разликувај големи и мали &amp;букви</value>
+  </data>
+  <data name="mk-MK.checkBoxBackward.Text" xml:space="preserve">
+    <value>Пребарувај н&amp;аназад</value>
+  </data>
+  <data name="mk-MK.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Са&amp;мо цели зборови</value>
+  </data>
+  <data name="mk-MK.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Почеток на редот</value>
+  </data>
+  <data name="mk-MK.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Крај на редот</value>
+  </data>
+  <data name="mk-MK.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Регуларен израз</value>
+  </data>
+  <data name="mk-MK.MessageNotFound.Text" xml:space="preserve">
+    <value>Не е пронајдено совпаѓање.</value>
+  </data>
+  <data name="sr-Cyrl-RS.LanguageName" xml:space="preserve">
+    <value>Српски</value>
+  </data>
+  <data name="sr-Cyrl-RS.labelFind.Text" xml:space="preserve">
+    <value>&amp;Пронађи:</value>
+  </data>
+  <data name="sr-Cyrl-RS.buttonFind.Text" xml:space="preserve">
+    <value>Пронађи &amp;следеће</value>
+  </data>
+  <data name="sr-Cyrl-RS.buttonClose.Text" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="sr-Cyrl-RS.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Разликуј &amp;велика и мала слова</value>
+  </data>
+  <data name="sr-Cyrl-RS.checkBoxBackward.Text" xml:space="preserve">
+    <value>Тражи &amp;уназад</value>
+  </data>
+  <data name="sr-Cyrl-RS.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Само &amp;целе речи</value>
+  </data>
+  <data name="sr-Cyrl-RS.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>Поче&amp;так реда</value>
+  </data>
+  <data name="sr-Cyrl-RS.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Крај реда</value>
+  </data>
+  <data name="sr-Cyrl-RS.checkBoxRegEx.Text" xml:space="preserve">
+    <value>&amp;Регуларни израз</value>
+  </data>
+  <data name="sr-Cyrl-RS.MessageNotFound.Text" xml:space="preserve">
+    <value>Није пронађено подударање.</value>
+  </data>
+  <data name="uk-UA.LanguageName" xml:space="preserve">
+    <value>Українська</value>
+  </data>
+  <data name="uk-UA.labelFind.Text" xml:space="preserve">
+    <value>&amp;Знайти:</value>
+  </data>
+  <data name="uk-UA.buttonFind.Text" xml:space="preserve">
+    <value>Знайти &amp;далі</value>
+  </data>
+  <data name="uk-UA.buttonClose.Text" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="uk-UA.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Враховувати &amp;регістр</value>
+  </data>
+  <data name="uk-UA.checkBoxBackward.Text" xml:space="preserve">
+    <value>Шукати &amp;назад</value>
+  </data>
+  <data name="uk-UA.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Лише цілі &amp;слова</value>
+  </data>
+  <data name="uk-UA.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>&amp;Початок рядка</value>
+  </data>
+  <data name="uk-UA.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Кінець рядка</value>
+  </data>
+  <data name="uk-UA.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Регулярний &amp;вираз</value>
+  </data>
+  <data name="uk-UA.MessageNotFound.Text" xml:space="preserve">
+    <value>Збігів не знайдено.</value>
+  </data>
+  <data name="ru-RU.LanguageName" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="ru-RU.labelFind.Text" xml:space="preserve">
+    <value>&amp;Найти:</value>
+  </data>
+  <data name="ru-RU.buttonFind.Text" xml:space="preserve">
+    <value>Найти &amp;далее</value>
+  </data>
+  <data name="ru-RU.buttonClose.Text" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="ru-RU.checkBoxCaseSensitive.Text" xml:space="preserve">
+    <value>Учитывать &amp;регистр</value>
+  </data>
+  <data name="ru-RU.checkBoxBackward.Text" xml:space="preserve">
+    <value>Искать н&amp;азад</value>
+  </data>
+  <data name="ru-RU.checkBoxWholeWords.Text" xml:space="preserve">
+    <value>Только целые &amp;слова</value>
+  </data>
+  <data name="ru-RU.checkBoxStartsWith.Text" xml:space="preserve">
+    <value>На&amp;чало строки</value>
+  </data>
+  <data name="ru-RU.checkBoxEndsWith.Text" xml:space="preserve">
+    <value>&amp;Конец строки</value>
+  </data>
+  <data name="ru-RU.checkBoxRegEx.Text" xml:space="preserve">
+    <value>Регулярное &amp;выражение</value>
+  </data>
+  <data name="ru-RU.MessageNotFound.Text" xml:space="preserve">
+    <value>Совпадений не найдено.</value>
+  </data>
+  <data name="cs-CZ.SearchTitle.Text" xml:space="preserve">
+    <value>Najít</value>
+  </data>
+  <data name="en-US.SearchTitle.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="en-GB.SearchTitle.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="en-AU.SearchTitle.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="de-DE.SearchTitle.Text" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="fr-FR.SearchTitle.Text" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="es-ES.SearchTitle.Text" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="it-IT.SearchTitle.Text" xml:space="preserve">
+    <value>Trova</value>
+  </data>
+  <data name="pt-PT.SearchTitle.Text" xml:space="preserve">
+    <value>Localizar</value>
+  </data>
+  <data name="pl-PL.SearchTitle.Text" xml:space="preserve">
+    <value>Znajdź</value>
+  </data>
+  <data name="sk-SK.SearchTitle.Text" xml:space="preserve">
+    <value>Hľadať</value>
+  </data>
+  <data name="da-DK.SearchTitle.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="fi-FI.SearchTitle.Text" xml:space="preserve">
+    <value>Etsi</value>
+  </data>
+  <data name="is-IS.SearchTitle.Text" xml:space="preserve">
+    <value>Finna</value>
+  </data>
+  <data name="nb-NO.SearchTitle.Text" xml:space="preserve">
+    <value>Finn</value>
+  </data>
+  <data name="sv-SE.SearchTitle.Text" xml:space="preserve">
+    <value>Sök</value>
+  </data>
+  <data name="tr-TR.SearchTitle.Text" xml:space="preserve">
+    <value>Bul</value>
+  </data>
+  <data name="et-EE.SearchTitle.Text" xml:space="preserve">
+    <value>Otsi</value>
+  </data>
+  <data name="ga-IE.SearchTitle.Text" xml:space="preserve">
+    <value>Aimsigh</value>
+  </data>
+  <data name="lt-LT.SearchTitle.Text" xml:space="preserve">
+    <value>Rasti</value>
+  </data>
+  <data name="lv-LV.SearchTitle.Text" xml:space="preserve">
+    <value>Atrast</value>
+  </data>
+  <data name="hu-HU.SearchTitle.Text" xml:space="preserve">
+    <value>Keresés</value>
+  </data>
+  <data name="mt-MT.SearchTitle.Text" xml:space="preserve">
+    <value>Sib</value>
+  </data>
+  <data name="nl-NL.SearchTitle.Text" xml:space="preserve">
+    <value>Zoeken</value>
+  </data>
+  <data name="ro-RO.SearchTitle.Text" xml:space="preserve">
+    <value>Caută</value>
+  </data>
+  <data name="el-GR.SearchTitle.Text" xml:space="preserve">
+    <value>Εύρεση</value>
+  </data>
+  <data name="bs-Latn-BA.SearchTitle.Text" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="hr-HR.SearchTitle.Text" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="sl-SI.SearchTitle.Text" xml:space="preserve">
+    <value>Najdi</value>
+  </data>
+  <data name="sr-Latn-ME.SearchTitle.Text" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="be-BY.SearchTitle.Text" xml:space="preserve">
+    <value>Знайсці</value>
+  </data>
+  <data name="bg-BG.SearchTitle.Text" xml:space="preserve">
+    <value>Търсене</value>
+  </data>
+  <data name="mk-MK.SearchTitle.Text" xml:space="preserve">
+    <value>Најди</value>
+  </data>
+  <data name="sr-Cyrl-RS.SearchTitle.Text" xml:space="preserve">
+    <value>Пронађи</value>
+  </data>
+  <data name="uk-UA.SearchTitle.Text" xml:space="preserve">
+    <value>Знайти</value>
+  </data>
+  <data name="ru-RU.SearchTitle.Text" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="cs-CZ.Caption.Text" xml:space="preserve">
+    <value>Najít</value>
+  </data>
+  <data name="en-US.Caption.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="en-GB.Caption.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="en-AU.Caption.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="de-DE.Caption.Text" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="fr-FR.Caption.Text" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="es-ES.Caption.Text" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="it-IT.Caption.Text" xml:space="preserve">
+    <value>Trova</value>
+  </data>
+  <data name="pt-PT.Caption.Text" xml:space="preserve">
+    <value>Localizar</value>
+  </data>
+  <data name="pl-PL.Caption.Text" xml:space="preserve">
+    <value>Znajdź</value>
+  </data>
+  <data name="sk-SK.Caption.Text" xml:space="preserve">
+    <value>Hľadať</value>
+  </data>
+  <data name="da-DK.Caption.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="fi-FI.Caption.Text" xml:space="preserve">
+    <value>Etsi</value>
+  </data>
+  <data name="is-IS.Caption.Text" xml:space="preserve">
+    <value>Finna</value>
+  </data>
+  <data name="nb-NO.Caption.Text" xml:space="preserve">
+    <value>Finn</value>
+  </data>
+  <data name="sv-SE.Caption.Text" xml:space="preserve">
+    <value>Sök</value>
+  </data>
+  <data name="tr-TR.Caption.Text" xml:space="preserve">
+    <value>Bul</value>
+  </data>
+  <data name="et-EE.Caption.Text" xml:space="preserve">
+    <value>Otsi</value>
+  </data>
+  <data name="ga-IE.Caption.Text" xml:space="preserve">
+    <value>Aimsigh</value>
+  </data>
+  <data name="lt-LT.Caption.Text" xml:space="preserve">
+    <value>Rasti</value>
+  </data>
+  <data name="lv-LV.Caption.Text" xml:space="preserve">
+    <value>Atrast</value>
+  </data>
+  <data name="hu-HU.Caption.Text" xml:space="preserve">
+    <value>Keresés</value>
+  </data>
+  <data name="mt-MT.Caption.Text" xml:space="preserve">
+    <value>Sib</value>
+  </data>
+  <data name="nl-NL.Caption.Text" xml:space="preserve">
+    <value>Zoeken</value>
+  </data>
+  <data name="ro-RO.Caption.Text" xml:space="preserve">
+    <value>Caută</value>
+  </data>
+  <data name="el-GR.Caption.Text" xml:space="preserve">
+    <value>Εύρεση</value>
+  </data>
+  <data name="bs-Latn-BA.Caption.Text" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="hr-HR.Caption.Text" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="sl-SI.Caption.Text" xml:space="preserve">
+    <value>Najdi</value>
+  </data>
+  <data name="sr-Latn-ME.Caption.Text" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="be-BY.Caption.Text" xml:space="preserve">
+    <value>Знайсці</value>
+  </data>
+  <data name="bg-BG.Caption.Text" xml:space="preserve">
+    <value>Търсене</value>
+  </data>
+  <data name="mk-MK.Caption.Text" xml:space="preserve">
+    <value>Најди</value>
+  </data>
+  <data name="sr-Cyrl-RS.Caption.Text" xml:space="preserve">
+    <value>Пронађи</value>
+  </data>
+  <data name="uk-UA.Caption.Text" xml:space="preserve">
+    <value>Знайти</value>
+  </data>
+  <data name="ru-RU.Caption.Text" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+</root>
