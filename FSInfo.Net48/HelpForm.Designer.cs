@@ -64,14 +64,14 @@ namespace FortSoft.Tools {
             this.textBox.Name = "textBox";
             this.textBox.ReadOnly = true;
             this.textBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textBox.Size = new System.Drawing.Size(441, 340);
+            this.textBox.Size = new System.Drawing.Size(519, 401);
             this.textBox.TabIndex = 0;
             // 
             // button
             // 
             this.button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.button.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.button.Location = new System.Drawing.Point(378, 365);
+            this.button.Location = new System.Drawing.Point(456, 426);
             this.button.Name = "button";
             this.button.Size = new System.Drawing.Size(75, 23);
             this.button.TabIndex = 1;
@@ -85,7 +85,7 @@ namespace FortSoft.Tools {
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.button;
-            this.ClientSize = new System.Drawing.Size(465, 400);
+            this.ClientSize = new System.Drawing.Size(543, 461);
             this.Controls.Add(this.textBox);
             this.Controls.Add(this.button);
             this.KeyPreview = true;
