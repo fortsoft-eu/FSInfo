@@ -164,17 +164,55 @@
       <LogicalName>FSInfo.License.txt</LogicalName>
       <Link>Resources\license.txt</Link>
     </EmbeddedResource>
-    <Compile Include="..\FSInfo.Net48\IconLibrary.cs">
+    <None Include="..\FSInfo.Net48\IconLibrary.cs">
       <Link>IconLibrary.cs</Link>
-    </Compile>
+    </None>
     <None Include="..\FSInfo.Net48\prepare.ps1">
       <Link>prepare.ps1</Link>
     </None>
-    <Content Include="..\FSInfo.Net48\Resources\Resources.dll">
+    <None Include="..\FSInfo.Net48\Resources\Resources.dll">
       <Link>Resources\Resources.dll</Link>
-      <TargetPath>Resources.dll</TargetPath>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    </None>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon0.ico">
+      <LogicalName>FSInfo.Icons.0.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon1.ico">
+      <LogicalName>FSInfo.Icons.1.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon2.ico">
+      <LogicalName>FSInfo.Icons.2.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon3.ico">
+      <LogicalName>FSInfo.Icons.3.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon4.ico">
+      <LogicalName>FSInfo.Icons.4.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon5.ico">
+      <LogicalName>FSInfo.Icons.5.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon6.ico">
+      <LogicalName>FSInfo.Icons.6.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon7.ico">
+      <LogicalName>FSInfo.Icons.7.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon8.ico">
+      <LogicalName>FSInfo.Icons.8.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\$(Configuration)\Icon9.ico">
+      <LogicalName>FSInfo.Icons.9.ico</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
     <None Include="App.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
@@ -207,8 +245,9 @@
       <EmbeddedResource Include="@(_LocalResourceInput->'%(LocalFile)')" />
     </ItemGroup>
   </Target>
-  <Target Name="PrepareApplicationIcon" BeforeTargets="CoreCompile" Condition="'$(DesignTimeBuild)' != 'true'" Inputs="$(SharedSourceDirectory)Resources\Resources.dll;$(SharedSourceDirectory)IconLibrary.cs;$(SharedSourceDirectory)prepare.ps1" Outputs="$(ProjectDir)$(ApplicationIcon)">
+  <Target Name="PrepareApplicationIcon" BeforeTargets="PrepareResources;CoreCompile" Inputs="$(SharedSourceDirectory)Resources\Resources.dll;$(SharedSourceDirectory)IconLibrary.cs;$(SharedSourceDirectory)prepare.ps1" Outputs="$(ProjectDir)$(ApplicationIcon);$(ProjectDir)obj\$(Configuration)\Icon0.ico;$(ProjectDir)obj\$(Configuration)\Icon1.ico;$(ProjectDir)obj\$(Configuration)\Icon2.ico;$(ProjectDir)obj\$(Configuration)\Icon3.ico;$(ProjectDir)obj\$(Configuration)\Icon4.ico;$(ProjectDir)obj\$(Configuration)\Icon5.ico;$(ProjectDir)obj\$(Configuration)\Icon6.ico;$(ProjectDir)obj\$(Configuration)\Icon7.ico;$(ProjectDir)obj\$(Configuration)\Icon8.ico;$(ProjectDir)obj\$(Configuration)\Icon9.ico">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(SharedSourceDirectory)prepare.ps1&quot; -OutputPath &quot;$(ProjectDir)$(ApplicationIcon)&quot;" />
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -Command &quot; $ErrorActionPreference = 'Stop'; Add-Type -Path '$(SharedSourceDirectory)IconLibrary.cs' -ReferencedAssemblies System.Drawing; for ($index = 0; $index -lt 10; $index++) { $iconPath = Join-Path '$(ProjectDir)obj\$(Configuration)' ('Icon' + $index + '.ico'); [FortSoft.Tools.IconLibrary]::ExportIconAtIndex( '$(SharedSourceDirectory)Resources\Resources.dll', $index, $iconPath); }&quot;" />
     <ItemGroup>
       <FileWrites Include="$(ProjectDir)$(ApplicationIcon)" />
     </ItemGroup>

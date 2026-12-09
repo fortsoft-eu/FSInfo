@@ -51,12 +51,12 @@ namespace FSInfo {
             + "Ctrl+W toggles word wrap.\r\nEsc closes the viewer.\r\n";
 
         /// <summary>
-        /// Caches the application icon loaded from the shared icon library.
+        /// Caches the embedded application icon.
         /// </summary>
         private static Icon applicationIcon;
 
         /// <summary>
-        /// Caches the Find icon loaded from the shared icon library.
+        /// Caches the embedded Find icon.
         /// </summary>
         private static Icon findIcon;
 
@@ -76,35 +76,52 @@ namespace FSInfo {
         internal static readonly PersistWindowState FindPlacement = CreateInformationPlacement();
 
         /// <summary>
-        /// Gets the application icon at zero-based index 9 in the shared icon library.
+        /// Gets the embedded application icon.
         /// </summary>
         internal static Icon ApplicationIcon {
             get {
                 if (applicationIcon == null) {
-                    applicationIcon = IconLibrary.LoadIconAtIndex(IconLibraryPath, 9);
+                    applicationIcon = LoadEmbeddedIcon(9);
                 }
                 return applicationIcon;
             }
         }
 
         /// <summary>
-        /// Gets the Find icon at zero-based index 8 in the shared icon library.
+        /// Gets the embedded Find icon.
         /// </summary>
         internal static Icon FindIcon {
             get {
                 if (findIcon == null) {
-                    findIcon = IconLibrary.LoadIconAtIndex(IconLibraryPath, 8);
+                    findIcon = LoadEmbeddedIcon(8);
                 }
                 return findIcon;
             }
         }
 
         /// <summary>
-        /// Gets the path of the shared icon library copied beside the executable.
+        /// Creates an icon from the corresponding embedded resource.
         /// </summary>
-        private static string IconLibraryPath {
-            get {
-                return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources.dll");
+        /// <param name="index">The number used in the embedded icon resource name.</param>
+        /// <returns>An independent icon that the caller can dispose.</returns>
+        private static Icon LoadEmbeddedIcon(int index) {
+            using (Stream stream = typeof(Program).Assembly.GetManifestResourceStream(
+                    "FSInfo.Icons." + index + ".ico")) {
+                using (Icon icon = new Icon(stream)) {
+                    return (Icon)icon.Clone();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Loads and scales an embedded icon for the message dialog.
+        /// </summary>
+        /// <param name="resource">The identifier of the dialog icon to load.</param>
+        /// <param name="size">The requested output size.</param>
+        /// <returns>A scaled icon owned by the caller.</returns>
+        private static Icon LoadMessageIcon(MessageForm.IconResource resource, Size size) {
+            using (Icon icon = LoadEmbeddedIcon((int)resource - 1)) {
+                return new Icon(icon, size);
             }
         }
 
@@ -120,7 +137,7 @@ namespace FSInfo {
                 return;
             }
 
-            MessageForm.IconLibraryPath = IconLibraryPath;
+            MessageForm.IconProvider = new MessageForm.IconLoader(LoadMessageIcon);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.ThreadException += new ThreadExceptionEventHandler(OnThreadException);

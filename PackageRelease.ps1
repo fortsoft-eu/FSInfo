@@ -170,9 +170,6 @@ if ($executables.Count -eq 0) {
 
 $projects = @(foreach ($executable in $executables) {
     $files = @(Join-Path $executable.Output ($executable.Name + ".exe"))
-    if ($executable.AssemblyInfo) {
-        $files += Join-Path $executable.Output "Resources.dll"
-    }
     foreach ($screenSaver in $screenSavers | Where-Object { $_.Name -eq $executable.Name }) {
         $files += Join-Path $screenSaver.Output ($screenSaver.Name + $screenSaver.Extension)
     }
