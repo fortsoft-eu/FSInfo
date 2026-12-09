@@ -6,12 +6,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("FSInfo")]
-[assembly: AssemblyDescription("Simple utility to show RTF file content.")]
+[assembly: AssemblyTitle("Simple utility to show RTF file content.")]
+[assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("FortSoft")]
 [assembly: AssemblyProduct("FSInfo")]
-[assembly: AssemblyCopyright("Copyright © Petr Červinka — FortSoft 2020—2023")]
+[assembly: AssemblyCopyright("Copyright © Petr Červinka — FortSoft 2020—2026")]
 [assembly: AssemblyTrademark("FortSoft")]
 [assembly: AssemblyCulture("")]
 
