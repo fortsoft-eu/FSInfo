@@ -237,7 +237,7 @@ namespace FortSoft.Controls {
                 () => editable() && IsClipboardFormatAvailable(CF_UNICODETEXT), showShortcut: false);
             AddCommand(showEdit, "MenuItemDelete", "&Delete", EditCommand(edit, WM_CLEAR),
                 enabled: canRemove);
-            AddSeparator(showEdit);
+            AddSeparator();
             AddCommand("MenuItemSelectAll", "Select &All", new EventHandler((sender, e) => selectAll()),
                 Shortcut.CtrlA, canSelectAll, showShortcut: false);
         }
