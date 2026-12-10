@@ -28,6 +28,7 @@ using System;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using System.Windows.Forms.VisualStyles;
 
 namespace FSInfo {
 
@@ -52,6 +53,16 @@ namespace FSInfo {
         /// Specifies the window style that clips painting at sibling windows.
         /// </summary>
         private const int ClipSiblings = 0x04000000;
+
+        /// <summary>
+        /// Identifies frame painting and printing of the nonclient area.
+        /// </summary>
+        private const int WmNonClientPaint = 0x0085, WmPrint = 0x0317, PrintNonClient = 0x0002;
+
+        /// <summary>
+        /// Identifies cursor updates and the beginning and end of the native menu loop.
+        /// </summary>
+        private const int WmSetCursor = 0x0020, WmEnterMenuLoop = 0x0211, WmExitMenuLoop = 0x0212;
 
         /// <summary>
         /// Specifies the window styles for the vertical and horizontal scroll bars.
@@ -104,6 +115,11 @@ namespace FSInfo {
         private int wheelRemainder;
 
         /// <summary>
+        /// Tracks whether the native context menu is open.
+        /// </summary>
+        private bool contextMenuOpen;
+
+        /// <summary>
         /// Sends a window message whose parameters are passed as native integers.
         /// </summary>
         /// <param name="window">Handle of the window receiving the message.</param>
@@ -124,7 +140,7 @@ namespace FSInfo {
         /// <returns>The message result returned by the receiving window.</returns>
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam,
-                ref NativeRectangle rectangle);
+            ref NativeRectangle rectangle);
 
         /// <summary>
         /// Reads the native window data at the given index.
@@ -134,6 +150,18 @@ namespace FSInfo {
         /// <returns>The value stored at the specified index.</returns>
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         private static extern int GetWindowLong(IntPtr window, int index);
+
+        /// <summary>
+        /// Obtains the device context for the complete native window, including its frame.
+        /// </summary>
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetWindowDC(IntPtr window);
+
+        /// <summary>
+        /// Releases the device context obtained for the window frame.
+        /// </summary>
+        [DllImport("user32.dll")]
+        private static extern int ReleaseDC(IntPtr window, IntPtr dc);
 
         /// <summary>
         /// Expands a client rectangle to include the nonclient area for the specified window styles.
@@ -244,18 +272,73 @@ namespace FSInfo {
         }
 
         /// <summary>
-        /// Handles wheel scrolling without Ctrl or Shift and forwards other messages to the base control.
+        /// Handles the native context menu cursor, wheel scrolling and themed frame painting.
         /// </summary>
         /// <param name="message">
-        /// The native message to process. The result is set for a handled wheel message.
+        /// The native message to process. The result is set when the cursor or wheel message is handled.
         /// </param>
         protected override void WndProc(ref Message message) {
+            if (message.Msg == WmEnterMenuLoop) {
+                contextMenuOpen = true;
+                Cursor.Current = Cursors.Arrow;
+            } else if (message.Msg == WmExitMenuLoop) {
+                contextMenuOpen = false;
+            } else if (message.Msg == WmSetCursor && contextMenuOpen) {
+                Cursor.Current = Cursors.Arrow;
+                message.Result = new IntPtr(1);
+                return;
+            }
             if (message.Msg == WmMouseWheel && (message.WParam.ToInt32() & ControlOrShift) == 0) {
                 ScrollWheel(unchecked((short)(message.WParam.ToInt32() >> 16)));
                 message.Result = IntPtr.Zero;
                 return;
             }
             base.WndProc(ref message);
+            bool paintFrame = message.Msg == WmNonClientPaint;
+            bool printFrame = message.Msg == WmPrint && (message.LParam.ToInt32() & PrintNonClient) != 0;
+            if ((paintFrame || printFrame)
+                    && BorderStyle != BorderStyle.None
+                    && TextBoxRenderer.IsSupported) {
+                if (paintFrame) {
+                    DrawWindowFrame();
+                } else {
+                    DrawThemedFrame(message.WParam);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Paints the themed border to the nonclient device context of the window.
+        /// </summary>
+        private void DrawWindowFrame() {
+            IntPtr window = Handle;
+            IntPtr dc = GetWindowDC(window);
+            if (dc == IntPtr.Zero) {
+                return;
+            }
+            try {
+                DrawThemedFrame(dc);
+            } finally {
+                ReleaseDC(window, dc);
+            }
+        }
+
+        /// <summary>
+        /// Draws the same themed frame as the native viewer while preserving the scrollbar and text area.
+        /// </summary>
+        /// <param name="dc">The device context for the complete control.</param>
+        private void DrawThemedFrame(IntPtr dc) {
+            Size border = SystemInformation.Border3DSize;
+            Rectangle bounds = new Rectangle(Point.Empty, Size);
+            Rectangle inner = Rectangle.Inflate(bounds, -border.Width, -border.Height);
+            if (inner.Width <= 0 || inner.Height <= 0) {
+                return;
+            }
+            using (Graphics graphics = Graphics.FromHdc(dc)) {
+                graphics.ExcludeClip(inner);
+                TextBoxState state = Enabled ? TextBoxState.Normal : TextBoxState.Disabled;
+                TextBoxRenderer.DrawTextBox(graphics, bounds, state);
+            }
         }
 
         /// <summary>

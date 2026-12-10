@@ -137,6 +137,9 @@ namespace FSInfo {
                 return;
             }
 
+#if NET48
+            AppContext.SetSwitch("Switch.System.Windows.Forms.DoNotLoadLatestRichEditControl", true);
+#endif
             MessageForm.IconProvider = new MessageForm.IconLoader(LoadMessageIcon);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

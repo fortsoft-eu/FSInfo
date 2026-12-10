@@ -83,11 +83,6 @@ namespace FSInfo {
         /// </summary>
         private MenuItem printItem;
 
-        /// <summary>
-        /// Stores the About window for reuse until the main form closes.
-        /// </summary>
-        private AboutForm aboutForm;
-
 #if NET48
         /// <summary>
         /// Stores print settings shared by the document viewer and information windows.
@@ -415,13 +410,29 @@ namespace FSInfo {
         /// <param name="sender">The menu item that requested the About window.</param>
         /// <param name="e">The click event data.</param>
         private void ShowAbout(object sender, EventArgs e) {
-            if (aboutForm == null) {
-                aboutForm = new AboutForm(false, false);
+            try {
+                AboutForm.Display(this, true, CreateAbout);
+            } finally {
+                Program.AboutPlacement.Parent = null;
+            }
+        }
+
+        /// <summary>
+        /// Creates a new About window with the product information, license, and placement tracking.
+        /// </summary>
+        /// <returns>The About window for the current modal session.</returns>
+        private AboutForm CreateAbout() {
+            AboutForm aboutForm = new AboutForm(useContextMenuStrip: false);
+            try {
+                TextBoxBase license = (TextBoxBase)aboutForm.Controls["textBox"];
+                license.ContextMenu = null;
                 aboutForm.Icon = Program.ApplicationIcon;
                 aboutForm.StartPosition = FormStartPosition.WindowsDefaultLocation;
                 TrackFindOwner(aboutForm);
                 aboutForm.Text = "About " + Application.ProductName;
-                aboutForm.ProductImage = Program.ApplicationIcon.ToBitmap();
+                Image image = Program.ApplicationIcon.ToBitmap();
+                aboutForm.Disposed += new EventHandler((sender, e) => image.Dispose());
+                aboutForm.ProductImage = image;
                 aboutForm.ProductInformation = Application.ProductName + Environment.NewLine
                     + Properties.Resources.Description + Environment.NewLine + Environment.NewLine
                     + "Version: " + Application.ProductVersion + Environment.NewLine
@@ -431,13 +442,15 @@ namespace FSInfo {
 #if NET48
                 aboutForm.PrintSettings = printSettings;
 #else
-                Print.Attach(aboutForm, (TextBoxBase)aboutForm.Controls["textBox"],
+                Print.Attach(aboutForm, license,
                     exception => Program.ShowError(aboutForm, exception));
 #endif
+                Program.RememberInformationWindow(aboutForm, Program.AboutPlacement);
+                return aboutForm;
+            } catch {
+                aboutForm.Dispose();
+                throw;
             }
-            Program.RememberInformationWindow(aboutForm, Program.AboutPlacement);
-            aboutForm.ShowDialog(this);
-            aboutForm.StartPosition = FormStartPosition.Manual;
         }
 
         /// <summary>
@@ -477,21 +490,6 @@ namespace FSInfo {
 #endif
             Program.RememberInformationWindow(help, Program.HelpPlacement);
             return help;
-        }
-
-        /// <summary>
-        /// Disposes the cached About window and its product image when the viewer closes.
-        /// </summary>
-        /// <param name="e">The closure reason and event data forwarded to the base form.</param>
-        protected override void OnFormClosed(FormClosedEventArgs e) {
-            if (aboutForm != null) {
-                Image image = aboutForm.ProductImage;
-                aboutForm.Dispose();
-                if (image != null) {
-                    image.Dispose();
-                }
-            }
-            base.OnFormClosed(e);
         }
     }
 }
