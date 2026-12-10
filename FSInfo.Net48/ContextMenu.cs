@@ -62,9 +62,9 @@ namespace FortSoft.Controls {
             public IntPtr Combo, Edit, List;
         }
 
-        private const uint UnicodeText = 13;
-        private const int EmCanUndo = 0x00C6, EmUndo = 0x00C7;
-        private const int WmCut = 0x0300, WmCopy = 0x0301, WmPaste = 0x0302, WmClear = 0x0303;
+        private const uint CF_UNICODETEXT = 13;
+        private const int EM_CANUNDO = 0x00C6, EM_UNDO = 0x00C7;
+        private const int WM_CUT = 0x0300, WM_COPY = 0x0301, WM_PASTE = 0x0302, WM_CLEAR = 0x0303;
         private readonly CaptionProvider captionProvider;
         private readonly System.Windows.Forms.ContextMenu nativeMenu;
         private readonly ContextMenuStrip strip;
@@ -78,6 +78,11 @@ namespace FortSoft.Controls {
 
         [DllImport("user32.dll", EntryPoint = "SendMessageW", ExactSpelling = true)]
         private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
+        /// <summary>
+        /// Gets or sets whether to show the full menu for a read-only control.
+        /// </summary>
+        public bool ForceFullMenu { get; set; }
 
         /// <summary>
         /// Attaches the standard editing menu to a text box.
@@ -133,11 +138,7 @@ namespace FortSoft.Controls {
         /// Appends a separator below the existing commands.
         /// </summary>
         public void AddSeparator() {
-            if (strip != null) {
-                strip.Items.Add(new ToolStripSeparator());
-            } else {
-                nativeMenu.MenuItems.Add(new MenuItem("-"));
-            }
+            AddSeparator(null);
         }
 
         /// <summary>
@@ -146,14 +147,48 @@ namespace FortSoft.Controls {
         public void AddCommand(string name, string caption, EventHandler handler,
                 Shortcut shortcut = Shortcut.None, CommandState enabled = null, CommandState isChecked = null,
                 bool showShortcut = true) {
+            AddCommand(null, name, caption, handler, shortcut, enabled, isChecked, showShortcut);
+        }
+
+        /// <summary>
+        /// Appends a separator with optional visibility that follows the edit state.
+        /// </summary>
+        private void AddSeparator(CommandState visible) {
+            if (strip != null) {
+                ToolStripSeparator separator = new ToolStripSeparator();
+                if (visible != null) {
+                    separator.Available = visible();
+                    refreshCommands.Add(new MethodInvoker(() => separator.Available = visible()));
+                }
+                strip.Items.Add(separator);
+            } else {
+                MenuItem separator = new MenuItem("-");
+                if (visible != null) {
+                    separator.Visible = visible();
+                    refreshCommands.Add(new MethodInvoker(() => separator.Visible = visible()));
+                }
+                nativeMenu.MenuItems.Add(separator);
+            }
+        }
+
+        /// <summary>
+        /// Appends a command with optional visibility that follows the edit state.
+        /// </summary>
+        private void AddCommand(CommandState visible, string name, string caption, EventHandler handler,
+                Shortcut shortcut = Shortcut.None, CommandState enabled = null, CommandState isChecked = null,
+                bool showShortcut = true) {
             string text = ResolveCaption(name, caption);
             if (strip != null) {
                 ToolStripMenuItem item = new ToolStripMenuItem(text, null, handler, (Keys)shortcut) {
                     Name = name,
-                    ShowShortcutKeys = showShortcut
+                    ShowShortcutKeys = showShortcut,
+                    Available = visible == null || visible()
                 };
                 strip.Items.Add(item);
                 refreshCommands.Add(new MethodInvoker(() => {
+                    if (visible != null) {
+                        item.Available = visible();
+                    }
                     if (captionProvider != null) {
                         item.Text = ResolveCaption(name, caption);
                     }
@@ -163,10 +198,14 @@ namespace FortSoft.Controls {
             } else {
                 MenuItem item = new MenuItem(text, handler, shortcut) {
                     Name = name,
-                    ShowShortcut = showShortcut
+                    ShowShortcut = showShortcut,
+                    Visible = visible == null || visible()
                 };
                 nativeMenu.MenuItems.Add(item);
                 refreshCommands.Add(new MethodInvoker(() => {
+                    if (visible != null) {
+                        item.Visible = visible();
+                    }
                     if (captionProvider != null) {
                         item.Text = ResolveCaption(name, caption);
                     }
@@ -182,21 +221,23 @@ namespace FortSoft.Controls {
         private void AddEditCommands(EditHandle edit, CommandState editable, CommandState selected,
                 CommandState canSelectAll, MethodInvoker selectAll, CommandState canCopyText = null,
                 EventHandler undo = null, CommandState canUndo = null, EventHandler copy = null) {
+            CommandState showEdit = () => ForceFullMenu || editable();
             CommandState canRemove = () => editable() && selected();
             CommandState canCopy = () => selected() && (canCopyText == null || canCopyText());
-            CommandState hasUndo = canUndo ?? (() => SendMessage(edit(), EmCanUndo, IntPtr.Zero, IntPtr.Zero)
+            CommandState hasUndo = canUndo ?? (() => SendMessage(edit(), EM_CANUNDO, IntPtr.Zero, IntPtr.Zero)
                 != IntPtr.Zero);
-            AddCommand("MenuItemUndo", "&Undo", undo ?? EditCommand(edit, EmUndo), Shortcut.CtrlZ,
+            AddCommand(showEdit, "MenuItemUndo", "&Undo", undo ?? EditCommand(edit, EM_UNDO), Shortcut.CtrlZ,
                 () => editable() && hasUndo(), showShortcut: false);
-            AddSeparator();
-            AddCommand("MenuItemCut", "Cu&t", EditCommand(edit, WmCut), Shortcut.CtrlX,
+            AddSeparator(showEdit);
+            AddCommand(showEdit, "MenuItemCut", "Cu&t", EditCommand(edit, WM_CUT), Shortcut.CtrlX,
                 () => editable() && canCopy(), showShortcut: false);
-            AddCommand("MenuItemCopy", "&Copy", copy ?? EditCommand(edit, WmCopy), Shortcut.CtrlC, canCopy,
+            AddCommand("MenuItemCopy", "&Copy", copy ?? EditCommand(edit, WM_COPY), Shortcut.CtrlC, canCopy,
                 showShortcut: false);
-            AddCommand("MenuItemPaste", "&Paste", EditCommand(edit, WmPaste), Shortcut.CtrlV,
-                () => editable() && IsClipboardFormatAvailable(UnicodeText), showShortcut: false);
-            AddCommand("MenuItemDelete", "&Delete", EditCommand(edit, WmClear), enabled: canRemove);
-            AddSeparator();
+            AddCommand(showEdit, "MenuItemPaste", "&Paste", EditCommand(edit, WM_PASTE), Shortcut.CtrlV,
+                () => editable() && IsClipboardFormatAvailable(CF_UNICODETEXT), showShortcut: false);
+            AddCommand(showEdit, "MenuItemDelete", "&Delete", EditCommand(edit, WM_CLEAR),
+                enabled: canRemove);
+            AddSeparator(showEdit);
             AddCommand("MenuItemSelectAll", "Select &All", new EventHandler((sender, e) => selectAll()),
                 Shortcut.CtrlA, canSelectAll, showShortcut: false);
         }
