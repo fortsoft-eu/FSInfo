@@ -43,6 +43,7 @@ namespace FortSoft.Tools {
     /// Displays a configurable WinForms message dialog.
     /// </summary>
     public partial class MessageForm : Form {
+
         /// <summary>
         /// Own invariant resources containing every supported language.
         /// </summary>
@@ -60,83 +61,101 @@ namespace FortSoft.Tools {
         /// </summary>
         private string language = "en-US";
 
-
         /// <summary>
         /// Selects the icon displayed beside the message text.
         /// </summary>
         public enum BoxIcon {
+
             /// <summary>
             /// Displays no icon.
             /// </summary>
             None,
+
             /// <summary>
             /// Displays the system error icon under its Hand name.
             /// </summary>
             Hand,
+
             /// <summary>
             /// Displays the system error icon under its Stop name.
             /// </summary>
             Stop,
+
             /// <summary>
             /// Displays the system error icon.
             /// </summary>
             Error,
+
             /// <summary>
             /// Displays the system question icon.
             /// </summary>
             Question,
+
             /// <summary>
             /// Displays the system warning icon under its Exclamation name.
             /// </summary>
             Exclamation,
+
             /// <summary>
             /// Displays the system warning icon.
             /// </summary>
             Warning,
+
             /// <summary>
             /// Displays the system information icon under its Asterisk name.
             /// </summary>
             Asterisk,
+
             /// <summary>
             /// Displays the system information icon.
             /// </summary>
             Information,
+
             /// <summary>
             /// Displays the application's confirmation icon.
             /// </summary>
             OK,
+
             /// <summary>
             /// Displays the system security shield.
             /// </summary>
             Shield,
+
             /// <summary>
             /// Displays the shield with an error symbol.
             /// </summary>
             ShieldError,
+
             /// <summary>
             /// Displays the shield with a question symbol.
             /// </summary>
             ShieldQuestion,
+
             /// <summary>
             /// Displays the shield with a red question symbol.
             /// </summary>
             ShieldQuestionRed,
+
             /// <summary>
             /// Displays the shield with a warning symbol.
             /// </summary>
             ShieldWarning,
+
             /// <summary>
             /// Displays the shield with a confirmation symbol.
             /// </summary>
             ShieldOK,
+
             /// <summary>
             /// Displays the Windows logo icon.
             /// </summary>
             WinLogo,
+
             /// <summary>
             /// Displays the standard system application icon.
             /// </summary>
             Application,
+
             /// <summary>
             /// Displays the application's blue confirmation icon.
             /// </summary>
@@ -147,38 +166,47 @@ namespace FortSoft.Tools {
         /// Selects the combination of action buttons in the message dialog.
         /// </summary>
         public enum Buttons {
+
             /// <summary>
             /// Shows the OK button.
             /// </summary>
             OK,
+
             /// <summary>
             /// Shows OK and Cancel.
             /// </summary>
             OKCancel,
+
             /// <summary>
             /// Shows Abort, Retry, and Ignore.
             /// </summary>
             AbortRetryIgnore,
+
             /// <summary>
             /// Shows Yes, No, and Cancel.
             /// </summary>
             YesNoCancel,
+
             /// <summary>
             /// Shows Yes and No.
             /// </summary>
             YesNo,
+
             /// <summary>
             /// Shows Retry and Cancel.
             /// </summary>
             RetryCancel,
+
             /// <summary>
             /// Shows Yes, Yes to All, No, and Cancel.
             /// </summary>
             YesAllNoCancel,
+
             /// <summary>
             /// Shows Delete, Delete All, Skip, and Cancel.
             /// </summary>
             DeleteAllSkipCancel,
+
             /// <summary>
             /// Shows Yes, Yes to All, No, and No to All.
             /// </summary>
@@ -189,18 +217,22 @@ namespace FortSoft.Tools {
         /// Identifies the action button that receives initial keyboard focus.
         /// </summary>
         public enum DefaultButton {
+
             /// <summary>
             /// The first action button.
             /// </summary>
             Button1,
+
             /// <summary>
             /// The second action button.
             /// </summary>
             Button2,
+
             /// <summary>
             /// The third action button.
             /// </summary>
             Button3,
+
             /// <summary>
             /// The fourth action button.
             /// </summary>
@@ -211,18 +243,22 @@ namespace FortSoft.Tools {
         /// Identifies the action button selected by the user.
         /// </summary>
         public enum ClickedButton {
+
             /// <summary>
             /// The first action button.
             /// </summary>
             Button1,
+
             /// <summary>
             /// The second action button.
             /// </summary>
             Button2,
+
             /// <summary>
             /// The third action button.
             /// </summary>
             Button3,
+
             /// <summary>
             /// The fourth action button.
             /// </summary>
@@ -233,30 +269,37 @@ namespace FortSoft.Tools {
         /// Identifies a message icon stored in the application's icon library.
         /// </summary>
         public enum IconResource {
+
             /// <summary>
             /// Resource identifier of the confirmation icon.
             /// </summary>
             OK = 1,
+
             /// <summary>
             /// Resource identifier of the blue confirmation icon.
             /// </summary>
             OKBlue = 2,
+
             /// <summary>
             /// Resource identifier of the error shield.
             /// </summary>
             ShieldError = 3,
+
             /// <summary>
             /// Resource identifier of the question shield.
             /// </summary>
             ShieldQuestion = 4,
+
             /// <summary>
             /// Resource identifier of the red question shield.
             /// </summary>
             ShieldQuestionRed = 5,
+
             /// <summary>
             /// Resource identifier of the warning shield.
             /// </summary>
             ShieldWarning = 6,
+
             /// <summary>
             /// Resource identifier of the confirmation shield.
             /// </summary>
@@ -275,14 +318,17 @@ namespace FortSoft.Tools {
         /// Default maximum dialog width in logical pixels.
         /// </summary>
         public const int defaultWidth = 420;
+
         /// <summary>
         /// Windows system menu command for closing the dialog.
         /// </summary>
         private const uint CloseCommand = 0xF060;
+
         /// <summary>
         /// First resource identifier used for application-specific icons.
         /// </summary>
         public const int FirstApplicationIconResourceId = 8;
+
         /// <summary>
         /// Resource manager used to obtain localized dialog captions.
         /// </summary>
@@ -293,54 +339,67 @@ namespace FortSoft.Tools {
         /// Records whether the dialog provides a custom context menu for the message.
         /// </summary>
         private readonly bool useCustomMenu;
+
         /// <summary>
         /// Determines whether the custom menu uses the managed menu strip.
         /// </summary>
         private readonly bool useContextMenuStrip;
+
         /// <summary>
         /// Determines whether the message text wraps.
         /// </summary>
         private readonly bool noWrap;
+
         /// <summary>
         /// Indicates whether initial dialog layout has been completed.
         /// </summary>
         private bool initialized;
+
         /// <summary>
         /// Image that the dialog releases when replaced or disposed.
         /// </summary>
         private Bitmap ownedImage;
+
         /// <summary>
         /// Maximum number of message lines available before scrolling.
         /// </summary>
         private int maximumLines = DefaultMaximumLines;
+
         /// <summary>
         /// Icon selected for display beside the message.
         /// </summary>
         private readonly BoxIcon icon;
+
         /// <summary>
         /// Configured combination of dialog buttons.
         /// </summary>
         private readonly Buttons buttons;
+
         /// <summary>
         /// Position of the action button selected by the user.
         /// </summary>
         private ClickedButton clickedButton;
+
         /// <summary>
         /// Position of the initial default action button.
         /// </summary>
         private readonly DefaultButton defaultButton;
+
         /// <summary>
         /// Window supplied as the owner of the message dialog.
         /// </summary>
         private readonly Form parent;
+
         /// <summary>
         /// Maximum width available to the message layout.
         /// </summary>
         private readonly int maxWidth;
+
         /// <summary>
         /// Caption currently displayed in the message dialog.
         /// </summary>
         private readonly string caption;
+
         /// <summary>
         /// Message text currently displayed in the dialog.
         /// </summary>
@@ -387,7 +446,7 @@ namespace FortSoft.Tools {
         /// <returns>The native image handle, or a zero handle on failure.</returns>
         [DllImport("user32.dll", EntryPoint = "LoadImageW", SetLastError = true)]
         private static extern IntPtr LoadIconImage(IntPtr module, IntPtr resource, uint type,
-                int width, int height, uint flags);
+            int width, int height, uint flags);
 
         /// <summary>
         /// Releases a native icon handle after the icon has been copied.
@@ -429,11 +488,13 @@ namespace FortSoft.Tools {
         /// </summary>
         /// <value>The host-provided icon loader, or null to use the configured native library.</value>
         public static IconLoader IconProvider { get; set; }
+
         /// <summary>
         /// Gets or sets the caption used when a dialog has no explicit title.
         /// </summary>
         /// <value>The fallback title, or null to use the application product name.</value>
         public static string DefaultCaption { get; set; }
+
         /// <summary>
         /// Gets or sets the initial maximum number of visible message lines.
         /// </summary>
@@ -502,7 +563,6 @@ namespace FortSoft.Tools {
         /// </summary>
         /// <param name="text">The message shown in the dialog.</param>
         public MessageForm(string text)
-
             : this(null, text, null, Buttons.OK, BoxIcon.None, DefaultButton.Button1, false, false, 0,
                     false) { }
 
@@ -511,24 +571,18 @@ namespace FortSoft.Tools {
         /// </summary>
         /// <param name="parent">The owner used for placement, or no owner for an independent dialog.</param>
         /// <param name="text">The message shown in the dialog.</param>
-        public MessageForm(
-                Form parent,
-                string text)
-
+        public MessageForm(Form parent, string text)
             : this(parent, text, null, Buttons.OK, BoxIcon.None, DefaultButton.Button1, false, false, 0,
-                    false) { }
+                false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
         /// </summary>
         /// <param name="text">The message shown in the dialog.</param>
         /// <param name="caption">The title bar text, or the default title when omitted or blank.</param>
-        public MessageForm(
-                string text,
-                string caption)
-
+        public MessageForm(string text, string caption)
             : this(null, text, caption, Buttons.OK, BoxIcon.None, DefaultButton.Button1, false, false, 0,
-                    false) { }
+                false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -536,13 +590,9 @@ namespace FortSoft.Tools {
         /// <param name="parent">The owner used for placement, or no owner for an independent dialog.</param>
         /// <param name="text">The message shown in the dialog.</param>
         /// <param name="caption">The title bar text, or the default title when omitted or blank.</param>
-        public MessageForm(
-                Form parent,
-                string text,
-                string caption)
-
+        public MessageForm(Form parent, string text, string caption)
             : this(parent, text, caption, Buttons.OK, BoxIcon.None, DefaultButton.Button1, false, false, 0,
-                    false) { }
+                false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -550,13 +600,9 @@ namespace FortSoft.Tools {
         /// <param name="text">The message shown in the dialog.</param>
         /// <param name="caption">The title bar text, or the default title when omitted or blank.</param>
         /// <param name="buttons">The action buttons to display.</param>
-        public MessageForm(
-                string text,
-                string caption,
-                Buttons buttons)
-
+        public MessageForm(string text, string caption, Buttons buttons)
             : this(null, text, caption, buttons, BoxIcon.None, DefaultButton.Button1, false, false, 0,
-                    false) { }
+                false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -565,14 +611,9 @@ namespace FortSoft.Tools {
         /// <param name="text">The message shown in the dialog.</param>
         /// <param name="caption">The title bar text, or the default title when omitted or blank.</param>
         /// <param name="buttons">The action buttons to display.</param>
-        public MessageForm(
-                Form parent,
-                string text,
-                string caption,
-                Buttons buttons)
-
+        public MessageForm(Form parent, string text, string caption, Buttons buttons)
             : this(parent, text, caption, buttons, BoxIcon.None, DefaultButton.Button1, false, false, 0,
-                    false) { }
+                false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -581,12 +622,7 @@ namespace FortSoft.Tools {
         /// <param name="caption">The title bar text, or the default title when omitted or blank.</param>
         /// <param name="buttons">The action buttons to display.</param>
         /// <param name="icon">The icon displayed beside the message.</param>
-        public MessageForm(
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon)
-
+        public MessageForm(string text, string caption, Buttons buttons, BoxIcon icon)
             : this(null, text, caption, buttons, icon, DefaultButton.Button1, false, false, 0, false) { }
 
         /// <summary>
@@ -597,13 +633,7 @@ namespace FortSoft.Tools {
         /// <param name="caption">The title bar text, or the default title when omitted or blank.</param>
         /// <param name="buttons">The action buttons to display.</param>
         /// <param name="icon">The icon displayed beside the message.</param>
-        public MessageForm(
-                Form parent,
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon)
-
+        public MessageForm(Form parent, string text, string caption, Buttons buttons, BoxIcon icon)
             : this(parent, text, caption, buttons, icon, DefaultButton.Button1, false, false, 0, false) { }
 
         /// <summary>
@@ -614,13 +644,8 @@ namespace FortSoft.Tools {
         /// <param name="buttons">The action buttons to display.</param>
         /// <param name="icon">The icon displayed beside the message.</param>
         /// <param name="defaultButton">The action button that receives initial keyboard focus.</param>
-        public MessageForm(
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon,
+        public MessageForm(string text, string caption, Buttons buttons, BoxIcon icon,
                 DefaultButton defaultButton)
-
             : this(null, text, caption, buttons, icon, defaultButton, false, false, 0, false) { }
 
         /// <summary>
@@ -632,14 +657,8 @@ namespace FortSoft.Tools {
         /// <param name="buttons">The action buttons to display.</param>
         /// <param name="icon">The icon displayed beside the message.</param>
         /// <param name="defaultButton">The action button that receives initial keyboard focus.</param>
-        public MessageForm(
-                Form parent,
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon,
+        public MessageForm(Form parent, string text, string caption, Buttons buttons, BoxIcon icon,
                 DefaultButton defaultButton)
-
             : this(parent, text, caption, buttons, icon, defaultButton, false, false, 0, false) { }
 
         /// <summary>
@@ -653,14 +672,8 @@ namespace FortSoft.Tools {
         /// <param name="centerScreen">
         /// Whether to center on the screen instead of the owner when available.
         /// </param>
-        public MessageForm(
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon,
-                DefaultButton defaultButton,
-                bool centerScreen)
-
+        public MessageForm(string text, string caption, Buttons buttons, BoxIcon icon,
+                DefaultButton defaultButton, bool centerScreen)
             : this(null, text, caption, buttons, icon, defaultButton, centerScreen, false, 0, false) { }
 
         /// <summary>
@@ -675,15 +688,8 @@ namespace FortSoft.Tools {
         /// <param name="centerScreen">
         /// Whether to center on the screen instead of the owner when available.
         /// </param>
-        public MessageForm(
-                Form parent,
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon,
-                DefaultButton defaultButton,
-                bool centerScreen)
-
+        public MessageForm(Form parent, string text, string caption, Buttons buttons, BoxIcon icon,
+                DefaultButton defaultButton, bool centerScreen)
             : this(parent, text, caption, buttons, icon, defaultButton, centerScreen, false, 0, false) { }
 
         /// <summary>
@@ -698,17 +704,10 @@ namespace FortSoft.Tools {
         /// Whether to center on the screen instead of the owner when available.
         /// </param>
         /// <param name="displayHelpButton">Whether to show the title bar Help button.</param>
-        public MessageForm(
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon,
-                DefaultButton defaultButton,
-                bool centerScreen,
-                bool displayHelpButton)
-
+        public MessageForm(string text, string caption, Buttons buttons, BoxIcon icon,
+                DefaultButton defaultButton, bool centerScreen, bool displayHelpButton)
             : this(null, text, caption, buttons, icon, defaultButton, centerScreen, displayHelpButton, 0,
-                    false) { }
+                false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -723,18 +722,10 @@ namespace FortSoft.Tools {
         /// Whether to center on the screen instead of the owner when available.
         /// </param>
         /// <param name="displayHelpButton">Whether to show the title bar Help button.</param>
-        public MessageForm(
-                Form parent,
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon,
-                DefaultButton defaultButton,
-                bool centerScreen,
-                bool displayHelpButton)
-
+        public MessageForm(Form parent, string text, string caption, Buttons buttons, BoxIcon icon,
+                DefaultButton defaultButton, bool centerScreen, bool displayHelpButton)
             : this(parent, text, caption, buttons, icon, defaultButton, centerScreen, displayHelpButton, 0,
-                    false) { }
+                false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -751,18 +742,10 @@ namespace FortSoft.Tools {
         /// <param name="maxWidth">
         /// The maximum layout width in logical pixels, or a nonpositive value for the default.
         /// </param>
-        public MessageForm(
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon,
-                DefaultButton defaultButton,
-                bool centerScreen,
-                bool displayHelpButton,
-                int maxWidth)
-
+        public MessageForm(string text, string caption, Buttons buttons, BoxIcon icon,
+                DefaultButton defaultButton, bool centerScreen, bool displayHelpButton, int maxWidth)
             : this(null, text, caption, buttons, icon, defaultButton, centerScreen, displayHelpButton,
-                    maxWidth, false) { }
+                maxWidth, false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -780,18 +763,10 @@ namespace FortSoft.Tools {
         /// <param name="maxWidth">
         /// The maximum layout width in logical pixels, or a nonpositive value for the default.
         /// </param>
-        public MessageForm(Form parent,
-                string text,
-                string caption,
-                Buttons buttons,
-                BoxIcon icon,
-                DefaultButton defaultButton,
-                bool centerScreen,
-                bool displayHelpButton,
-                int maxWidth)
-
+        public MessageForm(Form parent, string text, string caption, Buttons buttons, BoxIcon icon,
+                DefaultButton defaultButton, bool centerScreen, bool displayHelpButton, int maxWidth)
             : this(parent, text, caption, buttons, icon, defaultButton, centerScreen, displayHelpButton,
-                    maxWidth, false) { }
+                maxWidth, false) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -814,9 +789,8 @@ namespace FortSoft.Tools {
         public MessageForm(string text, string caption, Buttons buttons, BoxIcon icon,
                 DefaultButton defaultButton, bool centerScreen, bool displayHelpButton, int maxWidth,
                 bool noWrap, bool useContextMenuStrip = true, bool useCustomMenu = true)
-
             : this(null, text, caption, buttons, icon, defaultButton, centerScreen, displayHelpButton,
-                    maxWidth, noWrap, useContextMenuStrip, useCustomMenu) { }
+                maxWidth, noWrap, useContextMenuStrip, useCustomMenu) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MessageForm"/> class.
@@ -840,7 +814,6 @@ namespace FortSoft.Tools {
         public MessageForm(Form parent, string text, string caption, Buttons buttons, BoxIcon icon,
                 DefaultButton defaultButton, bool centerScreen, bool displayHelpButton, int maxWidth,
                 bool noWrap, bool useContextMenuStrip = true, bool useCustomMenu = true) {
-
             InitializeComponent();
             components = components ?? new Container();
             this.useContextMenuStrip = useContextMenuStrip;
@@ -855,14 +828,12 @@ namespace FortSoft.Tools {
             HelpButton = displayHelpButton;
             this.maxWidth = Math.Max(1, (maxWidth > 0 ? maxWidth : defaultWidth) - 20);
             this.noWrap = noWrap;
-
             try {
                 initialized = true;
                 SetCaption();
                 SetButtons();
                 SetIcon();
                 SetText();
-
                 InitializeContextMenu();
                 pictureBox.SizeChanged += new EventHandler(OnIconSizeChanged);
                 InitializeLocalization();
@@ -1457,7 +1428,6 @@ namespace FortSoft.Tools {
             EnableMenuItem(GetSystemMenu(Handle, false), CloseCommand, 0);
         }
 
-
         /// <summary>
         /// Wraps and measures message text to estimate the visible line count.
         /// </summary>
@@ -1553,6 +1523,7 @@ namespace FortSoft.Tools {
             }
             return elements[first];
         }
+
         /// <summary>
         /// Gets or sets the language used by newly created instances.
         /// </summary>
@@ -1743,6 +1714,5 @@ namespace FortSoft.Tools {
             }
             SetText();
         }
-
     }
 }
