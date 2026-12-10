@@ -32,6 +32,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Printing;
 #if NET48
+using System.Drawing.Imaging;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -74,6 +75,11 @@ namespace FortSoft.Tools {
             /// Stores the font for the job snapshot.
             /// </summary>
             public Font Font;
+
+            /// <summary>
+            /// Stores the rendered image for an image print job.
+            /// </summary>
+            public Bitmap Image;
 
             /// <summary>
             /// Stores the page settings for the job snapshot.
@@ -278,6 +284,14 @@ namespace FortSoft.Tools {
             /// Stores the usage, bind flags, CPU access flags and miscellaneous flags values.
             /// </summary>
             public uint Usage, BindFlags, CpuAccessFlags, MiscellaneousFlags;
+        }
+
+        /// <summary>
+        /// Represents the dimensions of a bitmap in pixels.
+        /// </summary>
+        [StructLayout(LayoutKind.Sequential)]
+        private struct NativePixelSize {
+            public uint Width, Height;
         }
 
         /// <summary>
@@ -682,6 +696,20 @@ namespace FortSoft.Tools {
             ref NativeBitmapProperties properties, out IntPtr bitmap);
 
         /// <summary>
+        /// Declares the Direct2D bitmap upload from premultiplied pixel data.
+        /// </summary>
+        [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+        private delegate int NativeUploadBitmap(IntPtr self, NativePixelSize size, IntPtr data,
+            uint pitch, ref NativeBitmapProperties properties, out IntPtr bitmap);
+
+        /// <summary>
+        /// Declares the Direct2D bitmap drawing operation.
+        /// </summary>
+        [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+        private delegate void NativeDrawBitmap(IntPtr self, IntPtr bitmap, ref NativeRectangle destination,
+            float opacity, uint interpolation, IntPtr source);
+
+        /// <summary>
         /// Declares the native delegate for drawing an image with the selected interpolation and compositing.
         /// </summary>
         [UnmanagedFunctionPointer(CallingConvention.StdCall)]
@@ -945,6 +973,11 @@ namespace FortSoft.Tools {
         private IntPtr factory, graphics, device, context, ink, textFactory, textFormat;
 
         /// <summary>
+        /// Holds the uploaded Direct2D bitmap for an image print job.
+        /// </summary>
+        private IntPtr imageBitmap;
+
+        /// <summary>
         /// Stores the tokens needed to unsubscribe from the native print events.
         /// </summary>
         private long requestedToken, completedToken;
@@ -987,7 +1020,14 @@ namespace FortSoft.Tools {
         /// <summary>
         /// Gets the page count of the current text or table layout.
         /// </summary>
-        private int PageCount => job.Cells == null ? pages.Count : tablePages.Count;
+        private int PageCount {
+            get {
+                if (job.Image != null) {
+                    return 1;
+                }
+                return job.Cells == null ? pages.Count : tablePages.Count;
+            }
+        }
 
         /// <summary>
         /// Gets whether a print dialog or print job is still active.
@@ -1100,12 +1140,8 @@ namespace FortSoft.Tools {
         /// <summary>
         /// Initializes a new <c>Print</c> instance.
         /// </summary>
-        private Print(Form owner, TextBoxBase textBox) {
-            this.owner = owner;
+        private Print(Form owner, TextBoxBase textBox) : this(owner) {
             this.textBox = textBox;
-            owner.Activated += new EventHandler(OnOwnerReady);
-            owner.EnabledChanged += new EventHandler(OnOwnerReady);
-            owner.Disposed += new EventHandler((sender, e) => Dispose());
             if (textBox.ContextMenuStrip != null) {
                 ContextMenuStrip menu = textBox.ContextMenuStrip;
                 menu.Items.Add(new ToolStripSeparator());
@@ -1177,6 +1213,8 @@ namespace FortSoft.Tools {
         private static void DisposeJob(ref JobSnapshot snapshot) {
             snapshot.Font?.Dispose();
             snapshot.Font = null;
+            snapshot.Image?.Dispose();
+            snapshot.Image = null;
         }
 
         /// <summary>
@@ -1299,14 +1337,18 @@ namespace FortSoft.Tools {
         /// Determines whether the source has printable content and can start the requested action.
         /// </summary>
         private bool CanPrint() {
+            return CanStartPrint() && (textBox != null ? textBox.TextLength > 0 : CanPrint(grid));
+        }
+
+        /// <summary>
+        /// Checks whether the window has a print session available for a new job.
+        /// </summary>
+        private bool CanStartPrint() {
             if (disposed || settings == null) {
                 return false;
             }
             CloseCompletedDialog();
-            if (Busy) {
-                return false;
-            }
-            return textBox != null ? textBox.TextLength > 0 : CanPrint(grid);
+            return !Busy;
         }
 
         /// <summary>
@@ -1316,6 +1358,15 @@ namespace FortSoft.Tools {
             if (!CanPrint()) {
                 return;
             }
+            StartPrint(pageSettings => textBox == null
+                ? CaptureTable(grid, pageSettings)
+                : CaptureJob(textBox, pageSettings));
+        }
+
+        /// <summary>
+        /// Uses the current page settings to start a classic or modern print job.
+        /// </summary>
+        private void StartPrint(Func<PageSettings, JobSnapshot> capture) {
             JobSnapshot job = new JobSnapshot();
             try {
                 Print shared = settings;
@@ -1323,11 +1374,7 @@ namespace FortSoft.Tools {
                 PageSettings pageSettings;
                 bool pageSetupApplied;
                 shared.GetSettings(out printerSettings, out pageSettings, out pageSetupApplied);
-                if (textBox == null) {
-                    job = CaptureTable(grid, pageSettings);
-                } else {
-                    job = CaptureJob(textBox, pageSettings);
-                }
+                job = capture(pageSettings);
                 if (UseModernDialog()) {
                     modern = new Print(owner, job, pageSetupApplied);
                     job = new JobSnapshot();
@@ -1473,6 +1520,39 @@ namespace FortSoft.Tools {
         }
 
         /// <summary>
+        /// Prints an image using the same native dialog and page setup as other jobs.
+        /// </summary>
+        public static void Show(Form owner, Bitmap image, string caption, Print settings) {
+            Print printing;
+            lock (instancesSync) {
+                if (!instances.TryGetValue(owner, out printing)) {
+                    printing = new Print(owner);
+                    instances.Add(owner, printing);
+                }
+                printing.settings = settings;
+            }
+            if (printing.CanStartPrint()) {
+                printing.StartPrint(pageSettings => CaptureImage(image, caption, pageSettings));
+            }
+        }
+
+        /// <summary>
+        /// Copies the pixels before the caller can release the rendered image.
+        /// </summary>
+        private static JobSnapshot CaptureImage(Bitmap image, string caption, PageSettings settings) {
+            Bitmap copy = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppPArgb);
+            try {
+                using (Graphics graphics = Graphics.FromImage(copy)) {
+                    graphics.DrawImageUnscaled(image, 0, 0);
+                }
+                return new JobSnapshot { Image = copy, Title = caption, PageSettings = settings };
+            } catch {
+                copy.Dispose();
+                throw;
+            }
+        }
+
+        /// <summary>
         /// Previews the active table using the same snapshot and layout as classic printing.
         /// </summary>
         public static void ShowPreview(DataGridView grid, Print settings, string caption) {
@@ -1534,13 +1614,24 @@ namespace FortSoft.Tools {
         /// <summary>
         /// Initializes a new <c>Print</c> instance.
         /// </summary>
-        private Print(Form owner, DataGridView grid) {
-            this.owner = owner;
+        private Print(Form owner, DataGridView grid) : this(owner) {
             this.grid = grid;
+        }
+
+        /// <summary>
+        /// Tracks the active print session for a window.
+        /// </summary>
+        private Print(Form owner) {
+            this.owner = owner;
             owner.Activated += new EventHandler(OnOwnerReady);
             owner.EnabledChanged += new EventHandler(OnOwnerReady);
-            owner.Disposed += new EventHandler((sender, e) => Dispose());
+            owner.Disposed += new EventHandler(OnOwnerDisposed);
         }
+
+        /// <summary>
+        /// Releases the active print session with its owner.
+        /// </summary>
+        private void OnOwnerDisposed(object sender, EventArgs e) => Dispose();
 
         /// <summary>
         /// Converts a grid cell value to the text printed in the table.
@@ -1898,7 +1989,7 @@ namespace FortSoft.Tools {
         /// Reports a printing failure to the owner.
         /// </summary>
         private void ReportError(Exception exception) {
-            Trace.TraceError("Text printing failed: {0}", exception);
+            Trace.TraceError("Printing failed: {0}", exception);
             MessageBox.Show(owner, exception.Message, owner.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
@@ -1918,6 +2009,11 @@ namespace FortSoft.Tools {
         protected override void OnPrintPage(PrintPageEventArgs e) {
             if (classicCancellation.IsCancellationRequested) {
                 e.Cancel = true;
+                return;
+            }
+            if (job.Image != null) {
+                DrawImagePage(job.Image, e, previewing);
+                base.OnPrintPage(e);
                 return;
             }
             Graphics graphics = e.Graphics;
@@ -2440,6 +2536,10 @@ namespace FortSoft.Tools {
                 device = pointer;
                 Check(ComMethod<NativeCreateContext>(device, 4)(device, 0, out pointer));
                 context = pointer;
+                if (job.Image != null) {
+                    UploadImage();
+                    return;
+                }
                 NativeColor black = new NativeColor { A = 1 };
                 Check(ComMethod<NativeCreateBrush>(context, 8)(context, ref black, IntPtr.Zero,
                     out pointer));
@@ -2469,6 +2569,63 @@ namespace FortSoft.Tools {
         }
 
         /// <summary>
+        /// Uploads the captured image to the native graphics context.
+        /// </summary>
+        private void UploadImage() {
+            Bitmap bitmap = job.Image;
+            Rectangle area = new Rectangle(Point.Empty, bitmap.Size);
+            BitmapData pixels = bitmap.LockBits(area, ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb);
+            try {
+                NativePixelSize size = new NativePixelSize {
+                    Width = (uint)bitmap.Width,
+                    Height = (uint)bitmap.Height
+                };
+                NativeBitmapProperties properties = new NativeBitmapProperties {
+                    Format = 87,
+                    Alpha = 1,
+                    DpiX = 96,
+                    DpiY = 96
+                };
+                Check(ComMethod<NativeUploadBitmap>(context, 57)(context, size, pixels.Scan0,
+                    checked((uint)pixels.Stride), ref properties, out imageBitmap));
+            } finally {
+                bitmap.UnlockBits(pixels);
+            }
+        }
+
+        /// <summary>
+        /// Draws the image within the configured printable area.
+        /// </summary>
+        private void DrawModernImage() {
+            const float unitsPerPixel = 96.0f / 100;
+            SizeF image = new SizeF(job.Image.Width * unitsPerPixel, job.Image.Height * unitsPerPixel);
+            SizeF area = new SizeF(content.Right - content.Left, content.Bottom - content.Top);
+            bool rotated;
+            SizeF size = FitImage(image, area, out rotated);
+            NativeRectangle destination;
+            if (rotated) {
+                NativeMatrix rotation = new NativeMatrix {
+                    M12 = 1, M21 = -1, X = content.Left + size.Height, Y = content.Top
+                };
+                ComMethod<NativeSetMatrix>(context, 30)(context, ref rotation);
+                destination = new NativeRectangle { Right = size.Width, Bottom = size.Height };
+            } else {
+                destination = new NativeRectangle {
+                    Left = content.Left,
+                    Top = content.Top,
+                    Right = content.Left + size.Width,
+                    Bottom = content.Top + size.Height
+                };
+            }
+            ComMethod<NativeDrawBitmap>(context, 26)(
+                context, imageBitmap, ref destination, 1, 1, IntPtr.Zero);
+            if (rotated) {
+                NativeMatrix identity = new NativeMatrix { M11 = 1, M22 = 1 };
+                ComMethod<NativeSetMatrix>(context, 30)(context, ref identity);
+            }
+        }
+
+        /// <summary>
         /// Creates a DirectWrite text layout for the supplied text and bounds.
         /// </summary>
         private IntPtr CreateLayout(string text, float width, float height) {
@@ -2494,6 +2651,9 @@ namespace FortSoft.Tools {
             };
             if (content.Right <= content.Left || content.Bottom <= content.Top) {
                 throw new InvalidOperationException("The page margins leave no printable area.");
+            }
+            if (job.Image != null) {
+                return;
             }
             if (job.Cells != null) {
                 PrepareModernTable();
@@ -2547,7 +2707,7 @@ namespace FortSoft.Tools {
         private IntPtr CreatePage(int page) {
             IntPtr layout = IntPtr.Zero;
             try {
-                if (job.Cells == null) {
+                if (job.Image == null && job.Cells == null) {
                     PageRange range = pages[page];
                     layout = CreateLayout(job.Text.Substring(range.Start, range.Length),
                         content.Right - content.Left, content.Bottom - content.Top);
@@ -2571,7 +2731,9 @@ namespace FortSoft.Tools {
                     NativeColor white = new NativeColor { R = 1, G = 1, B = 1, A = 1 };
                     ComMethod<NativeClear>(context, 47)(context, ref white);
                     ComMethod<NativeClip>(context, 45)(context, ref content, 1);
-                    if (job.Cells != null) {
+                    if (job.Image != null) {
+                        DrawModernImage();
+                    } else if (job.Cells != null) {
                         DrawModernTable(page);
                     } else {
                         NativePoint position = new NativePoint { X = content.Left, Y = content.Top };
@@ -2700,6 +2862,7 @@ namespace FortSoft.Tools {
         /// Releases the native graphics interfaces retained for printing.
         /// </summary>
         private void DisposeGraphics() {
+            ReleaseInterface(ref imageBitmap);
             ReleaseInterface(ref textFormat);
             ReleaseInterface(ref textFactory);
             ReleaseInterface(ref ink);
@@ -2718,6 +2881,7 @@ namespace FortSoft.Tools {
                 if (owner != null) {
                     owner.Activated -= new EventHandler(OnOwnerReady);
                     owner.EnabledChanged -= new EventHandler(OnOwnerReady);
+                    owner.Disposed -= new EventHandler(OnOwnerDisposed);
                 }
                 modern?.Dispose();
                 modern = null;
@@ -2733,10 +2897,15 @@ namespace FortSoft.Tools {
                 DisposeModern();
                 classicFormat?.Dispose();
                 lock (instancesSync) {
+                    Print session;
                     if (textBox != null) {
                         instances.Remove(textBox);
                     } else if (grid != null) {
                         instances.Remove(grid);
+                    } else if (owner != null
+                            && instances.TryGetValue(owner, out session)
+                            && session == this) {
+                        instances.Remove(owner);
                     }
                 }
             }
@@ -2845,7 +3014,7 @@ namespace FortSoft.Tools {
         /// Shows the page preview for the supplied print document.
         /// </summary>
         public static void ShowPreview(Form owner, PrintDocument document, string caption,
-                HelpEventHandler helpRequested = null) {
+                HelpEventHandler helpRequested = null, MethodInvoker printRequested = null) {
             FormWindowState state = FormWindowState.Normal;
             if (owner != null && owner.WindowState == FormWindowState.Maximized) {
                 state = FormWindowState.Maximized;
@@ -2867,8 +3036,58 @@ namespace FortSoft.Tools {
                 if (helpRequested != null) {
                     preview.HelpRequested += new HelpEventHandler(helpRequested.Invoke);
                 }
-                preview.ShowDialog(owner);
+                if (printRequested == null) {
+                    preview.ShowDialog(owner);
+                    return;
+                }
+                PrintEventHandler request = new PrintEventHandler((sender, e) => {
+                    if (e.PrintAction != PrintAction.PrintToPreview) {
+                        e.Cancel = true;
+                        preview.DialogResult = DialogResult.OK;
+                    }
+                });
+                DialogResult result;
+                document.BeginPrint += new PrintEventHandler(request.Invoke);
+                try {
+                    result = preview.ShowDialog(owner);
+                } finally {
+                    document.BeginPrint -= new PrintEventHandler(request.Invoke);
+                }
+                if (result == DialogResult.OK) {
+                    printRequested();
+                }
             }
+        }
+
+        /// <summary>
+        /// Draws the rendered dialog in a Windows Forms preview or classic print job.
+        /// </summary>
+        public static void DrawImagePage(Bitmap image, PrintPageEventArgs e, bool preview) {
+            RectangleF bounds = GetPageContentBounds(e, preview);
+            bool rotated;
+            SizeF size = FitImage(image.Size, bounds.Size, out rotated);
+            Graphics graphics = e.Graphics;
+            graphics.PageUnit = GraphicsUnit.Display;
+            graphics.TranslateTransform(bounds.Left, bounds.Top);
+            if (rotated) {
+                graphics.TranslateTransform(size.Height, 0);
+                graphics.RotateTransform(90);
+            }
+            graphics.DrawImage(image, 0, 0, size.Width, size.Height);
+        }
+
+        /// <summary>
+        /// Fits the image without enlarging it and rotates oversized images to match the page.
+        /// </summary>
+        private static SizeF FitImage(SizeF image, SizeF area, out bool rotated) {
+            bool oversized = image.Width >= area.Width || image.Height >= area.Height;
+            rotated = oversized
+                && (image.Width > image.Height && area.Width < area.Height
+                    || image.Width < image.Height && area.Width > area.Height);
+            float width = rotated ? area.Height : area.Width;
+            float height = rotated ? area.Width : area.Height;
+            float scale = Math.Min(1, Math.Min(width / image.Width, height / image.Height));
+            return new SizeF(image.Width * scale, image.Height * scale);
         }
 
         /// <summary>
