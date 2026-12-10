@@ -24,15 +24,15 @@
  * Last modified for version 2.0.0.0
  */
 
-using System.Collections.Generic;
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Resources;
 using System.Threading;
 using System.Windows.Forms;
-using System;
 
 namespace FortSoft.Tools {
 
