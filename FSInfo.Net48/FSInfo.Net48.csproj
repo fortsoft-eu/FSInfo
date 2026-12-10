@@ -136,42 +136,52 @@
     <EmbeddedResource Include="obj\$(Configuration)\Icon0.ico">
       <LogicalName>FSInfo.Icons.0.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon1.ico">
       <LogicalName>FSInfo.Icons.1.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon2.ico">
       <LogicalName>FSInfo.Icons.2.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon3.ico">
       <LogicalName>FSInfo.Icons.3.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon4.ico">
       <LogicalName>FSInfo.Icons.4.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon5.ico">
       <LogicalName>FSInfo.Icons.5.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon6.ico">
       <LogicalName>FSInfo.Icons.6.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon7.ico">
       <LogicalName>FSInfo.Icons.7.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon8.ico">
       <LogicalName>FSInfo.Icons.8.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <EmbeddedResource Include="obj\$(Configuration)\Icon9.ico">
       <LogicalName>FSInfo.Icons.9.ico</LogicalName>
       <WithCulture>false</WithCulture>
+      <Visible>false</Visible>
     </EmbeddedResource>
     <None Include="App.config" />
   </ItemGroup>
