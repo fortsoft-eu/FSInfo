@@ -970,6 +970,11 @@ namespace FortSoft.Tools {
         private bool requested, completed, apartment, canceled, notified;
 
         /// <summary>
+        /// Indicates whether the classic renderer is drawing onto the full preview page.
+        /// </summary>
+        private bool previewing;
+
+        /// <summary>
         /// Occurs when the modern print job reports completion to the owning form.
         /// </summary>
         public event EventHandler Completed;
@@ -1249,17 +1254,12 @@ namespace FortSoft.Tools {
             PageSettings pageSettings;
             bool pageSetupApplied;
             GetSettings(out printerSettings, out pageSettings, out pageSetupApplied);
-            using (PageSetupDialog dialog = new PageSetupDialog {
-                PrinterSettings = printerSettings,
-                PageSettings = pageSettings,
-                EnableMetric = true
-            }) {
-                DialogResult result = dialog.ShowDialog(owner);
-                if (result == DialogResult.OK) {
-                    SetSettings(dialog.PrinterSettings, dialog.PageSettings);
-                }
-                return result;
+            PageSettings selected = SelectPageSettings(owner, pageSettings);
+            if (selected == null) {
+                return DialogResult.Cancel;
             }
+            SetSettings(selected.PrinterSettings, selected);
+            return DialogResult.OK;
         }
 
         /// <summary>
@@ -1470,6 +1470,27 @@ namespace FortSoft.Tools {
                 printing.settings = settings;
             }
             printing.OnPrint(null, EventArgs.Empty);
+        }
+
+        /// <summary>
+        /// Previews the active table using the same snapshot and layout as classic printing.
+        /// </summary>
+        public static void ShowPreview(DataGridView grid, Print settings, string caption) {
+            if (!CanPrint(grid)) {
+                return;
+            }
+            PrinterSettings printerSettings;
+            PageSettings pageSettings;
+            bool pageSetupApplied;
+            settings.GetSettings(out printerSettings, out pageSettings, out pageSetupApplied);
+            JobSnapshot snapshot = CaptureTable(grid, pageSettings);
+            try {
+                using (Print document = new Print(snapshot, printerSettings, CancellationToken.None)) {
+                    ShowPreview(grid.FindForm(), document, caption);
+                }
+            } finally {
+                DisposeJob(ref snapshot);
+            }
         }
 
         /// <summary>
@@ -1886,6 +1907,7 @@ namespace FortSoft.Tools {
         /// </summary>
         protected override void OnBeginPrint(PrintEventArgs e) {
             classicPosition = 0;
+            previewing = e.PrintAction == PrintAction.PrintToPreview;
             e.Cancel = classicCancellation.IsCancellationRequested;
             base.OnBeginPrint(e);
         }
@@ -1900,13 +1922,9 @@ namespace FortSoft.Tools {
             }
             Graphics graphics = e.Graphics;
             if (job.Cells != null) {
-                RectangleF bounds = new RectangleF(
-                    (e.MarginBounds.Left - e.PageSettings.HardMarginX) * 0.72f,
-                    (e.MarginBounds.Top - e.PageSettings.HardMarginY) * 0.72f,
-                    e.MarginBounds.Width * 0.72f, e.MarginBounds.Height * 0.72f);
-                RectangleF printableArea = e.PageSettings.PrintableArea;
-                bounds.Intersect(new RectangleF(0, 0, printableArea.Width * 0.72f,
-                    printableArea.Height * 0.72f));
+                RectangleF bounds = GetPageContentBounds(e, previewing);
+                bounds = new RectangleF(
+                    bounds.X * 0.72f, bounds.Y * 0.72f, bounds.Width * 0.72f, bounds.Height * 0.72f);
                 if (classicPosition == 0) {
                     PrepareClassicTable(graphics, bounds);
                 }
@@ -2803,5 +2821,69 @@ namespace FortSoft.Tools {
             }
         }
 #endif
+
+        /// <summary>
+        /// Opens Page Setup with a copy of the current settings and returns the confirmed page.
+        /// </summary>
+        public static PageSettings SelectPageSettings(IWin32Window owner, PageSettings settings) {
+            PageSettings copy = (PageSettings)settings.Clone();
+            copy.PrinterSettings = (PrinterSettings)settings.PrinterSettings.Clone();
+            using (PageSetupDialog dialog = new PageSetupDialog {
+                PrinterSettings = copy.PrinterSettings,
+                PageSettings = copy,
+                EnableMetric = true
+            }) {
+                if (dialog.ShowDialog(owner) == DialogResult.OK) {
+                    dialog.PageSettings.PrinterSettings = dialog.PrinterSettings;
+                    return dialog.PageSettings;
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Shows the page preview for the supplied print document.
+        /// </summary>
+        public static void ShowPreview(Form owner, PrintDocument document, string caption,
+                HelpEventHandler helpRequested = null) {
+            FormWindowState state = FormWindowState.Normal;
+            if (owner != null && owner.WindowState == FormWindowState.Maximized) {
+                state = FormWindowState.Maximized;
+            }
+            using (PrintPreviewDialog preview = new PrintPreviewDialog {
+                Document = document,
+                Name = "PrintPreviewDialog",
+                ShowIcon = false,
+                StartPosition = FormStartPosition.WindowsDefaultBounds,
+                Text = caption,
+                UseAntiAlias = true,
+                WindowState = state
+            })
+            using (PersistWindowState placement = new PersistWindowState {
+                AllowSaveTopMost = false,
+                DetectionOptions = PersistWindowState.WindowDetectionOptions.NoDetection,
+                Parent = preview
+            }) {
+                if (helpRequested != null) {
+                    preview.HelpRequested += new HelpEventHandler(helpRequested.Invoke);
+                }
+                preview.ShowDialog(owner);
+            }
+        }
+
+        /// <summary>
+        /// Intersects the user margins with the printable area, in hundredths of an inch.
+        /// </summary>
+        public static RectangleF GetPageContentBounds(PrintPageEventArgs e, bool preview) {
+            RectangleF printable = e.PageSettings.PrintableArea;
+            RectangleF bounds = RectangleF.Intersect(e.MarginBounds, printable);
+            if (bounds.Width <= 0 || bounds.Height <= 0) {
+                throw new InvalidOperationException("The page margins leave no printable area.");
+            }
+            if (!preview) {
+                bounds.Offset(-printable.X, -printable.Y);
+            }
+            return bounds;
+        }
     }
 }
