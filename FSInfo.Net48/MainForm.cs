@@ -24,13 +24,14 @@
  * Last modified for version 2.0.0.0
  */
 
+using FortSoft.Tools;
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using FortSoft.Tools;
 
 namespace FSInfo {
 
@@ -57,31 +58,6 @@ namespace FSInfo {
 #else
             ".NET Framework 4.0 Client (x86)";
 #endif
-
-        /// <summary>
-        /// Copies the document selection and is enabled when the trimmed selection contains text.
-        /// </summary>
-        private MenuItem copyItem;
-
-        /// <summary>
-        /// Selects the entire document and is enabled when part of it remains unselected.
-        /// </summary>
-        private MenuItem selectAllItem;
-
-        /// <summary>
-        /// Repeats the document search forward from the current match.
-        /// </summary>
-        private MenuItem findNextItem;
-
-        /// <summary>
-        /// Repeats the document search backward from the current match.
-        /// </summary>
-        private MenuItem findPreviousItem;
-
-        /// <summary>
-        /// Opens the print dialog for the document.
-        /// </summary>
-        private MenuItem printItem;
 
 #if NET48
         /// <summary>
@@ -211,41 +187,21 @@ namespace FSInfo {
             ContextMenu = new ContextMenu(new MenuItem[] {
                 new MenuItem("&About...", new EventHandler(ShowAbout))
             });
-            copyItem = new MenuItem("&Copy", new EventHandler(CopySelection), Shortcut.CtrlC);
-            selectAllItem = new MenuItem("Select &all", new EventHandler(SelectDocument), Shortcut.CtrlA);
-            findNextItem = new MenuItem("Find &next", new EventHandler(FindNext), Shortcut.F3);
-            findPreviousItem = new MenuItem("Find &previous",
-                new EventHandler(FindPrevious), Shortcut.ShiftF3);
-            printItem = new MenuItem("&Print...", new EventHandler(PrintDocument), Shortcut.CtrlP);
-            ContextMenu viewerMenu = new ContextMenu(new MenuItem[] {
-                copyItem,
-                new MenuItem("-"),
-                selectAllItem,
-                new MenuItem("-"),
-                new MenuItem("&Find...", new EventHandler(ShowFind), Shortcut.CtrlF),
-                findNextItem,
-                findPreviousItem,
-                new MenuItem("-"),
-                printItem,
-                new MenuItem("-"),
-                new MenuItem("&About...", new EventHandler(ShowAbout))
-            });
-            viewerMenu.Popup += new EventHandler(UpdateMenu);
-            richTextBox.ContextMenu = viewerMenu;
-        }
-
-        /// <summary>
-        /// Enables the document commands according to the amount of text and the current selection.
-        /// </summary>
-        /// <param name="sender">The document context menu about to open.</param>
-        /// <param name="e">The popup event data.</param>
-        private void UpdateMenu(object sender, EventArgs e) {
-            int length = richTextBox.TextLength;
-            copyItem.Enabled = richTextBox.SelectedText.Trim().Length != 0;
-            selectAllItem.Enabled = richTextBox.SelectionLength < length;
-            findNextItem.Enabled = length != 0;
-            findPreviousItem.Enabled = length != 0;
-            printItem.Enabled = length != 0;
+            components = components ?? new Container();
+            FortSoft.Controls.ContextMenu viewerMenu = new FortSoft.Controls.ContextMenu(richTextBox, components,
+                useContextMenuStrip: false, copy: new EventHandler(CopySelection),
+                canCopy: () => richTextBox.SelectedText.Trim().Length != 0);
+            viewerMenu.AddSeparator();
+            viewerMenu.AddCommand("MenuItemFind", "&Find...", new EventHandler(ShowFind), Shortcut.CtrlF);
+            viewerMenu.AddCommand("MenuItemFindNext", "Find &next", new EventHandler(FindNext), Shortcut.F3,
+                () => richTextBox.TextLength != 0);
+            viewerMenu.AddCommand("MenuItemFindPrevious", "Find &previous", new EventHandler(FindPrevious),
+                Shortcut.ShiftF3, () => richTextBox.TextLength != 0);
+            viewerMenu.AddSeparator();
+            viewerMenu.AddCommand("MenuItemPrint", "&Print...", new EventHandler(PrintDocument), Shortcut.CtrlP,
+                () => richTextBox.TextLength != 0);
+            viewerMenu.AddSeparator();
+            viewerMenu.AddCommand("MenuItemAbout", "&About...", new EventHandler(ShowAbout));
         }
 
         /// <summary>

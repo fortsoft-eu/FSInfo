@@ -24,14 +24,14 @@
  * Last modified for version 2.0.0.0
  */
 
-using System.Resources;
-using System.Globalization;
-using System.Collections.Generic;
-using System.Collections;
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
+using System.Resources;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
@@ -71,6 +71,7 @@ namespace FortSoft.Tools {
         /// </summary>
         [StructLayout(LayoutKind.Sequential)]
         private struct NativeRectangle {
+
             /// <summary>
             /// Edge coordinates of the native rectangle.
             /// </summary>
@@ -194,12 +195,19 @@ namespace FortSoft.Tools {
         /// <summary>
         /// Creates the product information dialog and prepares its license and website controls.
         /// </summary>
-        public AboutForm(bool useContextMenuStrip, bool useCustomMenu) {
+        public AboutForm(bool useContextMenuStrip, bool useCustomMenu)
+            : this(useContextMenuStrip, useCustomMenu, null) { }
+
+        /// <summary>
+        /// Creates the information window with optional captions for its text menu.
+        /// </summary>
+        public AboutForm(bool useContextMenuStrip, bool useCustomMenu,
+                FortSoft.Controls.ContextMenu.CaptionProvider captionProvider) {
             InitializeComponent();
             Text = languageResources.GetString("en-US.Caption.Text", CultureInfo.InvariantCulture);
             this.useContextMenuStrip = useContextMenuStrip;
             this.useCustomMenu = useCustomMenu;
-            InitializeMenus();
+            InitializeMenus(captionProvider);
             FortSoft.Tools.FindForm.Attach(this, textBox);
 #if NET48
             Print.Attach(this, textBox);
@@ -450,7 +458,7 @@ namespace FortSoft.Tools {
         /// <summary>
         /// Creates the context menus for the product information, website, and license.
         /// </summary>
-        private void InitializeMenus() {
+        private void InitializeMenus(FortSoft.Controls.ContextMenu.CaptionProvider captionProvider) {
             if (!useCustomMenu) {
                 return;
             }
@@ -458,8 +466,6 @@ namespace FortSoft.Tools {
             string copyInformation = resources.GetString("CopyInformation") ?? "Copy &about information";
             string openWebsite = resources.GetString("OpenWebsite") ?? "&Open in default web browser";
             string copyUrl = resources.GetString("CopyUrl") ?? "Copy &URL";
-            string copy = resources.GetString("Copy") ?? "&Copy";
-            string selectAll = resources.GetString("SelectAll") ?? "Select &all";
             if (useContextMenuStrip) {
                 ContextMenuStrip informationMenu = new ContextMenuStrip(components);
                 informationMenu.Items.Add(copyInformation, null, CopyAbout);
@@ -469,31 +475,9 @@ namespace FortSoft.Tools {
                 websiteMenu.Items.Add(copyUrl, null, CopyLink);
                 websiteMenu.Items.Add(new ToolStripSeparator());
                 websiteMenu.Items.Add(copyInformation, null, CopyAbout);
-                ContextMenuStrip licenseMenu = new ContextMenuStrip(components);
-                ToolStripMenuItem copyItem = new ToolStripMenuItem(copy, null, new EventHandler(CopyLicense),
-                    Keys.Control | Keys.C);
-                licenseMenu.Items.Add(copyItem);
-                licenseMenu.Items.Add(new ToolStripSeparator());
-                ToolStripMenuItem selectAllItem = new ToolStripMenuItem(selectAll, null,
-                    new EventHandler(SelectLicense),
-                    Keys.Control | Keys.A);
-                licenseMenu.Items.Add(selectAllItem);
-                licenseMenu.Opening += new CancelEventHandler((sender, e) => {
-                    copyItem.Enabled = textBox.SelectionLength > 0;
-                    selectAllItem.Enabled = textBox.SelectionLength < textBox.TextLength;
-                });
                 labelProductInfo.ContextMenuStrip = informationMenu;
                 labelWebsite.ContextMenuStrip = informationMenu;
                 linkLabel.ContextMenuStrip = websiteMenu;
-                licenseMenu.Items.Add(new ToolStripSeparator());
-                licenseMenu.Items.Add(new ToolStripMenuItem("&Find...", null, new EventHandler(FindText),
-                    Keys.Control | Keys.F));
-                licenseMenu.Items.Add(new ToolStripMenuItem("Find &next", null,
-                    new EventHandler(FindNextText), Keys.F3));
-                licenseMenu.Items.Add(new ToolStripMenuItem("Find &previous", null,
-                    new EventHandler(FindPreviousText),
-                    Keys.Shift | Keys.F3));
-                textBox.ContextMenuStrip = licenseMenu;
             } else {
                 ContextMenu informationMenu = new ContextMenu();
                 components.Add(informationMenu);
@@ -505,30 +489,18 @@ namespace FortSoft.Tools {
                 websiteMenu.MenuItems.Add(new MenuItem(copyUrl, new EventHandler(CopyLink)));
                 websiteMenu.MenuItems.Add(new MenuItem("-"));
                 websiteMenu.MenuItems.Add(new MenuItem(copyInformation, new EventHandler(CopyAbout)));
-                ContextMenu licenseMenu = new ContextMenu();
-                components.Add(licenseMenu);
-                MenuItem copyItem = new MenuItem(copy, new EventHandler(CopyLicense), Shortcut.CtrlC);
-                licenseMenu.MenuItems.Add(copyItem);
-                licenseMenu.MenuItems.Add(new MenuItem("-"));
-                MenuItem selectAllItem = new MenuItem(selectAll,
-                    new EventHandler(SelectLicense), Shortcut.CtrlA);
-                licenseMenu.MenuItems.Add(selectAllItem);
-                licenseMenu.Popup += new EventHandler((sender, e) => {
-                    copyItem.Enabled = textBox.SelectionLength > 0;
-                    selectAllItem.Enabled = textBox.SelectionLength < textBox.TextLength;
-                });
                 labelProductInfo.ContextMenu = informationMenu;
                 labelWebsite.ContextMenu = informationMenu;
                 linkLabel.ContextMenu = websiteMenu;
-                licenseMenu.MenuItems.Add(new MenuItem("-"));
-                licenseMenu.MenuItems.Add(new MenuItem("&Find...",
-                    new EventHandler(FindText), Shortcut.CtrlF));
-                licenseMenu.MenuItems.Add(new MenuItem("Find &next",
-                    new EventHandler(FindNextText), Shortcut.F3));
-                licenseMenu.MenuItems.Add(new MenuItem("Find &previous",
-                    new EventHandler(FindPreviousText), Shortcut.ShiftF3));
-                textBox.ContextMenu = licenseMenu;
             }
+            FortSoft.Controls.ContextMenu licenseMenu = new FortSoft.Controls.ContextMenu(textBox, components,
+                useContextMenuStrip, captionProvider);
+            licenseMenu.AddSeparator();
+            licenseMenu.AddCommand("MenuItemFind", "&Find...", new EventHandler(FindText), Shortcut.CtrlF);
+            licenseMenu.AddCommand("MenuItemFindNext", "Find &next",
+                new EventHandler(FindNextText), Shortcut.F3);
+            licenseMenu.AddCommand("MenuItemFindPrevious", "Find &previous",
+                new EventHandler(FindPreviousText), Shortcut.ShiftF3);
         }
 
         /// <summary>
@@ -592,20 +564,6 @@ namespace FortSoft.Tools {
         /// </summary>
         private void CopyLink(object sender, EventArgs e) {
             CopyText(WebsiteUrl);
-        }
-
-        /// <summary>
-        /// Copies the selected license text to the clipboard.
-        /// </summary>
-        private void CopyLicense(object sender, EventArgs e) {
-            CopyText(textBox.SelectedText);
-        }
-
-        /// <summary>
-        /// Selects the entire license text.
-        /// </summary>
-        private void SelectLicense(object sender, EventArgs e) {
-            textBox.SelectAll();
         }
 
         /// <summary>
@@ -708,6 +666,7 @@ namespace FortSoft.Tools {
             }
             return text.Replace("\r\n", "\n").Replace('\r', '\n').Replace("\n", Environment.NewLine);
         }
+
         /// <summary>
         /// Gets or sets the language used by newly created instances.
         /// </summary>
@@ -857,6 +816,5 @@ namespace FortSoft.Tools {
         private void AdjustLocalizedLayout() {
             PerformLayout();
         }
-
     }
 }

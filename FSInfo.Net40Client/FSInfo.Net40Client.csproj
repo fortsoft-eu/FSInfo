@@ -133,6 +133,9 @@
       <SubType>Component</SubType>
       <Link>TextBox.cs</Link>
     </Compile>
+    <Compile Include="..\FSInfo.Net48\ContextMenu.cs">
+      <Link>ContextMenu.cs</Link>
+    </Compile>
     <Compile Include="..\FSInfo.Net48\ComboBox.cs">
       <SubType>Component</SubType>
       <Link>ComboBox.cs</Link>

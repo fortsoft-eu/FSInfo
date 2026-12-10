@@ -106,6 +106,7 @@
     <Compile Include="TextBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="ContextMenu.cs" />
     <Compile Include="ComboBox.cs">
       <SubType>Component</SubType>
     </Compile>

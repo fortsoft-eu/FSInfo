@@ -24,15 +24,15 @@
  * Last modified for version 2.0.0.0
  */
 
-using System.Resources;
-using System.Globalization;
 using System.Collections.Generic;
 using System.Collections;
-using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
+using System.Resources;
 using System.Threading;
 using System.Windows.Forms;
+using System;
 
 namespace FortSoft.Tools {
 
@@ -40,6 +40,7 @@ namespace FortSoft.Tools {
     /// Displays application help and lets the user navigate or search its text.
     /// </summary>
     public partial class HelpForm : Form {
+
         /// <summary>
         /// Own invariant resources containing every supported language.
         /// </summary>
@@ -56,7 +57,6 @@ namespace FortSoft.Tools {
         /// Explicit host-selected language code.
         /// </summary>
         private string language = "en-US";
-
 
         /// <summary>
         /// Creates a configured Help form on the thread that will display it.
@@ -97,8 +97,8 @@ namespace FortSoft.Tools {
         /// Determines whether the custom menu uses the managed menu strip.
         /// </summary>
         private readonly bool useContextMenuStrip;
-#if NET48
 
+#if NET48
         /// <summary>
         /// Print configuration associated with the help text.
         /// </summary>
@@ -133,12 +133,19 @@ namespace FortSoft.Tools {
         /// <summary>
         /// Creates the Help window and initializes the help viewer and its commands.
         /// </summary>
-        public HelpForm(bool useContextMenuStrip, bool useCustomMenu) {
+        public HelpForm(bool useContextMenuStrip, bool useCustomMenu)
+            : this(useContextMenuStrip, useCustomMenu, null) { }
+
+        /// <summary>
+        /// Creates the information window with optional captions for its text menu.
+        /// </summary>
+        public HelpForm(bool useContextMenuStrip, bool useCustomMenu,
+                FortSoft.Controls.ContextMenu.CaptionProvider captionProvider) {
             InitializeComponent();
             components = components ?? new Container();
             this.useContextMenuStrip = useContextMenuStrip;
             this.useCustomMenu = useCustomMenu;
-            InitializeMenu();
+            InitializeMenu(captionProvider);
             FortSoft.Tools.FindForm.Attach(this, textBox);
 #if NET48
             Print.Attach(this, textBox);
@@ -148,7 +155,6 @@ namespace FortSoft.Tools {
         }
 
 #if NET48
-
         /// <summary>
         /// Gets or sets the print settings used for the help text.
         /// </summary>
@@ -163,7 +169,6 @@ namespace FortSoft.Tools {
                 Print.SetSettings(textBox, value);
             }
         }
-
 #endif
 
         /// <summary>
@@ -310,60 +315,20 @@ namespace FortSoft.Tools {
             ModelessException?.Invoke(sender, e);
         }
 
-
         /// <summary>
-        /// Builds the Help viewer's search and clipboard menu commands.
+        /// Builds the Help viewer's standard edit commands followed by its search commands.
         /// </summary>
-        private void InitializeMenu() {
+        private void InitializeMenu(FortSoft.Controls.ContextMenu.CaptionProvider captionProvider) {
             if (!useCustomMenu) {
                 return;
             }
-            ComponentResourceManager resources = new ComponentResourceManager(typeof(HelpForm));
-            string copy = resources.GetString("Copy") ?? "&Copy";
-            string selectAll = resources.GetString("SelectAll") ?? "Select &all";
-            if (useContextMenuStrip) {
-                ContextMenuStrip menu = new ContextMenuStrip(components);
-                ToolStripMenuItem copyItem = new ToolStripMenuItem(copy, null, new EventHandler(CopyText),
-                    Keys.Control | Keys.C);
-                menu.Items.Add(copyItem);
-                menu.Items.Add(new ToolStripSeparator());
-                ToolStripMenuItem selectAllItem = new ToolStripMenuItem(selectAll, null,
-                    new EventHandler(SelectText),
-                    Keys.Control | Keys.A);
-                menu.Items.Add(selectAllItem);
-                menu.Opening += new CancelEventHandler((sender, e) => {
-                    copyItem.Enabled = textBox.SelectionLength > 0;
-                    selectAllItem.Enabled = textBox.SelectionLength < textBox.TextLength;
-                });
-                menu.Items.Add(new ToolStripSeparator());
-                menu.Items.Add(new ToolStripMenuItem("&Find...", null,
-                    new EventHandler(FindText), Keys.Control | Keys.F));
-                menu.Items.Add(new ToolStripMenuItem("Find &next", null,
-                    new EventHandler(FindNextText), Keys.F3));
-                menu.Items.Add(new ToolStripMenuItem("Find &previous", null,
-                    new EventHandler(FindPreviousText),
-                    Keys.Shift | Keys.F3));
-                textBox.ContextMenuStrip = menu;
-            } else {
-                ContextMenu menu = new ContextMenu();
-                components.Add(menu);
-                MenuItem copyItem = new MenuItem(copy, new EventHandler(CopyText), Shortcut.CtrlC);
-                menu.MenuItems.Add(copyItem);
-                menu.MenuItems.Add(new MenuItem("-"));
-                MenuItem selectAllItem = new MenuItem(selectAll,
-                    new EventHandler(SelectText), Shortcut.CtrlA);
-                menu.MenuItems.Add(selectAllItem);
-                menu.Popup += new EventHandler((sender, e) => {
-                    copyItem.Enabled = textBox.SelectionLength > 0;
-                    selectAllItem.Enabled = textBox.SelectionLength < textBox.TextLength;
-                });
-                menu.MenuItems.Add(new MenuItem("-"));
-                menu.MenuItems.Add(new MenuItem("&Find...", new EventHandler(FindText), Shortcut.CtrlF));
-                menu.MenuItems.Add(new MenuItem("Find &next", new EventHandler(FindNextText), Shortcut.F3));
-                menu.MenuItems.Add(new MenuItem("Find &previous",
-                    new EventHandler(FindPreviousText), Shortcut.ShiftF3));
-                textBox.ContextMenu = menu;
-            }
+            FortSoft.Controls.ContextMenu menu = new FortSoft.Controls.ContextMenu(textBox, components,
+                useContextMenuStrip, captionProvider);
+            menu.AddSeparator();
+            menu.AddCommand("MenuItemFind", "&Find...", new EventHandler(FindText), Shortcut.CtrlF);
+            menu.AddCommand("MenuItemFindNext", "Find &next", new EventHandler(FindNextText), Shortcut.F3);
+            menu.AddCommand("MenuItemFindPrevious", "Find &previous", new EventHandler(FindPreviousText),
+                Shortcut.ShiftF3);
         }
 
         /// <summary>
@@ -385,27 +350,6 @@ namespace FortSoft.Tools {
         /// </summary>
         private void FindPreviousText(object sender, EventArgs e) {
             FortSoft.Tools.FindForm.FindNextFor(textBox, true);
-        }
-
-        /// <summary>
-        /// Copies the selected help text to the clipboard.
-        /// </summary>
-        private void CopyText(object sender, EventArgs e) {
-            try {
-                if (textBox.SelectionLength > 0) {
-                    Clipboard.SetText(textBox.SelectedText);
-                }
-            } catch (Exception exception) {
-                Trace.TraceError("Help text copy failed: {0}", exception);
-                MessageBox.Show(this, exception.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        /// <summary>
-        /// Selects the entire help text.
-        /// </summary>
-        private void SelectText(object sender, EventArgs e) {
-            textBox.SelectAll();
         }
 
         /// <summary>
@@ -459,6 +403,7 @@ namespace FortSoft.Tools {
             }
             return base.ProcessCmdKey(ref message, keyData);
         }
+
         /// <summary>
         /// Gets or sets the language used by newly created instances.
         /// </summary>
@@ -608,6 +553,5 @@ namespace FortSoft.Tools {
         private void AdjustLocalizedLayout() {
             PerformLayout();
         }
-
     }
 }

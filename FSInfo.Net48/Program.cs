@@ -24,12 +24,12 @@
  * Last modified for version 2.0.0.0
  */
 
+using FortSoft.Tools;
 using System;
 using System.Drawing;
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
-using FortSoft.Tools;
 
 namespace FSInfo {
 

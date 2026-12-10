@@ -25,6 +25,7 @@
  */
 
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Runtime.InteropServices;
@@ -36,6 +37,7 @@ namespace FortSoft.Controls {
     /// Extends the WinForms combo box with a dropdown sized to fit its item text.
     /// </summary>
     public class ComboBox : System.Windows.Forms.ComboBox {
+        private const int DefaultMaxDropDownItems = 13;
 
         /// <summary>
         /// Represents the four edges of a rectangle passed to Windows.
@@ -94,6 +96,27 @@ namespace FortSoft.Controls {
         private static extern int GetSystemMetricsForDpi(int index, uint dpi);
 
         /// <summary>
+        /// Initializes a combo box with a dropdown limited to thirteen items.
+        /// </summary>
+        public ComboBox() {
+            IntegralHeight = false;
+            MaxDropDownItems = DefaultMaxDropDownItems;
+        }
+
+        /// <summary>
+        /// Gets or sets the maximum number of items visible in the dropdown.
+        /// </summary>
+        [DefaultValue(DefaultMaxDropDownItems)]
+        public new int MaxDropDownItems {
+            get {
+                return base.MaxDropDownItems;
+            }
+            set {
+                base.MaxDropDownItems = value;
+            }
+        }
+
+        /// <summary>
         /// Handles the drop down event.
         /// </summary>
         protected override void OnDropDown(EventArgs e) {
@@ -131,8 +154,8 @@ namespace FortSoft.Controls {
                 UpdateDropDownWidth();
             }
         }
-
 #endif
+
         /// <summary>
         /// Updates the drop down width.
         /// </summary>

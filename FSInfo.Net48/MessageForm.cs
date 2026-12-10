@@ -24,17 +24,17 @@
  * Last modified for version 2.0.0.0
  */
 
-using System.Resources;
-using System.Collections;
 using System;
-using System.Globalization;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
-using System.Text;
+using System.Resources;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Windows.Forms;
 
 namespace FortSoft.Tools {

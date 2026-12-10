@@ -24,18 +24,18 @@
  * Last modified for version 2.0.0.0
  */
 
-using System.Resources;
-using System.Globalization;
-using System.Collections;
 using System;
-using System.Runtime.InteropServices;
-using System.Windows.Forms.VisualStyles;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
+using System.Resources;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+using System.Windows.Forms.VisualStyles;
 
 namespace FortSoft.Tools {
 
@@ -43,6 +43,7 @@ namespace FortSoft.Tools {
     /// Presents the user interface for finding text.
     /// </summary>
     public partial class FindForm : Form {
+
         /// <summary>
         /// Own invariant resources containing every supported language.
         /// </summary>
@@ -272,8 +273,17 @@ namespace FortSoft.Tools {
         /// <summary>
         /// Creates the search dialog and initializes its controls.
         /// </summary>
-        public FindForm() {
+        public FindForm() : this(null) { }
+
+        /// <summary>
+        /// Creates the search dialog with optional captions for its edit menu.
+        /// </summary>
+        public FindForm(FortSoft.Controls.ContextMenu.CaptionProvider captionProvider) {
             InitializeComponent();
+            components = components ?? new Container();
+            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime) {
+                new FortSoft.Controls.ContextMenu(comboBoxFind, components, captionProvider: captionProvider);
+            }
             UpdateFindButton();
             InitializeLocalization();
         }
@@ -943,6 +953,7 @@ namespace FortSoft.Tools {
                 graphics.ReleaseHdc(dc);
             }
         }
+
         /// <summary>
         /// Gets or sets the language used by newly created instances.
         /// </summary>
@@ -1092,6 +1103,5 @@ namespace FortSoft.Tools {
         private void AdjustLocalizedLayout() {
             PerformLayout();
         }
-
     }
 }
