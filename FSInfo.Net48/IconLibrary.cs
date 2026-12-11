@@ -31,10 +31,12 @@ using System.IO;
 using System.Runtime.InteropServices;
 
 namespace FortSoft.Tools {
+
     /// <summary>
     /// Loads Win32 icon resources as managed icons or exports them as ICO files.
     /// </summary>
     public static class IconLibrary {
+
         /// <summary>
         /// Receives one resource name during native icon group enumeration.
         /// </summary>
