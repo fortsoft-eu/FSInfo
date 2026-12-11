@@ -3019,6 +3019,7 @@ namespace FortSoft.Tools {
             if (owner != null && owner.WindowState == FormWindowState.Maximized) {
                 state = FormWindowState.Maximized;
             }
+            DialogResult result;
             using (PrintPreviewDialog preview = new PrintPreviewDialog {
                 Document = document,
                 Name = "PrintPreviewDialog",
@@ -3046,16 +3047,15 @@ namespace FortSoft.Tools {
                         preview.DialogResult = DialogResult.OK;
                     }
                 });
-                DialogResult result;
                 document.BeginPrint += new PrintEventHandler(request.Invoke);
                 try {
                     result = preview.ShowDialog(owner);
                 } finally {
                     document.BeginPrint -= new PrintEventHandler(request.Invoke);
                 }
-                if (result == DialogResult.OK) {
-                    printRequested();
-                }
+            }
+            if (result == DialogResult.OK) {
+                printRequested();
             }
         }
 
