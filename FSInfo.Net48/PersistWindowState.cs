@@ -800,7 +800,11 @@ namespace FortSoft.Tools {
         /// Prepares stored bounds before a form with a non-normal initial state creates its handle.
         /// </summary>
         private void PreviewStoredState() {
-            if (parent == null || parent.IsDisposed || parent.IsHandleCreated || loaded || preparingPreview
+            if (parent == null
+                    || parent.IsDisposed
+                    || parent.IsHandleCreated
+                    || loaded
+                    || preparingPreview
                     || initialState == FormWindowState.Normal) {
                 return;
             }
@@ -856,7 +860,11 @@ namespace FortSoft.Tools {
                 if (applyWindowState) {
                     if (desiredState == FormWindowState.Minimized
                             && (!AllowSaveMinimized || !parent.MinimizeBox)) {
-                        desiredState = restoreMaximized ? FormWindowState.Maximized : FormWindowState.Normal;
+                        if (restoreMaximized) {
+                            desiredState = FormWindowState.Maximized;
+                        } else {
+                            desiredState = FormWindowState.Normal;
+                        }
                     }
                     if (desiredState == FormWindowState.Maximized && !parent.MaximizeBox) {
                         desiredState = FormWindowState.Normal;
@@ -980,21 +988,20 @@ namespace FortSoft.Tools {
         /// Locks the configured dimensions at the form's current size.
         /// </summary>
         private void ApplyFixedSize() {
-            if (!FixWidth && !FixHeight) {
-                return;
+            if (FixWidth && FixHeight) {
+                parent.MaximumSize = parent.Size;
+                parent.MinimumSize = parent.Size;
+            } else if (FixWidth) {
+                parent.MaximumSize = new Size(parent.Width, parent.MaximumSize.Height > 0
+                    ? parent.MaximumSize.Height
+                    : int.MaxValue);
+                parent.MinimumSize = new Size(parent.Width, parent.MinimumSize.Height);
+            } else if (FixHeight) {
+                parent.MaximumSize = new Size(parent.MaximumSize.Width > 0
+                    ? parent.MaximumSize.Width
+                    : int.MaxValue, parent.Height);
+                parent.MinimumSize = new Size(parent.MinimumSize.Width, parent.Height);
             }
-            Size minimum = parent.MinimumSize;
-            Size maximum = parent.MaximumSize;
-            if (FixWidth) {
-                minimum.Width = parent.Width;
-                maximum.Width = parent.Width;
-            }
-            if (FixHeight) {
-                minimum.Height = parent.Height;
-                maximum.Height = parent.Height;
-            }
-            parent.MaximumSize = maximum;
-            parent.MinimumSize = minimum;
         }
 
         /// <summary>
