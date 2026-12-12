@@ -44,7 +44,7 @@ using System.Windows.Forms;
 namespace FortSoft.Tools {
 
     /// <summary>
-    /// Coordinates classic and modern Windows printing for text controls and data grids.
+    /// Coordinates classic and modern Windows printing for text, images, and data grids.
     /// </summary>
 #if NET48
     [ComVisible(true), ClassInterface(ClassInterfaceType.None)]
@@ -70,6 +70,11 @@ namespace FortSoft.Tools {
             /// Stores the captured text and the document title.
             /// </summary>
             public string Text, Title;
+
+            /// <summary>
+            /// Requests printing only the last page of the captured text.
+            /// </summary>
+            public bool LastPage;
 
             /// <summary>
             /// Stores the font for the job snapshot.
@@ -291,6 +296,10 @@ namespace FortSoft.Tools {
         /// </summary>
         [StructLayout(LayoutKind.Sequential)]
         private struct NativePixelSize {
+
+            /// <summary>
+            /// Stores the bitmap width and height in pixels.
+            /// </summary>
             public uint Width, Height;
         }
 
@@ -928,7 +937,13 @@ namespace FortSoft.Tools {
         private Print settings, modern;
 
         /// <summary>
-        /// Controls cancellation of the cancellation operation.
+        /// Stores native media size, media type, orientation, quality, color, duplex, collation, stapling,
+        /// hole punching, binding, and copy count in IPrintTaskOptionsCoreProperties order.
+        /// </summary>
+        private int[] modernOptions;
+
+        /// <summary>
+        /// Cancels the classic print job when its owner is disposed.
         /// </summary>
         private CancellationTokenSource cancellation;
 
@@ -985,7 +1000,7 @@ namespace FortSoft.Tools {
         /// <summary>
         /// Tracks the next page or text position to render through the classic print controller.
         /// </summary>
-        private int classicPosition;
+        private int classicPosition, classicPage;
 
         /// <summary>
         /// Tracks configuration, lifetime, and graphics initialization.
@@ -1011,6 +1026,11 @@ namespace FortSoft.Tools {
         /// Occurs when the modern print job reports completion to the owning form.
         /// </summary>
         public event EventHandler Completed;
+
+        /// <summary>
+        /// Occurs when the shared printer, page, or native print settings change.
+        /// </summary>
+        public event EventHandler SettingsChanged;
 
         /// <summary>
         /// Gets the exception reported by the print job.
@@ -1129,6 +1149,9 @@ namespace FortSoft.Tools {
             classicCancellation = cancellation;
             DocumentName = job.Title;
             PrinterSettings = (PrinterSettings)settings.Clone();
+            if (job.Image != null || job.LastPage) {
+                PrinterSettings.PrintRange = PrintRange.AllPages;
+            }
             DefaultPageSettings = (PageSettings)job.PageSettings.Clone();
             DefaultPageSettings.PrinterSettings = PrinterSettings;
             PrintController = new StandardPrintController();
@@ -1258,11 +1281,25 @@ namespace FortSoft.Tools {
         /// </summary>
         public void GetSettings(out PrinterSettings printerSettings, out PageSettings pageSettings,
                 out bool pageSetupApplied) {
+            int[] nativeOptions;
+            GetSettings(out printerSettings, out pageSettings, out pageSetupApplied, out nativeOptions);
+        }
+
+        /// <summary>
+        /// Copies all shared print settings so an optional persistence handler can save them.
+        /// </summary>
+        /// <param name="printerSettings">Receives an independent copy of the printer settings.</param>
+        /// <param name="pageSettings">Receives an independent copy of the page settings.</param>
+        /// <param name="pageSetupApplied">Receives whether the shared settings have been configured.</param>
+        /// <param name="nativeOptions">Receives a copy of native options, or null if unset.</param>
+        public void GetSettings(out PrinterSettings printerSettings, out PageSettings pageSettings,
+                out bool pageSetupApplied, out int[] nativeOptions) {
             lock (settingsSync) {
                 printerSettings = (PrinterSettings)printer.Clone();
                 pageSettings = (PageSettings)page.Clone();
                 pageSettings.PrinterSettings = printerSettings;
                 pageSetupApplied = configured;
+                nativeOptions = modernOptions == null ? null : (int[])modernOptions.Clone();
             }
         }
 
@@ -1270,18 +1307,91 @@ namespace FortSoft.Tools {
         /// Updates the printer and page settings shared by print commands.
         /// </summary>
         public void SetSettings(PrinterSettings printerSettings, PageSettings pageSettings) {
+            SetSettings(printerSettings, pageSettings, null);
+        }
+
+        /// <summary>
+        /// Applies printer and page settings with optional native options restored by the application.
+        /// </summary>
+        /// <param name="printerSettings">The printer settings to copy.</param>
+        /// <param name="pageSettings">The page settings to copy.</param>
+        /// <param name="nativeOptions">Native options to restore, or null to update existing choices.</param>
+        public void SetSettings(PrinterSettings printerSettings, PageSettings pageSettings,
+                int[] nativeOptions) {
             if (printerSettings == null) {
                 throw new ArgumentNullException(nameof(printerSettings));
             }
             if (pageSettings == null) {
                 throw new ArgumentNullException(nameof(pageSettings));
             }
+            if (nativeOptions != null && nativeOptions.Length != 11) {
+                throw new ArgumentException("Native print settings must contain 11 options.",
+                    nameof(nativeOptions));
+            }
             lock (settingsSync) {
+                if (nativeOptions == null) {
+                    UpdateModernOptions(printerSettings, pageSettings);
+                } else {
+                    modernOptions = (int[])nativeOptions.Clone();
+                }
                 printer = (PrinterSettings)printerSettings.Clone();
                 page = (PageSettings)pageSettings.Clone();
                 page.PrinterSettings = printer;
                 configured = true;
             }
+            SettingsChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>
+        /// Synchronizes cached native print options with confirmed printer and page settings.
+        /// </summary>
+        private void UpdateModernOptions(PrinterSettings selectedPrinter, PageSettings selectedPage) {
+            if (modernOptions == null) {
+                return;
+            }
+            bool samePrinter = printer.PrinterName.Equals(selectedPrinter.PrinterName,
+                StringComparison.OrdinalIgnoreCase);
+            if (!samePrinter) {
+                modernOptions = null;
+                return;
+            }
+            bool paperChanged = page.PaperSize.RawKind != selectedPage.PaperSize.RawKind
+                || page.PaperSize.Width != selectedPage.PaperSize.Width
+                || page.PaperSize.Height != selectedPage.PaperSize.Height;
+            if (paperChanged) {
+                int media;
+                modernOptions[0] = TryGetMediaSize(selectedPage.PaperSize.RawKind, out media) ? media : 2;
+            }
+            if (paperChanged || page.Landscape != selectedPage.Landscape) {
+                bool landscape = selectedPage.Landscape;
+                if (selectedPage.PaperSize.RawKind == (int)PaperKind.Ledger) {
+                    landscape = !landscape;
+                }
+                modernOptions[2] = landscape ? 2 : 1;
+            }
+            if (page.Color != selectedPage.Color) {
+                modernOptions[4] = selectedPage.Color ? 2 : 3;
+            }
+            if (printer.Duplex != selectedPrinter.Duplex) {
+                switch (selectedPrinter.Duplex) {
+                    case Duplex.Simplex:
+                        modernOptions[5] = 2;
+                        break;
+                    case Duplex.Horizontal:
+                        modernOptions[5] = 3;
+                        break;
+                    case Duplex.Vertical:
+                        modernOptions[5] = 4;
+                        break;
+                    default:
+                        modernOptions[5] = 0;
+                        break;
+                }
+            }
+            if (printer.Collate != selectedPrinter.Collate) {
+                modernOptions[6] = selectedPrinter.Collate ? 2 : 3;
+            }
+            modernOptions[10] = selectedPrinter.Copies;
         }
 
         /// <summary>
@@ -1377,6 +1487,12 @@ namespace FortSoft.Tools {
                 job = capture(pageSettings);
                 if (UseModernDialog()) {
                     modern = new Print(owner, job, pageSetupApplied);
+                    modern.settings = shared;
+                    lock (shared.settingsSync) {
+                        modern.modernOptions = shared.modernOptions == null
+                            ? null
+                            : (int[])shared.modernOptions.Clone();
+                    }
                     job = new JobSnapshot();
                     modern.Completed += new EventHandler(OnModernCompleted);
                     modern.ShowModern(owner.Handle);
@@ -1420,10 +1536,11 @@ namespace FortSoft.Tools {
             CancellationTokenSource tokenSource = new CancellationTokenSource();
             try {
                 document = new Print(job, printerSettings, tokenSource.Token);
+                bool allowPages = job.Image == null && !job.LastPage;
                 using (PrintDialog dialog = new PrintDialog {
                     Document = document,
                     AllowSelection = false,
-                    AllowSomePages = false,
+                    AllowSomePages = allowPages,
                     UseEXDialog = false
                 }) {
                     dialogOpen = true;
@@ -1523,6 +1640,16 @@ namespace FortSoft.Tools {
         /// Prints an image using the same native dialog and page setup as other jobs.
         /// </summary>
         public static void Show(Form owner, Bitmap image, string caption, Print settings) {
+            Print printing = OwnerSession(owner, settings);
+            if (printing.CanStartPrint()) {
+                printing.StartPrint(pageSettings => CaptureImage(image, caption, pageSettings));
+            }
+        }
+
+        /// <summary>
+        /// Returns the owner's print session and associates it with the supplied settings.
+        /// </summary>
+        private static Print OwnerSession(Form owner, Print settings) {
             Print printing;
             lock (instancesSync) {
                 if (!instances.TryGetValue(owner, out printing)) {
@@ -1531,8 +1658,71 @@ namespace FortSoft.Tools {
                 }
                 printing.settings = settings;
             }
+            return printing;
+        }
+
+        /// <summary>
+        /// Starts a modern or classic print job for the supplied text using the owner's session.
+        /// </summary>
+        /// <param name="owner">The window that owns the print dialog and print session.</param>
+        /// <param name="text">The plain text to paginate and print.</param>
+        /// <param name="font">The font used to measure and draw the text.</param>
+        /// <param name="caption">The document name shown in the print queue.</param>
+        /// <param name="settings">The shared printer and page settings for this command.</param>
+        /// <param name="lastPage">Whether to print only the final page of the text.</param>
+        public static void Show(Form owner, string text, Font font, string caption, Print settings,
+                bool lastPage = false) {
+            if (text.Length == 0) {
+                return;
+            }
+            Print printing = OwnerSession(owner, settings);
             if (printing.CanStartPrint()) {
-                printing.StartPrint(pageSettings => CaptureImage(image, caption, pageSettings));
+                printing.StartPrint(pageSettings => CaptureText(text, font, caption, pageSettings, lastPage));
+            }
+        }
+
+        /// <summary>
+        /// Captures supplied text and clones its font and page settings for an independent print job.
+        /// </summary>
+        private static JobSnapshot CaptureText(string text, Font font, string caption, PageSettings settings,
+                bool lastPage) {
+            return new JobSnapshot {
+                Text = text,
+                Title = caption,
+                Font = (Font)font.Clone(),
+                PageSettings = (PageSettings)settings.Clone(),
+                LastPage = lastPage
+            };
+        }
+
+        /// <summary>
+        /// Previews the supplied text and routes its Print command through the shared print path.
+        /// </summary>
+        /// <param name="owner">The window that owns the preview and subsequent print dialog.</param>
+        /// <param name="text">The plain text to paginate and preview.</param>
+        /// <param name="font">The font used to measure and draw the text.</param>
+        /// <param name="settings">The printer and page settings shared by preview and printing.</param>
+        /// <param name="caption">The title of the preview window.</param>
+        /// <param name="helpRequested">Optional handler for help requested from the preview.</param>
+        /// <param name="lastPage">Whether to preview and print only the final page of the text.</param>
+        public static void ShowPreview(Form owner, string text, Font font, Print settings, string caption,
+                HelpEventHandler helpRequested = null, bool lastPage = false) {
+            if (text.Length == 0) {
+                return;
+            }
+            PrinterSettings printerSettings;
+            PageSettings pageSettings;
+            bool pageSetupApplied;
+            settings.GetSettings(out printerSettings, out pageSettings, out pageSetupApplied);
+            JobSnapshot snapshot = CaptureText(text, font, owner.Text, pageSettings, lastPage);
+            try {
+                using (Print document = new Print(snapshot, printerSettings, CancellationToken.None)) {
+                    MethodInvoker print = new MethodInvoker(() =>
+                        Show(owner, text, font, snapshot.Title, settings, lastPage));
+                    ShowPreview(owner, document, caption, helpRequested, print);
+                }
+            } finally {
+                DisposeJob(ref snapshot);
             }
         }
 
@@ -1566,7 +1756,8 @@ namespace FortSoft.Tools {
             JobSnapshot snapshot = CaptureTable(grid, pageSettings);
             try {
                 using (Print document = new Print(snapshot, printerSettings, CancellationToken.None)) {
-                    ShowPreview(grid.FindForm(), document, caption);
+                    MethodInvoker print = new MethodInvoker(() => Show(grid, settings));
+                    ShowPreview(grid.FindForm(), document, caption, null, print);
                 }
             } finally {
                 DisposeJob(ref snapshot);
@@ -1603,7 +1794,7 @@ namespace FortSoft.Tools {
                 IntPtr info = QueryInterface(operation, id);
                 try {
                     int status;
-                Check(ComMethod<NativeGetInteger>(info, 7)(info, out status));
+                    Check(ComMethod<NativeGetInteger>(info, 7)(info, out status));
                     return status != 0;
                 } finally {
                     ReleaseInterface(ref info);
@@ -1998,6 +2189,7 @@ namespace FortSoft.Tools {
         /// </summary>
         protected override void OnBeginPrint(PrintEventArgs e) {
             classicPosition = 0;
+            classicPage = 1;
             previewing = e.PrintAction == PrintAction.PrintToPreview;
             e.Cancel = classicCancellation.IsCancellationRequested;
             base.OnBeginPrint(e);
@@ -2023,9 +2215,18 @@ namespace FortSoft.Tools {
                     bounds.X * 0.72f, bounds.Y * 0.72f, bounds.Width * 0.72f, bounds.Height * 0.72f);
                 if (classicPosition == 0) {
                     PrepareClassicTable(graphics, bounds);
+                    if (PrinterSettings.PrintRange == PrintRange.SomePages) {
+                        classicPosition = Math.Max(0, PrinterSettings.FromPage - 1);
+                    }
+                }
+                if (classicPosition >= tablePages.Count) {
+                    e.Cancel = true;
+                    return;
                 }
                 DrawClassicTable(graphics, classicPosition++, bounds);
-                e.HasMorePages = classicPosition < tablePages.Count;
+                e.HasMorePages = classicPosition < tablePages.Count
+                    && (PrinterSettings.PrintRange != PrintRange.SomePages
+                        || classicPosition < PrinterSettings.ToPage);
                 base.OnPrintPage(e);
                 return;
             }
@@ -2039,19 +2240,58 @@ namespace FortSoft.Tools {
             }
             float space = graphics.MeasureString(" ", job.Font, PointF.Empty, classicFormat).Width;
             classicFormat.SetTabStops(0, new[] { space * 8 });
-            string remaining = job.Text.Substring(classicPosition);
-            int characters;
-            int linesFitted;
-            graphics.MeasureString(remaining, job.Font, area.Size, classicFormat, out characters,
-                out linesFitted);
-            if (characters == 0 && remaining.Length > 0) {
-                throw new InvalidOperationException("The font does not fit inside the page margins.");
+            if (job.LastPage && classicPosition == 0) {
+                classicPosition = LastClassicPageStart(graphics, area);
             }
+            while (PrinterSettings.PrintRange == PrintRange.SomePages
+                    && classicPage < PrinterSettings.FromPage
+                    && classicPosition < job.Text.Length) {
+                classicPosition += ClassicPageLength(graphics, job.Text.Substring(classicPosition), area);
+                classicPage++;
+            }
+            if (classicPosition >= job.Text.Length) {
+                e.Cancel = true;
+                return;
+            }
+            string remaining = job.Text.Substring(classicPosition);
+            int characters = ClassicPageLength(graphics, remaining, area);
             graphics.DrawString(remaining.Substring(0, characters), job.Font, Brushes.Black, area,
                 classicFormat);
             classicPosition += characters;
-            e.HasMorePages = classicPosition < job.Text.Length;
+            e.HasMorePages = classicPosition < job.Text.Length
+                && (PrinterSettings.PrintRange != PrintRange.SomePages
+                    || classicPage < PrinterSettings.ToPage);
+            classicPage++;
             base.OnPrintPage(e);
+        }
+
+        /// <summary>
+        /// Finds the text offset of the last page using the current classic text layout.
+        /// </summary>
+        private int LastClassicPageStart(Graphics graphics, RectangleF area) {
+            int position = 0;
+            while (position < job.Text.Length) {
+                string remaining = job.Text.Substring(position);
+                int characters = ClassicPageLength(graphics, remaining, area);
+                if (characters == remaining.Length) {
+                    return position;
+                }
+                position += characters;
+            }
+            return position;
+        }
+
+        /// <summary>
+        /// Measures how many characters fit on a classic text page and rejects a layout that fits none.
+        /// </summary>
+        private int ClassicPageLength(Graphics graphics, string text, RectangleF area) {
+            int characters;
+            int lines;
+            graphics.MeasureString(text, job.Font, area.Size, classicFormat, out characters, out lines);
+            if (characters == 0 && text.Length > 0) {
+                throw new InvalidOperationException("The font does not fit inside the page margins.");
+            }
+            return characters;
         }
 
         /// <summary>
@@ -2169,6 +2409,18 @@ namespace FortSoft.Tools {
                 Guid id = new Guid("C1B71832-9E93-4E55-814B-3326A59EFCE1");
                 IntPtr properties = QueryInterface(options, id);
                 try {
+                    if (modernOptions != null) {
+                        for (int index = 0; index < modernOptions.Length; index++) {
+                            int slot = index == 10 ? 28 : 6 + index * 2;
+                            int result = ComMethod<NativeSetInteger>(properties, slot)(properties,
+                                modernOptions[index]);
+                            if (result < 0) {
+                                Trace.TraceError("Restoring native print option {0} failed: 0x{1:X8}",
+                                    index, result);
+                            }
+                        }
+                        return;
+                    }
                     PageSettings settings = job.PageSettings;
                     bool landscape = settings.Landscape;
                     if (settings.PaperSize.RawKind == (int)PaperKind.Ledger) {
@@ -2223,7 +2475,7 @@ namespace FortSoft.Tools {
                 IntPtr arguments = RetainInterface(args);
                 try {
                     int completion;
-                Check(ComMethod<NativeGetInteger>(arguments, 6)(arguments, out completion));
+                    Check(ComMethod<NativeGetInteger>(arguments, 6)(arguments, out completion));
                     Finish(completion == 2 ? new InvalidOperationException("Printing failed.") : null);
                 } finally {
                     ReleaseInterface(ref arguments);
@@ -2312,12 +2564,84 @@ namespace FortSoft.Tools {
                         graphicsInitialized = true;
                     }
                     PrepareGraphics(description);
+                    if (settings != null) {
+                        CaptureModernSettings(parameters, description);
+                    }
                 } finally {
                     ReleaseInterface(ref core);
                 }
             } finally {
                 ReleaseInterface(ref parameters);
             }
+        }
+
+        /// <summary>
+        /// Reads the selected native print options and passes them to the shared settings profile.
+        /// </summary>
+        private void CaptureModernSettings(IntPtr options, NativePageDescription description) {
+            IntPtr properties = QueryInterface(options, new Guid("C1B71832-9E93-4E55-814B-3326A59EFCE1"));
+            int[] values = new int[11];
+            try {
+                for (int index = 0; index < values.Length; index++) {
+                    int slot = index == 10 ? 29 : 7 + index * 2;
+                    Check(ComMethod<NativeGetInteger>(properties, slot)(properties, out values[index]));
+                }
+            } finally {
+                ReleaseInterface(ref properties);
+            }
+            settings.StoreModernSettings(values, description);
+        }
+
+        /// <summary>
+        /// Updates shared settings from native choices and notifies optional settings listeners.
+        /// </summary>
+        private void StoreModernSettings(int[] values, NativePageDescription description) {
+            lock (settingsSync) {
+                bool landscape = values[2] == 2 || values[2] == 4;
+                int width = (int)Math.Round(description.Size.Width * 100 / 96);
+                int height = (int)Math.Round(description.Size.Height * 100 / 96);
+                if (landscape) {
+                    int swap = width;
+                    width = height;
+                    height = swap;
+                }
+                if (modernOptions != null
+                        && modernOptions.SequenceEqual(values)
+                        && page.PaperSize.Width == width
+                        && page.PaperSize.Height == height) {
+                    return;
+                }
+                int kind = (int)PaperKind.Custom;
+                foreach (KeyValuePair<int, int> size in mediaSizes) {
+                    if (size.Value == values[0]) {
+                        kind = size.Key;
+                        break;
+                    }
+                }
+                page.PaperSize = new PaperSize(((PaperKind)kind).ToString(), width, height) {
+                    RawKind = kind
+                };
+                page.Landscape = kind == (int)PaperKind.Ledger ? !landscape : landscape;
+                if (values[4] > 1) {
+                    page.Color = values[4] == 2;
+                }
+                if (values[5] == 2) {
+                    printer.Duplex = Duplex.Simplex;
+                } else if (values[5] == 3) {
+                    printer.Duplex = Duplex.Horizontal;
+                } else if (values[5] == 4) {
+                    printer.Duplex = Duplex.Vertical;
+                }
+                if (values[6] > 1) {
+                    printer.Collate = values[6] == 2;
+                }
+                if (values[10] > 0) {
+                    printer.Copies = (short)Math.Min(short.MaxValue, values[10]);
+                }
+                modernOptions = values;
+                configured = true;
+            }
+            SettingsChanged?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>
@@ -2556,7 +2880,7 @@ namespace FortSoft.Tools {
                 IntPtr space = CreateLayout(" ", 10000, 10000);
                 try {
                     NativeTextMetrics metrics;
-                Check(ComMethod<NativeGetTextMetrics>(space, 60)(space, out metrics));
+                    Check(ComMethod<NativeGetTextMetrics>(space, 60)(space, out metrics));
                     Check(ComMethod<NativeSetFloat>(textFormat, 8)(textFormat,
                         metrics.WidthIncludingTrailingWhitespace * 8));
                 } finally {
@@ -2605,7 +2929,10 @@ namespace FortSoft.Tools {
             NativeRectangle destination;
             if (rotated) {
                 NativeMatrix rotation = new NativeMatrix {
-                    M12 = 1, M21 = -1, X = content.Left + size.Height, Y = content.Top
+                    M12 = 1,
+                    M21 = -1,
+                    X = content.Left + size.Height,
+                    Y = content.Top
                 };
                 ComMethod<NativeSetMatrix>(context, 30)(context, ref rotation);
                 destination = new NativeRectangle { Right = size.Width, Bottom = size.Height };
@@ -2693,6 +3020,11 @@ namespace FortSoft.Tools {
                         used += line.Height;
                     }
                     pages.Add(range);
+                    if (job.LastPage && pages.Count > 1) {
+                        range = pages[pages.Count - 1];
+                        pages.Clear();
+                        pages.Add(range);
+                    }
                 } finally {
                     Marshal.FreeHGlobal(lines);
                 }
