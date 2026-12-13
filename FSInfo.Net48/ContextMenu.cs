@@ -47,35 +47,111 @@ namespace FortSoft.Controls {
         /// </summary>
         public delegate bool CommandState();
 
+        /// <summary>
+        /// Retrieves the current native handle of the edit control targeted by a menu command.
+        /// </summary>
+        /// <returns>The current native edit-control window handle.</returns>
         private delegate IntPtr EditHandle();
 
+        /// <summary>
+        /// Represents a native RECT used to describe combo-box item and button bounds.
+        /// </summary>
         [StructLayout(LayoutKind.Sequential)]
         private struct NativeRectangle {
+
+            /// <summary>
+            /// Stores the four edge coordinates of a native rectangle.
+            /// </summary>
             public int Left, Top, Right, Bottom;
         }
 
+        /// <summary>
+        /// Represents the COMBOBOXINFO data returned by the native combo-box API.
+        /// </summary>
         [StructLayout(LayoutKind.Sequential)]
         private struct ComboInfo {
+
+            /// <summary>
+            /// Stores the structure size required by GetComboBoxInfo.
+            /// </summary>
             public int Size;
+
+            /// <summary>
+            /// Stores the editable-item and dropdown-button rectangles.
+            /// </summary>
             public NativeRectangle Item, Button;
+
+            /// <summary>
+            /// Stores the accessibility state of the dropdown button.
+            /// </summary>
             public int State;
+
+            /// <summary>
+            /// Stores the native handles of the combo box, edit control, and dropdown list.
+            /// </summary>
             public IntPtr Combo, Edit, List;
         }
 
+        /// <summary>
+        /// Identifies the Windows clipboard format for null-terminated Unicode text.
+        /// </summary>
         private const uint CF_UNICODETEXT = 13;
+
+        /// <summary>
+        /// Identifies the native messages used to query and execute an edit control's Undo command.
+        /// </summary>
         private const int EM_CANUNDO = 0x00C6, EM_UNDO = 0x00C7;
+
+        /// <summary>
+        /// Identifies the native messages used for clipboard editing and deletion.
+        /// </summary>
         private const int WM_CUT = 0x0300, WM_COPY = 0x0301, WM_PASTE = 0x0302, WM_CLEAR = 0x0303;
+
+        /// <summary>
+        /// Supplies localized captions for the menu commands.
+        /// </summary>
         private readonly CaptionProvider captionProvider;
+
+        /// <summary>
+        /// Stores the classic WinForms context menu when that menu style is selected.
+        /// </summary>
         private readonly System.Windows.Forms.ContextMenu nativeMenu;
+
+        /// <summary>
+        /// Stores the ContextMenuStrip used when the modern menu style is selected.
+        /// </summary>
         private readonly ContextMenuStrip strip;
+
+        /// <summary>
+        /// Stores the callbacks that refresh menu-command availability before display.
+        /// </summary>
         private readonly List<MethodInvoker> refreshCommands = new List<MethodInvoker>();
 
+        /// <summary>
+        /// Checks whether the clipboard contains data in the requested native format.
+        /// </summary>
+        /// <param name="format">The native clipboard-format identifier to test.</param>
+        /// <returns>True when data in the requested clipboard format is available.</returns>
         [DllImport("user32.dll", ExactSpelling = true)]
         private static extern bool IsClipboardFormatAvailable(uint format);
 
+        /// <summary>
+        /// Obtains the native child handles and item bounds of a combo box.
+        /// </summary>
+        /// <param name="window">The native edit or combo-box window handle.</param>
+        /// <param name="info">Receives the combo-box bounds, button state, and child window handles.</param>
+        /// <returns>True when the native combo-box information was obtained successfully.</returns>
         [DllImport("user32.dll", ExactSpelling = true)]
         private static extern bool GetComboBoxInfo(IntPtr window, ref ComboInfo info);
 
+        /// <summary>
+        /// Sends a Unicode window message to the native edit or combo-box control.
+        /// </summary>
+        /// <param name="window">The native edit or combo-box window handle.</param>
+        /// <param name="message">The native window-message identifier.</param>
+        /// <param name="wParam">The message-specific first parameter.</param>
+        /// <param name="lParam">The message-specific second parameter.</param>
+        /// <returns>The result returned by the target window's message handler.</returns>
         [DllImport("user32.dll", EntryPoint = "SendMessageW", ExactSpelling = true)]
         private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
 

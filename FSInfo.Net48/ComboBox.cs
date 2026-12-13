@@ -37,6 +37,10 @@ namespace FortSoft.Controls {
     /// Extends the WinForms combo box with a dropdown sized to fit its item text.
     /// </summary>
     public class ComboBox : System.Windows.Forms.ComboBox {
+
+        /// <summary>
+        /// Defines the default maximum number of visible items in the dropdown list.
+        /// </summary>
         private const int DefaultMaxDropDownItems = 13;
 
         /// <summary>
