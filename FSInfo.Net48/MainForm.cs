@@ -401,6 +401,10 @@ namespace FSInfo {
                 Print.Attach(aboutForm, license,
                     exception => Program.ShowError(aboutForm, exception));
 #endif
+                aboutForm.HelpRequested += new HelpEventHandler((helpSender, helpEvent) => {
+                    ShowHelp();
+                    helpEvent.Handled = true;
+                });
                 Program.RememberInformationWindow(aboutForm, Program.AboutPlacement);
                 return aboutForm;
             } catch {
