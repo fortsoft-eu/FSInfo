@@ -92,7 +92,8 @@ namespace FSInfo {
         /// <summary>
         /// Defines the wheel message, the Ctrl and Shift modifier mask, and the units per wheel detent.
         /// </summary>
-        private const int WmMouseWheel = 0x020A, ControlOrShift = 0x000C, WheelDelta = 120;
+        private const int WmMouseWheel = 0x020A, ControlKey = 0x0008, ControlOrShift = 0x000C,
+            WheelDelta = 120;
 
         /// <summary>
         /// Defines the system query for wheel scrolling and the Rich Edit page-scroll commands.
@@ -286,6 +287,10 @@ namespace FSInfo {
             } else if (message.Msg == WmSetCursor && contextMenuOpen) {
                 Cursor.Current = Cursors.Arrow;
                 message.Result = new IntPtr(1);
+                return;
+            }
+            if (message.Msg == WmMouseWheel && (message.WParam.ToInt32() & ControlKey) != 0) {
+                message.Result = IntPtr.Zero;
                 return;
             }
             if (message.Msg == WmMouseWheel && (message.WParam.ToInt32() & ControlOrShift) == 0) {
