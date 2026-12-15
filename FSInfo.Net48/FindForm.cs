@@ -271,6 +271,19 @@ namespace FortSoft.Tools {
         public static FormFactory ModelessFactory { get; set; }
 
         /// <summary>
+        /// Gets or sets whether Insert enables character overwrite in the search field.
+        /// </summary>
+        [DefaultValue(false)]
+        public bool OverwriteEnabled {
+            get {
+                return comboBoxFind.OverwriteEnabled;
+            }
+            set {
+                comboBoxFind.OverwriteEnabled = value;
+            }
+        }
+
+        /// <summary>
         /// Creates the search dialog and initializes its controls.
         /// </summary>
         public FindForm() : this(null) { }
