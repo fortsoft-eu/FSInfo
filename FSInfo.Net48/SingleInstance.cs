@@ -193,7 +193,7 @@ namespace FortSoft.Tools {
         /// </summary>
         [DllImport("user32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
         private static extern IntPtr FindWindowExW(IntPtr parent, IntPtr after, string className,
-                string name);
+            string name);
 
         /// <summary>
         /// Gets the thread and process identifiers associated with a native window.
